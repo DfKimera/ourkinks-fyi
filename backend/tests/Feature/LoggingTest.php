@@ -3,7 +3,6 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Schema;
 
 beforeEach(function (): void {
     $this->log = storage_path('framework/testing/log-'.getmypid().'.log');
