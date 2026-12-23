@@ -13,6 +13,8 @@ This document describes crypto version 1. The code is in `frontend/src/crypto/`.
 - It does not protect a profile if a person gets the link. Anyone with a management link has full control.
 - It does not take back data that a share recipient saw or saved before.
 - It does not protect a user from a changed web application. A server that sends bad JavaScript can steal keys.
+- It does not detect an old copy. A bad server can send an earlier revision that was correct at that time.
+- It does not protect a remembered link from other code on the same origin. This includes the admin panel.
 - It does not hide metadata: IP addresses, times, number of shares, and approximate sizes.
 - A lost management link cannot be recovered.
 
