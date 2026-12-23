@@ -1,0 +1,80 @@
+# Deployment with Laravel Forge
+
+One Forge site serves the application, the API and the admin panel. They must have the same origin.
+
+## Server
+
+- PHP 8.5 with `intl`, `sodium` and `pdo_pgsql`
+- PostgreSQL
+- Node 24. Run `node -v` on the server first. The build needs version 22.12 or later.
+- A minimum of 2 GB of memory for the front-end build
+
+## Site
+
+1. Make a site from the repository `DfKimera/ourkinks-fyi`, branch `main`.
+2. Set the web directory to `/backend/public`.
+3. Turn off the automatic Composer install, because `composer.json` is in `backend/`.
+4. If you want zero-downtime deployments, select them now. You cannot add them later.
+5. Get an SSL certificate. WebCrypto and the service worker only work with HTTPS.
+
+## Environment
+
+Start from `backend/.env.example` and set these values:
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://ourkinks.fyi
+APP_KEY=                      # php artisan key:generate --show
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+SESSION_ENCRYPT=true
+SESSION_SECURE_COOKIE=true
+LOG_LEVEL=warning
+```
+
+## Deploy script
+
+`scripts/forge-deploy.sh` does all steps in the current checkout.
+
+With zero-downtime deployments:
+
+```
+$CREATE_RELEASE()
+
+cd $FORGE_RELEASE_DIRECTORY
+bash scripts/forge-deploy.sh
+
+$ACTIVATE_RELEASE()
+```
+
+Without zero-downtime deployments:
+
+```
+cd $FORGE_SITE_PATH
+git pull origin $FORGE_SITE_BRANCH
+bash scripts/forge-deploy.sh
+( flock -w 10 9 || exit 1; sudo -S service $FORGE_PHP_FPM reload ) 9>/tmp/fpmlock
+```
+
+Forge writes `.env` in the root of the checkout. The script links it to `backend/.env`. Sessions and the cache are in the database, so `storage` does not need to be a shared path. If you want to keep the logs, add `backend/storage/logs` as a shared path.
+
+## First deployment
+
+1. Deploy the site. The script also adds the first catalogue.
+2. In `backend/`, run `php artisan make:filament-user` to make an administrator. Use a long random password.
+3. Open `/admin` and log in.
+
+## Web server
+
+- Set the maximum upload size to 16 MB in Forge (PHP `post_max_size` and nginx `client_max_body_size`). With a lower limit, very large profiles do not save.
+- Keep the default rule that sends unknown paths to `index.php`. Laravel sends the application page with its security headers.
+- The keys are in the URL fragment, so access logs do not contain them. They do contain IP addresses and profile IDs. Keep them for a short time, or turn them off.
+- If you put a proxy such as Cloudflare in front, set the trusted proxies in `bootstrap/app.php`. If you do not, all users share one rate limit. Turn off all features that change or add JavaScript.
+
+## Backups
+
+Backups contain only encrypted profiles, but they also contain deleted profiles. Set a short retention time.
