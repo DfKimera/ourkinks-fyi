@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Filament publishes these files after each install.
+/public/css
+/public/js
+/public/fonts
