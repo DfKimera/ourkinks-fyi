@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Schema;
 
 beforeEach(function (): void {
@@ -36,7 +37,8 @@ it('does not log blobs or hashes when a save fails', function (): void {
 
 it('does not log a token or a password when a password change fails', function (): void {
     $this->postJson('/api/v1/profiles', profileBody())->assertCreated();
-    DB::unprepared("CREATE TRIGGER fail_update BEFORE UPDATE ON profiles BEGIN SELECT RAISE(ABORT, 'no'); END");
+    // Without the column, the update fails on each database system.
+    Schema::table('profiles', fn (Blueprint $table) => $table->renameColumn('password_hash', 'old_hash'));
 
     $this->putJson(profileUrl('/password'), ['password' => 'secret password'], writeHeaders())
         ->assertInternalServerError();
