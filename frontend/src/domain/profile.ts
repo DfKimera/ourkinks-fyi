@@ -1,0 +1,125 @@
+import { z } from 'zod'
+import { BODY_LEVELS, BODY_VIEWS } from './body'
+
+// Zod must not compile code at run time, because the CSP does not permit it.
+z.config({ jitless: true })
+
+export const SCHEMA_VERSION = 1
+export const PROFILE_FORMAT = 'ourkinks-profile'
+
+// Loose objects keep fields that this version does not know.
+const comments = z.string().optional()
+const range = z.looseObject({ from: z.number().min(0).max(100), to: z.number().min(0).max(100) })
+const ranges = z.array(range).optional()
+const score = z.number().int().min(0).max(5).optional()
+const text = z.looseObject({ text: z.string().optional() })
+const roles = z.looseObject({
+  roles: z.record(z.string(), z.looseObject({ appliesTo: z.array(z.string()) })).optional(),
+  comments,
+})
+const kinkAnswer = z.looseObject({
+  label: z.string(),
+  interest: z.union([z.number().int().min(0).max(5), z.literal('na')]).optional(),
+  experience: score,
+  willingness: score,
+  limit: z.enum(['soft', 'hard']).optional(),
+  position: z.enum(['top', 'bottom', 'both', 'unsure', 'neither', 'na']).optional(),
+  presentations: z.array(z.string()).optional(),
+  notes: z.string().optional(),
+})
+const fraction = z.number().min(0).max(1)
+const stroke = z.looseObject({
+  view: z.enum(BODY_VIEWS),
+  level: z.enum(BODY_LEVELS),
+  width: fraction,
+  points: z.array(fraction),
+})
+const bodyMap = z.looseObject({
+  segments: z.record(z.string(), z.enum(BODY_LEVELS)).optional(),
+  strokes: z.array(stroke).optional(),
+  comments,
+})
+
+export const sectionSchemas = {
+  identity: z.looseObject({
+    alias: z.string().optional(),
+    genders: z.array(z.string()).optional(),
+    presentations: z.array(z.number().min(0).max(100)).optional(),
+    comments,
+  }),
+  orientation: z.looseObject({ orientations: z.array(z.string()).optional(), comments }),
+  presentationPreference: z.looseObject({
+    preferred: ranges,
+    accepted: ranges,
+    willing: ranges,
+    notAccepted: ranges,
+    comments,
+  }),
+  dominance: roles,
+  position: roles,
+  kinks: z.looseObject({ answers: z.record(z.string(), kinkAnswer).optional() }),
+  touchMap: bodyMap,
+  painMap: bodyMap,
+  safety: text,
+  aftercare: text,
+  medical: text,
+  triggers: text,
+} as const
+
+export type SectionId = keyof typeof sectionSchemas
+export const SECTION_IDS = Object.keys(sectionSchemas) as SectionId[]
+
+export const profileSchema = z.looseObject({
+  format: z.literal(PROFILE_FORMAT),
+  schemaVersion: z.number().int().min(1),
+  sections: z.looseObject(sectionSchemas).partial(),
+})
+
+export type Profile = z.infer<typeof profileSchema>
+export type Sections = Profile['sections']
+export type KinkAnswer = z.infer<typeof kinkAnswer>
+export type Range = z.infer<typeof range>
+export type Stroke = z.infer<typeof stroke>
+export type BodyMap = z.infer<typeof bodyMap>
+export type RoleSection = z.infer<typeof roles>
+
+export function emptyProfile(): Profile {
+  return { format: PROFILE_FORMAT, schemaVersion: SCHEMA_VERSION, sections: {} }
+}
+
+/** Tells if a value has no answers in it. Zero is an answer. */
+export function isBlank(value: unknown): boolean {
+  if (value === undefined || value === null) return true
+  if (typeof value === 'string') return value.trim() === ''
+  if (Array.isArray(value)) return value.length === 0
+  if (typeof value === 'object') return Object.values(value).every(isBlank)
+  return false
+}
+
+/** Tells if a kink has an answer. The label alone is not an answer. */
+export function isKinkAnswered(answer: KinkAnswer | undefined): boolean {
+  if (!answer) return false
+  return Object.entries(answer).some(([key, value]) => key !== 'label' && !isBlank(value))
+}
+
+/** Removes sections and kinks that have no answers. */
+export function pruneProfile(profile: Profile): Profile {
+  const sections: Record<string, unknown> = {}
+  for (const [id, section] of Object.entries(profile.sections)) {
+    if (id === 'kinks') {
+      const kinks = section as NonNullable<Sections['kinks']>
+      const answers = Object.fromEntries(
+        Object.entries(kinks.answers ?? {}).filter(([, answer]) => isKinkAnswered(answer)),
+      )
+      const pruned = { ...kinks, answers }
+      if (!isBlank(pruned)) sections[id] = pruned
+    } else if (id === 'dominance' || id === 'position') {
+      // A role without presentations is an answer: it applies to all of them.
+      const { roles: chosen, ...rest } = section as RoleSection
+      if (Object.keys(chosen ?? {}).length > 0 || !isBlank(rest)) sections[id] = section
+    } else if (!isBlank(section)) {
+      sections[id] = section
+    }
+  }
+  return { ...profile, sections: sections as Sections }
+}
