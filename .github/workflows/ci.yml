@@ -6,14 +6,28 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: backend } }
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: test, POSTGRES_PASSWORD: test, POSTGRES_DB: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.5', extensions: 'sqlite3, intl, sodium' }
+        with: { php-version: '8.5', extensions: 'sqlite3, pdo_pgsql, intl, sodium' }
       - run: composer install --no-interaction --prefer-dist
       - run: composer audit
       - run: vendor/bin/pint --test
       - run: vendor/bin/pest --parallel
+      - name: Run the tests on PostgreSQL
+        run: vendor/bin/pest
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: test
+          DB_USERNAME: test
+          DB_PASSWORD: test
   frontend:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: frontend } }
