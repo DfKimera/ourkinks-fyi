@@ -53,6 +53,7 @@ class KinkResource extends Resource
                 SelectFilter::make('category')->relationship('category', 'label'),
                 TernaryFilter::make('archived_at')->label('Archived')->nullable(),
             ])
+            ->defaultGroup('category.label')
             ->defaultSort('position')
             ->reorderable('position')
             ->recordActions([
