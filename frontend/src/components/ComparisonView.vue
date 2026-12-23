@@ -93,6 +93,9 @@ const MAPS = [
   { id: 'painMap', kind: 'pain' },
 ] as const
 const TEXTS = ['safety', 'aftercare', 'medical', 'triggers'] as const
+const inUse = (id: SectionId) =>
+  [props.a, props.b].some((view) => view.hidden.includes(id) || view.profile.sections[id])
+const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((id) => !inUse(id)))
 const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
   if (view.hidden.includes(id)) return 'Not shared.'
   return view.profile.sections[id]?.text || 'Not answered.'
@@ -103,8 +106,8 @@ const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
   <div class="stack wide comparison">
     <header class="pair">
       <h1>
-        <span class="person-a">{{ names.a }}</span> <span class="and">and</span>
-        <span class="person-b">{{ names.b }}</span>
+        <span class="person-a">{{ names.a }}</span>{{ ' ' }}<span class="and">and</span>{{ ' '
+        }}<span class="person-b">{{ names.b }}</span>
       </h1>
       <p>
         This page shows where to start a conversation. It is not consent. People can change their
@@ -215,7 +218,7 @@ const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
       </details>
     </section>
 
-    <section v-for="map in MAPS" :key="map.id" class="summary">
+    <section v-for="map in MAPS.filter((item) => inUse(item.id))" :key="map.id" class="summary">
       <h2>{{ SECTION_INFO[map.id].label }}</h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`" class="stack">
@@ -232,7 +235,7 @@ const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
       </div>
     </section>
 
-    <section v-for="id in TEXTS" :key="id" class="summary">
+    <section v-for="id in TEXTS.filter(inUse)" :key="id" class="summary">
       <h2>{{ SECTION_INFO[id].label }}</h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
@@ -241,5 +244,8 @@ const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
         </div>
       </div>
     </section>
+    <p v-if="unused.length" class="muted">
+      Neither of you answered: {{ unused.map((id) => SECTION_INFO[id].label).join(', ') }}.
+    </p>
   </div>
 </template>

@@ -96,7 +96,7 @@ function shortcut(event: KeyboardEvent) {
           }"
           :key="id"
         >
-          <h3>{{ id }}</h3>
+          <h2>{{ id }}</h2>
           <p v-for="step in steps" :key="step.value">
             <i :style="{ background: step.color }" />{{ step.value }}: {{ step.label }}
           </p>

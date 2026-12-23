@@ -53,7 +53,7 @@ function clear() {
   <article class="kink-card" :aria-label="kink.label">
     <header>
       <div>
-        <h3>{{ kink.label }}</h3>
+        <h2>{{ kink.label }}</h2>
         <p class="muted small">
           {{ category }}<template v-if="kink.description">. {{ kink.description }}</template>
         </p>

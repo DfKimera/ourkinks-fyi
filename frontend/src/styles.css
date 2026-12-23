@@ -416,7 +416,10 @@ details[open] > summary {
   align-items: start;
   gap: 1rem;
 }
-.kink-card h3 {
+.scale-help h2 {
+  font-size: 1.15rem;
+}
+.kink-card h2 {
   font-size: 1.6rem;
 }
 .browse-bar {
