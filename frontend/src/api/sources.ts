@@ -1,0 +1,44 @@
+import type { ProfileView } from '@/compare'
+import { parseLink, type ShareLink } from '@/crypto/links'
+import { CannotOpenError, openAsOwner, openAsShare } from '@/crypto/vault'
+import { fromStoredSections } from '@/domain/convert'
+import { encryptedFileSchema } from '@/domain/files'
+import { loadProfile } from '@/domain/migrations'
+import { api } from './client'
+
+/** Loads a shared profile from the server and opens it. */
+export async function loadShare(link: ShareLink, password: string | null): Promise<ProfileView> {
+  const response = await api.readShare(link, password)
+  const { sections, hidden } = await openAsShare(link, response, response.envelope)
+  return { profile: fromStoredSections(sections).profile, hidden }
+}
+
+/** Opens an encrypted file with a management link or a share link. No network is necessary. */
+export async function openEncryptedFile(json: unknown, linkText: string): Promise<ProfileView> {
+  const file = encryptedFileSchema.parse(json)
+  const link = parseLink(linkText)
+  if (link.kind === 'owner') {
+    const { sections } = await openAsOwner(link, file, file.ownerEnvelope)
+    return { profile: fromStoredSections(sections).profile, hidden: [] }
+  }
+  const share = file.shares.find(({ salt }) => salt === link.salt)
+  if (!share) throw new CannotOpenError()
+  const { sections, hidden } = await openAsShare(link, file, share.envelope)
+  return { profile: fromStoredSections(sections).profile, hidden }
+}
+
+export const openReadableFile = (json: unknown): ProfileView => ({
+  profile: loadProfile(json).profile,
+  hidden: [],
+})
+
+export function download(name: string, content: unknown) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(content, null, 2)], { type: 'application/json' }),
+  )
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = name
+  anchor.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
