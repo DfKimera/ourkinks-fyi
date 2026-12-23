@@ -1,0 +1,82 @@
+# Cryptography
+
+This document describes crypto version 1. The code is in `frontend/src/crypto/`.
+
+## Goals
+
+- The server cannot read a profile.
+- A share link opens only the sections that the owner permits.
+- The database does not contain a key that can open data.
+
+## What this design does not do
+
+- It does not protect a profile if a person gets the link. Anyone with a management link has full control.
+- It does not take back data that a share recipient saw or saved before.
+- It does not protect a user from a changed web application. A server that sends bad JavaScript can steal keys.
+- It does not hide metadata: IP addresses, times, number of shares, and approximate sizes.
+- A lost management link cannot be recovered.
+
+## Primitives
+
+Only WebCrypto is used: HKDF-SHA256, AES-256-GCM, SHA-256 and the secure random generator. Binary values are base64url text without padding.
+
+## Keys
+
+| Value | Definition |
+|---|---|
+| `profileId` | UUIDv4. The browser makes it. |
+| `root` | 32 random bytes. It is only in the management link. |
+| `ownerWrapKey` | `HKDF(root, salt = profileId, info = "okf/v1/owner-wrap")` |
+| `writeToken` | `HKDF(root, salt = profileId, info = "okf/v1/owner-write")` |
+| `shareSalt` | 16 random bytes. It also identifies the share. |
+| `shareKey` | `HKDF(root, salt = shareSalt, info = "okf/v1/share/" + profileId)` |
+| `shareWrapKey` | `HKDF(shareKey, salt = profileId, info = "okf/v1/share-wrap")` |
+| `readToken` | `HKDF(shareKey, salt = profileId, info = "okf/v1/share-read")` |
+| `sectionKey` | 32 random bytes for each section and each save. |
+
+All derived values have 32 bytes. The server stores `SHA-256(writeToken)` and `SHA-256(readToken)` as hexadecimal text. The hash input is the raw 32 bytes.
+
+## Encrypted blobs
+
+A blob is `0x01 | IV (12 bytes) | ciphertext and tag`.
+
+The plaintext is UTF-8 JSON. Before encryption, the code adds a 4-byte big-endian length and then zero bytes. The final size is the next power of two, with a minimum of 2048 bytes. Above 65536 bytes, it is the next multiple of 65536.
+
+The additional authenticated data is this UTF-8 text:
+
+```
+okf|1|<profileId>|<revision>|<purpose>
+```
+
+`purpose` is `section:<name>`, `owner`, or `share:<shareSalt>`. The server cannot swap blobs between profiles, sections or revisions.
+
+## Envelopes
+
+- Owner envelope: `{ "keys": { "<section>": "<sectionKey>" }, "shares": [{ "salt", "label", "sections", "createdAt" }] }`
+- Share envelope: `{ "keys": { "<section>": "<sectionKey>" } }`, with only the permitted sections.
+
+## Save
+
+Each save encrypts all sections with new section keys and makes all envelopes again. The revision increases by one. If the owner removes a share, the same save removes its envelope. The old link cannot open the new data.
+
+The browser always sends all sections. Thus, the server cannot see which sections have answers.
+
+## Links
+
+The browser does not send the URL fragment to the server.
+
+```
+/manage#1.<profileId>.<root>
+/s#1.<profileId>.<shareSalt>.<shareKey>
+/compare#<share>~<share>
+```
+
+The first field is the crypto version.
+
+## Passwords
+
+A password is an access control on the server, not a part of the encryption. The server stores an Argon2id hash. It checks the token first and then the password. It sends no ciphertext before both are correct.
+
+## Changes
+
+Do not change version 1. Add a new version with new `info` text, and keep the code that opens version 1.
