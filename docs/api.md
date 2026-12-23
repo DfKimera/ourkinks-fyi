@@ -15,13 +15,18 @@ Errors have the form `{ "code": "...", "message": "..." }`.
 
 | Status | Code | Reason |
 |---|---|---|
+| 400 | `bad_request` | The request is not correct for a different reason. |
 | 401 | `password_required` | The token is correct, but there is no password in the request. |
 | 401 | `password_invalid` | The password is wrong. |
 | 404 | `not_found` | The ID, the share or the token is wrong. The response does not say which. |
+| 405 | `method_not_allowed` | The path does not support this method. |
 | 409 | `revision_conflict` | `baseRevision` is not the current revision. The body also has `revision`. |
 | 409 | `profile_exists` | The profile ID is in use. |
+| 413 | `payload_too_large` | The body is too large. |
 | 422 | `invalid` | The body is not valid. The body also has `errors`. |
-| 429 | `rate_limited` | There are too many requests. |
+| 429 | `rate_limited` | There are too many requests. See `Retry-After`. |
+| 500 | `server_error` | The server had an error. |
+| 503 | `unavailable` | The server is in maintenance. |
 
 ## `GET /catalogue`
 
@@ -52,7 +57,7 @@ Returns the published catalogue. It supports `ETag` and `If-None-Match`.
 }
 ```
 
-Returns 201 and the owner response. The revision is 1.
+The ID must be in lowercase, because it is part of the key derivation. Returns 201 and the owner response. The revision is 1.
 
 ## `GET /profiles/{id}`
 
@@ -96,4 +101,5 @@ Needs the read token of the share. Returns `id`, `cryptoVersion`, `revision`, `u
 ## Limits
 
 - A blob can have a maximum of 1,400,000 characters. A request can have a maximum of 32 sections and 50 shares.
+- The PHP and web server limits also apply. See `deployment.md`.
 - The server limits requests by IP address, and wrong passwords by profile or share.
