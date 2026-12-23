@@ -1,0 +1,9 @@
+{
+  "name": "OurKinks.fyi",
+  "short_name": "OurKinks",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#efeaf4",
+  "theme_color": "#2a1533",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

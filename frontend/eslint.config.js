@@ -3,7 +3,7 @@ import ts from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
 
 export default ts.config(
-  { ignores: ['dist', 'node_modules', 'test-results', 'playwright-report'] },
+  { ignores: ['src/sw.template.js', 'dist', 'node_modules', 'test-results', 'playwright-report'] },
   ...ts.configs.recommended,
   ...vue.configs['flat/recommended'],
   { files: ['**/*.vue'], languageOptions: { parserOptions: { parser: ts.parser } } },

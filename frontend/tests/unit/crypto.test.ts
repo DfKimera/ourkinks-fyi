@@ -43,7 +43,9 @@ describe('version 1 vectors', () => {
     Buffer.from(hkdfSync('sha256', secret, salt, info, 32))
 
   it('keeps the derived values', async () => {
-    expect(await accessToken(fixed)).toMatchInlineSnapshot(`"dOpDDy-K_JarIHs1CtpAfRyLznOKvIUtGX5pNJ1994U"`)
+    expect(await accessToken(fixed)).toMatchInlineSnapshot(
+      `"dOpDDy-K_JarIHs1CtpAfRyLznOKvIUtGX5pNJ1994U"`,
+    )
     expect(await shareLinkFor(fixed, fixedSalt)).toMatchInlineSnapshot(`
       {
         "kind": "share",
@@ -52,7 +54,9 @@ describe('version 1 vectors', () => {
         "shareKey": "anacToHe086NvMxVf3f4mqa4IILkVOVAce75UPipGOw",
       }
     `)
-    expect(await accessTokenHash(await shareLinkFor(fixed, fixedSalt))).toMatchInlineSnapshot(`"d3aebef3109ef24aab304171e26c938fd8dd51fd9dba9efda76f54979318d530"`)
+    expect(await accessTokenHash(await shareLinkFor(fixed, fixedSalt))).toMatchInlineSnapshot(
+      `"d3aebef3109ef24aab304171e26c938fd8dd51fd9dba9efda76f54979318d530"`,
+    )
   })
 
   it('agrees with an independent implementation', async () => {
