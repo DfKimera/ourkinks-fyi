@@ -29,3 +29,9 @@ Thumbs.db
 /public/css
 /public/js
 /public/fonts
+# scripts/build.sh puts the front-end application here.
+/resources/spa
+/public/assets
+/public/sw.js
+/public/icon.svg
+/public/manifest.webmanifest

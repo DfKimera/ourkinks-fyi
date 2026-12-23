@@ -1,19 +1,26 @@
 <?php
 
-use Illuminate\Support\Facades\File;
+beforeEach(function (): void {
+    $this->page = tempnam(sys_get_temp_dir(), 'spa');
+    file_put_contents($this->page, '<!doctype html><title>OurKinks.fyi</title>');
+    config(['ourkinks.spa_page' => $this->page]);
+});
 
-it('serves the built application for its paths', function (): void {
-    $public = storage_path('framework/testing/public-'.getmypid());
-    File::ensureDirectoryExists($public);
-    $this->app->usePublicPath($public);
+afterEach(fn () => @unlink($this->page));
 
-    $this->get('/manage')->assertNotFound();
+it('serves the application with security headers and no cookie', function (string $path): void {
+    $response = $this->get($path)->assertOk()
+        ->assertHeader('Referrer-Policy', 'no-referrer')
+        ->assertHeader('X-Content-Type-Options', 'nosniff');
 
-    File::put("{$public}/index.html", '<!doctype html>');
+    expect($response->headers->get('Content-Security-Policy'))
+        ->toContain("default-src 'none'", "script-src 'self'")
+        ->not->toContain('unsafe');
+    expect($response->headers->getCookies())->toBe([]);
+})->with(['/', '/manage', '/s', '/compare', '/administrator']);
 
-    $this->get('/')->assertOk();
-    $this->get('/manage')->assertOk()->assertCookieMissing(config('session.cookie'));
-    $this->get('/api/nothing')->assertNotFound()->assertJsonPath('code', 'not_found');
+it('gives 404 before the first build', function (): void {
+    config(['ourkinks.spa_page' => '/does/not/exist']);
 
-    File::deleteDirectory($public);
+    $this->get('/')->assertNotFound();
 });

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    // The build script puts the page of the front-end application here.
+    'spa_page' => resource_path('spa/index.html'),
 
     // The limits of docs/api.md.
     'limits' => [
