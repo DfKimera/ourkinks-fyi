@@ -64,6 +64,13 @@ export const newOwnerLink = (): OwnerLink => ({
 
 export const newShareSalt = () => toBase64Url(randomBytes(16))
 
+export const newShare = (label: string, sections: string[]): ShareSettings => ({
+  salt: newShareSalt(),
+  label,
+  sections,
+  createdAt: new Date().toISOString(),
+})
+
 export async function shareLinkFor(owner: OwnerLink, salt: string): Promise<ShareLink> {
   const key = await hkdf(
     fromBase64Url(owner.root),

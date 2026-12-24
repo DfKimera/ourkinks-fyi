@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { isNotFound, needsPassword } from '@/api/client'
-import { loadOwned, loadShare, openEncryptedFile, openReadableFile } from '@/api/sources'
+import {
+  loadOwned,
+  loadShare,
+  openEncryptedFile,
+  openReadableFile,
+  type OwnedProfile,
+} from '@/api/sources'
 import type { ProfileView } from '@/compare'
 import { formatShare, parseLink, parseShare, type ShareLink } from '@/crypto/links'
 import { isEncryptedFile } from '@/domain/files'
@@ -18,6 +24,8 @@ export interface Source {
    * never get into a comparison link.
    */
   link?: ShareLink
+  /** Only there if the user opened the profile with a management link. */
+  owner?: OwnedProfile
 }
 const props = defineProps<{ title: string; filesOnly?: boolean; exclude?: string }>()
 const emit = defineEmits<{ pick: [Source] }>()
@@ -49,7 +57,7 @@ const submit = () =>
     if (encrypted.value) return { view: await openEncryptedFile(encrypted.value, linkText.value) }
     const link = chosen.value ? parseLink(chosen.value.link) : parseShare(linkText.value)
     const typed = password.value || null
-    if (link.kind === 'owner') return { view: await loadOwned(link, typed) }
+    if (link.kind === 'owner') return loadOwned(link, typed)
     try {
       return { link, view: await loadShare(link, typed) }
     } catch (error) {

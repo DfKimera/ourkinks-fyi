@@ -77,6 +77,8 @@ The browser does not send the URL fragment to the server.
 
 The first field is the crypto version.
 
+A comparison link never contains a management link. If the user compares a profile that they can edit, the page uses one of its share links, or makes a new one.
+
 ## Passwords
 
 A password is an access control on the server, not a part of the encryption. The server stores an Argon2id hash. It checks the token first and then the password. It sends no ciphertext before both are correct.

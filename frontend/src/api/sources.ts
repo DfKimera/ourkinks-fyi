@@ -1,11 +1,29 @@
 import type { ProfileView } from '@/compare'
 import { parseLink, type OwnerLink, type ShareLink } from '@/crypto/links'
-import { CannotOpenError, openAsOwner, openAsShare } from '@/crypto/vault'
+import {
+  CannotOpenError,
+  newShare,
+  openAsOwner,
+  openAsShare,
+  sealVault,
+  type ShareSettings,
+} from '@/crypto/vault'
 import { defaultPicture } from '@/domain/avatar'
-import { fromStoredSections } from '@/domain/convert'
+import { fromStoredSections, toStoredSections } from '@/domain/convert'
 import { encryptedFileSchema } from '@/domain/files'
 import { loadProfile } from '@/domain/migrations'
+import { SCHEMA_VERSION } from '@/domain/profile'
 import { api } from './client'
+
+/** A profile that the user can edit, with its share links. */
+export interface OwnedProfile {
+  link: OwnerLink
+  password: string | null
+  shares: ShareSettings[]
+  protectedShares: string[]
+  /** A newer application made this profile. */
+  readOnly: boolean
+}
 
 interface Opened {
   sections: Record<string, unknown>
@@ -25,9 +43,39 @@ export async function loadShare(link: ShareLink, password: string | null): Promi
 }
 
 /** Loads a profile that the user can edit. The view has all sections. */
-export async function loadOwned(link: OwnerLink, password: string | null): Promise<ProfileView> {
+export async function loadOwned(link: OwnerLink, password: string | null) {
   const response = await api.read(link, password)
-  return toView(link.profileId, await openAsOwner(link, response, response.ownerEnvelope))
+  const opened = await openAsOwner(link, response, response.ownerEnvelope)
+  const view = toView(link.profileId, opened)
+  const owner: OwnedProfile = {
+    link,
+    password,
+    shares: opened.shares,
+    protectedShares: response.shares.filter((s) => s.hasPassword).map((s) => s.salt),
+    readOnly: view.profile.schemaVersion > SCHEMA_VERSION,
+  }
+  return { view, owner }
+}
+
+/** Adds a share link to the latest version of a profile. It does not change the answers. */
+export async function addShare(owner: OwnedProfile, label: string, sections: string[]) {
+  const { link, password } = owner
+  const response = await api.read(link, password)
+  const opened = await openAsOwner(link, response, response.ownerEnvelope)
+  const { profile, readOnly } = fromStoredSections(opened.sections, opened.picture)
+  if (readOnly) throw new Error('A newer version made this profile. Reload the page.')
+  const share = newShare(label, sections)
+  const shares = [...opened.shares, share]
+  const vault = await sealVault(
+    link,
+    response.revision + 1,
+    toStoredSections(profile),
+    shares,
+    profile.picture,
+  )
+  const updated = await api.update(link, password, response.revision, vault)
+  owner.shares = shares
+  return { share, updated }
 }
 
 /** Opens an encrypted file with a management link or a share link. No network is necessary. */

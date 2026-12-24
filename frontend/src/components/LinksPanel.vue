@@ -9,6 +9,7 @@ import { useEditor } from '@/stores/editor'
 import { useSaved } from '@/stores/saved'
 import ChoiceInput from './ChoiceInput.vue'
 import { formatOwner } from '@/crypto/links'
+import { newShare } from '@/crypto/vault'
 import CopyField from './CopyField.vue'
 import PasswordSetting from './PasswordSetting.vue'
 import ProfileTag from './ProfileTag.vue'
@@ -63,7 +64,7 @@ async function run(action: () => Promise<unknown>, done: string) {
 const add = () =>
   run(async () => {
     const name = label.value.trim() || `Link ${editor.shares.length + 1}`
-    await editor.save([...editor.shares, editor.newShare(name, [...(sections.value ?? [])])])
+    await editor.save([...editor.shares, newShare(name, [...(sections.value ?? [])])])
     label.value = ''
   }, 'The link is ready.')
 

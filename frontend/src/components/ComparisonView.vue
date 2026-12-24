@@ -117,6 +117,7 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         This page shows where to start a conversation. It is not consent. People can change their
         answers at any time.
       </p>
+      <slot name="actions" />
     </header>
 
     <nav v-if="result.availability.kinks !== 'hidden'" class="tally" aria-label="Kink groups">

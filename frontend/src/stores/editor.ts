@@ -5,7 +5,6 @@ import { formatOwner, formatShare, type OwnerLink } from '@/crypto/links'
 import {
   accessTokenHash,
   newOwnerLink,
-  newShareSalt,
   openAsOwner,
   sealVault,
   shareLinkFor,
@@ -63,6 +62,16 @@ export const useEditor = defineStore('editor', () => {
     protectedShares.value = response.shares.filter((s) => s.hasPassword).map((s) => s.salt)
   }
 
+  /**
+   * Another page added a share link to the profile that is open here. Changes that are not saved
+   * stay. If this copy was already old, the next save shows the usual conflict.
+   */
+  function takeShares(owner: OwnerLink, next: ShareSettings[], response: OwnerResponse) {
+    if (link.value?.profileId !== owner.profileId || revision !== response.revision - 1) return
+    shares.value = next
+    applyServerState(response)
+  }
+
   async function load(owner: OwnerLink, typedPassword: string | null) {
     const response = await api.read(owner, typedPassword)
     const opened = await openAsOwner(owner, response, response.ownerEnvelope)
@@ -107,13 +116,6 @@ export const useEditor = defineStore('editor', () => {
       saving.value = false
     }
   }
-
-  const newShare = (label: string, sections: string[]): ShareSettings => ({
-    salt: newShareSalt(),
-    label,
-    sections,
-    createdAt: new Date().toISOString(),
-  })
 
   const removeShare = (salt: string) => save(shares.value.filter((share) => share.salt !== salt))
 
@@ -176,9 +178,9 @@ export const useEditor = defineStore('editor', () => {
     dirty,
     alias,
     reset,
+    takeShares,
     load,
     save,
-    newShare,
     removeShare,
     updateShare,
     setPassword,

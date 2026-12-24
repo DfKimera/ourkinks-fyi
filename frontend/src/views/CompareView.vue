@@ -4,9 +4,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { isNotFound, needsPassword } from '@/api/client'
 import { loadShare } from '@/api/sources'
 import ComparisonView from '@/components/ComparisonView.vue'
-import CopyField from '@/components/CopyField.vue'
 import ProfileTag from '@/components/ProfileTag.vue'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
+import ShareComparison, { type SharedSide } from '@/components/ShareComparison.vue'
 import SourcePicker, { type Source } from '@/components/SourcePicker.vue'
 import { errorText } from '@/components/text'
 import {
@@ -24,6 +24,7 @@ const TITLES: Record<Side, string> = { a: 'First profile', b: 'Second profile' }
 const route = useRoute()
 const saved = useSaved()
 const router = useRouter()
+const sharing = ref(false)
 const sources = shallowReactive<Record<Side, Source | null>>({ a: null, b: null })
 const waiting = reactive<Record<Side, { link: ShareLink; message: string } | null>>({
   a: null,
@@ -61,6 +62,7 @@ watch(
   async (hash) => {
     if (route.path !== '/compare' || !hash) return
     if (url.value?.endsWith(hash)) return
+    sharing.value = false
     sources.a = sources.b = waiting.a = waiting.b = null
     message.value = ''
     loading.value = true
@@ -83,6 +85,17 @@ const same = computed(
   () => sources.a?.view.id !== undefined && sources.a.view.id === sources.b?.view.id,
 )
 
+/** Both profiles, if each one is on the server. A profile from a file has no link. */
+const sides = computed((): [SharedSide, SharedSide] | null => {
+  const [a, b] = SIDES.map((side) => {
+    const source = sources[side]
+    if (!source?.link && !source?.owner) return null
+    const { view, link, owner } = source
+    return { name: nameOf(source), picture: view.profile.picture, side, link, owner }
+  })
+  return a && b ? [a, b] : null
+})
+
 watch(url, () => {
   if (!sources.a?.link || !sources.b?.link || same.value) return
   const name = `${nameOf(sources.a)} and ${nameOf(sources.b)}`
@@ -95,16 +108,20 @@ watch(url, () => {
   <div class="page stack wide">
     <template v-if="sources.a && sources.b">
       <p v-if="same" class="panel" role="alert">These are the same profile.</p>
-      <ComparisonView :a="sources.a.view" :b="sources.b.view" />
-      <section v-if="url" class="stack">
-        <h2>Share this comparison</h2>
-        <p>Anyone with this link can open both profiles.</p>
-        <CopyField label="Comparison link" :value="url" />
-      </section>
-      <p v-else class="panel">
-        This comparison is only on this device. One of the profiles came from a file, or is your own
-        full profile. To get a link for this comparison, use a share link for each profile.
-      </p>
+      <ComparisonView :a="sources.a.view" :b="sources.b.view">
+        <template v-if="!same" #actions>
+          <div v-if="sides">
+            <button type="button" class="button" @click="sharing = true">
+              Share this comparison
+            </button>
+          </div>
+          <p v-else class="muted">
+            One of these profiles came from a file, so this comparison has no link. It is only on
+            this device.
+          </p>
+        </template>
+      </ComparisonView>
+      <ShareComparison v-if="sharing && sides" :sides="sides" @close="sharing = false" />
     </template>
     <template v-else>
       <header>

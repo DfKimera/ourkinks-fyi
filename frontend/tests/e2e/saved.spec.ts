@@ -46,7 +46,7 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   await expect(mine.getByRole('img')).toHaveAttribute('aria-label', first!)
   await mine.getByRole('button', { name: 'Try another animal' }).click()
   const chosen = await mine.getByRole('img').getAttribute('aria-label')
-  await saveNew(page)
+  const manage = await saveNew(page)
   await expect(page.getByText('This profile is in the saved list of this browser.')).toBeVisible()
   const foxShare = await makeShare(page, 'Owl')
   const other = await context.newPage()
@@ -76,6 +76,9 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   await expect(page.locator('.saved')).toHaveCount(2)
   await page.getByRole('link', { name: 'Fox', exact: true }).click()
   await expect(page.getByLabel('Alias')).toHaveValue('Fox')
+  // This change is not saved yet. A new share link from the compare page must not remove it.
+  await page.getByLabel('Alias').fill('Red Fox')
+  page.once('dialog', (dialog) => dialog.accept())
 
   // The compare page has the saved profiles. The animal is the same for all links of a profile.
   const animal = (scope: Locator) => scope.getByRole('img').first().getAttribute('aria-label')
@@ -96,9 +99,48 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   await form('Second profile').getByLabel('Share link').fill(owlShare)
   await form('Second profile').getByRole('button', { name: 'Open' }).click()
   await expect(page.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
-  // A management link gives no comparison link.
-  await expect(page.getByText('This comparison is only on this device.')).toBeVisible()
   expect(page.url()).not.toContain('#')
+
+  // The user can share it. The page makes a share link, because a management link is a secret.
+  await page.getByRole('button', { name: 'Share this comparison' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByLabel('Name (only you see it)')).toHaveValue('Comparison with Owl')
+  await expect(dialog.getByRole('checkbox', { name: 'Medical' })).not.toBeChecked()
+  const share = await new AxeBuilder({ page }).analyze()
+  expect(share.violations).toEqual([])
+  await dialog.getByRole('button', { name: 'Make the link' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Your comparison link' })).toBeVisible()
+  await expect(dialog).toContainText('Before you send it, ask Owl if that is OK.')
+  await dialog.getByText('Show the link').click()
+  const field = dialog.getByRole('textbox', { name: 'Comparison link' })
+  const url = await field.inputValue()
+  const root = manage.split('.').at(-1)!
+  expect(url).not.toContain(root)
+  expect(url).toContain(key(owlShare))
+  await dialog.getByRole('button', { name: 'Close' }).click()
+  // The next time, the page offers the same link.
+  await page.getByRole('button', { name: 'Share this comparison' }).click()
+  await expect(dialog.getByRole('radio', { name: 'Comparison with Owl' })).toBeChecked()
+  await dialog.getByRole('button', { name: 'Make the link' }).click()
+  await dialog.getByText('Show the link').click()
+  await expect(field).toHaveValue(url)
+  await dialog.getByRole('button', { name: 'Close' }).click()
+  const guest = await browser.newContext()
+  const reader = await guest.newPage()
+  await reader.goto(url)
+  await reader.getByRole('button', { name: 'I am 18 or older' }).click()
+  await expect(
+    reader.getByRole('heading', { name: 'Fox and Owl', includeHidden: true }),
+  ).toBeAttached()
+  await guest.close()
+  // The editor has the new link, and still has the change. The next save works.
+  await profiles(page)
+  await page.getByRole('link', { name: 'Fox', exact: true }).click()
+  await expect(page.getByLabel('Alias')).toHaveValue('Red Fox')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(page.getByText('Saved.')).toBeVisible()
+  await page.getByRole('button', { name: 'Links and files' }).click()
+  await expect(page.getByRole('heading', { name: 'Comparison with Owl' })).toBeVisible()
 
   // The user can stop, and this deletes the list.
   await profiles(page)
