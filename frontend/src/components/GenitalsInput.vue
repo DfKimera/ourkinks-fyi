@@ -68,8 +68,11 @@ function setDetail(part: GenitalPart, key: 'origin' | 'comfort', value?: string)
         <span>{{ PART_LABELS[part] }}</span>
       </label>
       <template v-if="section.parts?.[part]">
-        <fieldset v-for="detail in DETAILS" :key="detail.key" class="choices">
-          <legend class="sr">{{ PART_LABELS[part] }}: {{ detail.legend }}</legend>
+        <fieldset v-for="detail in DETAILS" :key="detail.key" class="choices single">
+          <legend>
+            <span class="sr">{{ PART_LABELS[part] }}: </span>{{ detail.legend }}
+            <small class="muted">Choose one</small>
+          </legend>
           <label v-for="option in detail.options" :key="option.id" class="choice">
             <input
               type="radio"
