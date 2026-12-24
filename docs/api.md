@@ -49,7 +49,7 @@ Returns the published catalogue. It supports `ETag` and `If-None-Match`.
 }
 ```
 
-- `description` is a short text below the name. `explanation` is the text of the information button.
+- `description` is a short text below the name. `explanation` is the text of the information button. It tells what the kink is. It does not judge the risk or give safety advice. The exceptions are the kinks in “Breath play”, which say that they can be fatal.
 - `group` puts kinks together in a category. `variants` are the types that the user can select.
 - `image` can be `null`. The file is in `frontend/public/kinks/`. The application does not load images from other sites. Always show the credit and the license.
 - Photos must be real, free to use (CC0, CC BY, CC BY-SA or public domain) and have a known source. Show equipment or persons with clothes. Do not show nudity, sexual acts or a face that a person can recognize.

@@ -122,3 +122,27 @@ it('changes the willingness label on a site that has the old one', function (): 
     $migration->up();
     expect(CatalogueVersion::count())->toBe($versions);
 });
+
+it('removes the safety advice and keeps the changes of an administrator', function (): void {
+    $migration = require database_path('migrations/2026_12_24_000005_remove_safety_advice.php');
+    $set = fn (string $slug, string $text) => Kink::firstWhere('slug', $slug)->update(['explanation' => $text]);
+    $text = fn (string $slug): string => collect(CatalogueVersion::latestPublished()->payload['categories'])
+        ->flatMap(fn (array $category): array => $category['kinks'])
+        ->firstWhere('id', $slug)['explanation'];
+    $expected = $text('anal-sex');
+    $versions = CatalogueVersion::count();
+
+    // The new texts need no change.
+    $migration->up();
+    expect(CatalogueVersion::count())->toBe($versions);
+
+    $set('anal-sex', $expected.' Go slowly and use a lot of lubricant.');
+    $set('latex', 'My own text. Avoid it if you have a latex allergy.');
+    $set('gun-play', 'My own text.');
+    $migration->up();
+
+    expect($text('anal-sex'))->toBe($expected)
+        ->and($text('latex'))->toBe('My own text.')
+        ->and($text('gun-play'))->toBe('My own text.')
+        ->and(CatalogueVersion::count())->toBe($versions + 1);
+});
