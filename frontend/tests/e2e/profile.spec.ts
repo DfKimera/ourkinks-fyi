@@ -56,6 +56,62 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
   await expect(page.getByText(/Not saved. This profile was changed in another tab/)).toBeVisible()
 })
 
+test('keeps the genitals section optional and discreet', async ({ page, context }) => {
+  const genitals = (target: typeof page) =>
+    target.getByRole('heading', { name: 'Genitals', exact: true })
+  const makeProfile = async (target: typeof page, alias: string) => {
+    await target.getByLabel('Alias').fill(alias)
+    await step(target, 'Genitals')
+    await expect(target.getByText(/you absolutely do not have to answer/)).toBeVisible()
+    await target.getByLabel('Vagina').check()
+    await target.getByLabel('and I had surgery to get it').check()
+    await target.getByLabel('and I’m unsure about it').check()
+    await target.getByLabel('Anus').check()
+    return saveNew(target)
+  }
+  await enter(page, '/new')
+  const manage = await makeProfile(page, 'Fox')
+  const hidden = await makeShare(page, 'Sam')
+  await page
+    .getByRole('group', { name: 'Sections in this link' })
+    .last()
+    .getByLabel('Genitals')
+    .check()
+  const shown = await makeShare(page, 'Alex')
+
+  // A link that hides the section does not mention it.
+  const other = await context.newPage()
+  await other.goto(hidden)
+  await expect(other.getByRole('heading', { name: 'Fox' })).toBeVisible()
+  await expect(other.getByText(/This link does not show: Medical, Triggers/)).toBeVisible()
+  await expect(other.getByText(/genitals/i)).toHaveCount(0)
+
+  await other.goto('/about')
+  await other.goto(shown)
+  await expect(genitals(other)).toBeVisible()
+  await expect(other.getByText('Vagina: had surgery to get it, unsure about it')).toBeVisible()
+  await expect(other.getByText('Anus', { exact: true })).toBeVisible()
+
+  // A comparison uses the section only if both links show it.
+  const key = (url: string) => url.split('#')[1]
+  await other.goto(`/compare#${key(shown)}~${key(hidden)}`)
+  await expect(other.getByRole('heading', { name: 'Fox (1) and Fox (2)' })).toBeVisible()
+  await expect(other.getByText(/genitals|vagina/i)).toHaveCount(0)
+  await other.goto('/about')
+  await other.goto(`/compare#${key(shown)}~${key(shown)}`)
+  await expect(genitals(other)).toBeVisible()
+
+  // The answers stay after a reload, and the owner can remove them.
+  await other.goto('/about')
+  await other.goto(manage)
+  await step(other, 'Genitals')
+  const origin = other.getByRole('group', { name: 'Vagina: How I got it' })
+  await expect(origin.getByLabel('and I had surgery to get it')).toBeChecked()
+  await other.getByLabel('Vagina').uncheck()
+  await other.getByLabel('Anus').uncheck()
+  await expect(other.getByRole('button', { name: 'Skip this section' })).toBeVisible()
+})
+
 test('asks for passwords, and deletes the profile', async ({ page, context }) => {
   await enter(page, '/new')
   await page.getByLabel('Alias').fill('Fox')
@@ -193,7 +249,9 @@ for (const scheme of ['light', 'dark'] as const) {
     await check('home')
     await page.goto('/new')
     await page.getByRole('button', { name: 'Add a point' }).click()
-    for (const name of ['You', 'Who you like', 'Dominance', 'Kinks', 'Touch map']) {
+    await step(page, 'Genitals')
+    await page.getByLabel('Penis').check()
+    for (const name of ['You', 'Genitals', 'Who you like', 'Dominance', 'Kinks', 'Touch map']) {
       await step(page, name)
       await check(name)
     }

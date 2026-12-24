@@ -129,6 +129,15 @@ describe('compareProfiles', () => {
     ])
   })
 
+  it('compares genitals only if both users answered and shared them', () => {
+    const answered = view({ genitals: { parts: { penis: {} } } })
+    const status = (other: ReturnType<typeof view>) =>
+      compareProfiles(answered, other, catalogue).availability.genitals
+    expect(status(answered)).toBe('both')
+    expect(status(view({ genitals: { parts: {} } }))).toBe('missing')
+    expect(status(view({}, ['genitals']))).toBe('hidden')
+  })
+
   it('separates hidden from missing sections', () => {
     const result = compareProfiles(
       view({ kinks: { answers: { massage } }, medical: { text: 'x' } }),

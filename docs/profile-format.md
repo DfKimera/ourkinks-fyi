@@ -16,7 +16,7 @@ This document describes schema version 1. The code is in `frontend/src/domain/`.
 - A missing section means that the user did not answer it. In a share, it can also mean that it is hidden. The share view knows the difference from the envelope.
 - Readers keep fields that they do not know.
 - Option and kink IDs come from the catalogue. Readers keep IDs that they do not know.
-- If you only add an optional field, do not increase the version. For all other changes, increase it and add a migration.
+- If you only add an optional field or section, do not increase the version. For all other changes, increase it and add a migration.
 - A profile with a newer version is read-only.
 
 ## Sections
@@ -25,6 +25,7 @@ This document describes schema version 1. The code is in `frontend/src/domain/`.
 |---|---|
 | `identity` | `alias`, `genders` (IDs), `presentations` (numbers), `comments` |
 | `orientation` | `orientations` (IDs), `comments` |
+| `genitals` | `parts`: `{ "<partId>": { origin, comfort } }` |
 | `presentationPreference` | `preferred`, `accepted`, `willing`, `notAccepted` (lists of `{ from, to }`), `comments` |
 | `dominance` | `roles`: `{ "<roleId>": { "appliesTo": [presentation IDs] } }`, `comments` |
 | `position` | The same as `dominance` |
@@ -33,6 +34,12 @@ This document describes schema version 1. The code is in `frontend/src/domain/`.
 | `safety`, `aftercare`, `medical`, `triggers` | `text` |
 
 Presentation numbers go from 0 (hyper masculine) to 100 (hyper feminine). 50 is androgynous. An empty `appliesTo` list means all presentations.
+
+### Genitals
+
+The part IDs are `penis`, `vagina` and `anus`. `origin` is `born` or `surgery`. `comfort` is `comfortable`, `uncomfortable` or `unsure`. A part without details is an answer.
+
+This section is discreet. A share view does not say that it is hidden. A comparison shows it only if both users answered and shared it.
 
 ### Kink answer
 

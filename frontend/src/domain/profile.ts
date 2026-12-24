@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { BODY_LEVELS, BODY_VIEWS } from './body'
+import { GENITAL_COMFORTS, GENITAL_ORIGINS } from './genitals'
 
 // Zod must not compile code at run time, because the CSP does not permit it.
 z.config({ jitless: true })
@@ -39,6 +40,15 @@ const bodyMap = z.looseObject({
   strokes: z.array(stroke).optional(),
   comments,
 })
+const genital = z
+  .looseObject({
+    origin: z.enum(GENITAL_ORIGINS).optional(),
+    comfort: z.enum(GENITAL_COMFORTS).optional(),
+  })
+  .optional()
+const genitals = z.looseObject({
+  parts: z.looseObject({ penis: genital, vagina: genital, anus: genital }).optional(),
+})
 
 export const sectionSchemas = {
   identity: z.looseObject({
@@ -48,6 +58,7 @@ export const sectionSchemas = {
     comments,
   }),
   orientation: z.looseObject({ orientations: z.array(z.string()).optional(), comments }),
+  genitals,
   presentationPreference: z.looseObject({
     preferred: ranges,
     accepted: ranges,
@@ -82,6 +93,7 @@ export type Range = z.infer<typeof range>
 export type Stroke = z.infer<typeof stroke>
 export type BodyMap = z.infer<typeof bodyMap>
 export type RoleSection = z.infer<typeof roles>
+export type Genitals = z.infer<typeof genitals>
 
 export function emptyProfile(): Profile {
   return { format: PROFILE_FORMAT, schemaVersion: SCHEMA_VERSION, sections: {} }
@@ -102,6 +114,12 @@ export function isKinkAnswered(answer: KinkAnswer | undefined): boolean {
   return Object.entries(answer).some(([key, value]) => key !== 'label' && !isBlank(value))
 }
 
+/** Tells if a section has no answers. A role or a body part without details is an answer. */
+export function isSectionBlank(section: unknown): boolean {
+  const { roles, parts, ...rest } = (section ?? {}) as { roles?: object; parts?: object }
+  return !Object.keys(roles ?? {}).length && !Object.keys(parts ?? {}).length && isBlank(rest)
+}
+
 /** Removes sections and kinks that have no answers. */
 export function pruneProfile(profile: Profile): Profile {
   const sections: Record<string, unknown> = {}
@@ -113,11 +131,7 @@ export function pruneProfile(profile: Profile): Profile {
       )
       const pruned = { ...kinks, answers }
       if (!isBlank(pruned)) sections[id] = pruned
-    } else if (id === 'dominance' || id === 'position') {
-      // A role without presentations is an answer: it applies to all of them.
-      const { roles: chosen, ...rest } = section as RoleSection
-      if (Object.keys(chosen ?? {}).length > 0 || !isBlank(rest)) sections[id] = section
-    } else if (!isBlank(section)) {
+    } else if (!isSectionBlank(section)) {
       sections[id] = section
     }
   }

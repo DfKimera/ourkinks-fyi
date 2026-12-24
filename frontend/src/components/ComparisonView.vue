@@ -12,6 +12,7 @@ import { SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
 import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
+import GenitalsView from './GenitalsView.vue'
 import { describePoint } from './text'
 
 const props = defineProps<{ a: ProfileView; b: ProfileView }>()
@@ -140,6 +141,17 @@ const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
         </li>
       </ul>
       <p v-else class="muted">There are not enough answers to compare. Some may not be shared.</p>
+    </section>
+
+    <!-- If one person did not answer or share this section, the page does not mention it. -->
+    <section v-if="result.availability.genitals === 'both'" class="summary">
+      <h2>{{ SECTION_INFO.genitals.label }}</h2>
+      <div class="answers">
+        <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
+          <strong class="owner">{{ names[side] }}</strong>
+          <GenitalsView :section="props[side].profile.sections.genitals!" />
+        </div>
+      </div>
     </section>
 
     <section v-for="id in ROLES" :key="id" class="summary">

@@ -1,7 +1,7 @@
 import type { Catalogue } from '../domain/catalogue'
 import {
-  isBlank,
   isKinkAnswered,
+  isSectionBlank,
   SECTION_IDS,
   type KinkAnswer,
   type Profile,
@@ -49,11 +49,7 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
   const availability = Object.fromEntries(
     SECTION_IDS.map((id): [SectionId, Availability] => {
       if (a.hidden.includes(id) || b.hidden.includes(id)) return [id, 'hidden']
-      const answered = (section: unknown) => {
-        const roles = (section as { roles?: object } | undefined)?.roles
-        return Object.keys(roles ?? {}).length > 0 || !isBlank(section)
-      }
-      return [id, answered(sa[id]) && answered(sb[id]) ? 'both' : 'missing']
+      return [id, isSectionBlank(sa[id]) || isSectionBlank(sb[id]) ? 'missing' : 'both']
     }),
   ) as Record<SectionId, Availability>
 

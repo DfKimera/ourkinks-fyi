@@ -3,6 +3,7 @@ import type { SectionId } from './profile'
 export const SECTION_INFO: Record<SectionId, { label: string; hint: string }> = {
   identity: { label: 'You', hint: 'Your alias, your gender and how you present.' },
   orientation: { label: 'Orientation', hint: 'Select all that apply to you.' },
+  genitals: { label: 'Genitals', hint: 'This section is optional. Select all that you have.' },
   presentationPreference: {
     label: 'Who you like',
     hint: 'Mark the gender presentations that you like in a partner.',
@@ -22,4 +23,7 @@ export const SECTION_INFO: Record<SectionId, { label: string; hint: string }> = 
 }
 
 /** New share links hide these sections until the owner selects them. */
-export const PRIVATE_SECTIONS: SectionId[] = ['medical', 'triggers']
+export const PRIVATE_SECTIONS: SectionId[] = ['genitals', 'medical', 'triggers']
+
+/** If one of these sections is hidden or has no answers, other people do not see that it exists. */
+export const DISCREET_SECTIONS: SectionId[] = ['genitals']

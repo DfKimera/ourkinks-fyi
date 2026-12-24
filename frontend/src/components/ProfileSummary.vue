@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 import type { ProfileView } from '@/compare'
 import { isKinkAnswered, SECTION_IDS, type SectionId } from '@/domain/profile'
-import { SECTION_INFO } from '@/domain/sections'
+import { DISCREET_SECTIONS, SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
 import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
+import GenitalsView from './GenitalsView.vue'
 import SpectrumScale from './SpectrumScale.vue'
 import { labelsOf } from './text'
 
@@ -17,7 +18,9 @@ const p = computed(() => store.parameters)
 const visible = computed(() =>
   SECTION_IDS.filter((id) => s.value[id] && !props.view.hidden.includes(id)),
 )
-const hidden = computed(() => SECTION_IDS.filter((id) => props.view.hidden.includes(id)))
+const hidden = computed(() =>
+  SECTION_IDS.filter((id) => props.view.hidden.includes(id) && !DISCREET_SECTIONS.includes(id)),
+)
 
 const roles = (id: 'dominance' | 'position') => {
   const options = id === 'dominance' ? p.value.dominanceRoles : p.value.positionRoles
@@ -68,6 +71,7 @@ const textOf = (id: SectionId) => (s.value[id] as { text?: string }).text
       <p v-else-if="id === 'orientation'">
         {{ labelsOf(p.orientations, s.orientation?.orientations).join(', ') }}
       </p>
+      <GenitalsView v-else-if="id === 'genitals'" :section="s.genitals!" />
       <SpectrumScale v-else-if="id === 'presentationPreference'" :marks="preferenceMarks" />
       <ul v-else-if="id === 'dominance' || id === 'position'">
         <li v-for="role in roles(id)" :key="role">{{ role }}</li>

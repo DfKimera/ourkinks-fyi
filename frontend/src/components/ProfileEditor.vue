@@ -9,6 +9,7 @@ import { useEditor } from '@/stores/editor'
 import BodyMapInput from './BodyMapInput.vue'
 import ChoiceInput from './ChoiceInput.vue'
 import CommentInput from './CommentInput.vue'
+import GenitalsInput from './GenitalsInput.vue'
 import KinksInput from './KinksInput.vue'
 import LinksPanel from './LinksPanel.vue'
 import PointsInput from './PointsInput.vue'
@@ -132,6 +133,8 @@ const TEXT_STEPS: Step[] = ['safety', 'aftercare', 'medical', 'triggers']
         />
         <CommentInput v-model="editor.section('orientation').comments" />
       </div>
+
+      <GenitalsInput v-else-if="step === 'genitals'" :section="editor.section('genitals')" />
 
       <div v-else-if="step === 'presentationPreference'" class="stack">
         <RangesInput

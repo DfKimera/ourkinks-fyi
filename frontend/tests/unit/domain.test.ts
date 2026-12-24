@@ -46,6 +46,7 @@ describe('profile', () => {
         identity: { alias: ' ', genders: [] },
         dominance: { roles: { switch: { appliesTo: [] } } },
         position: { roles: {} },
+        genitals: { parts: { vagina: {} } },
         kinks: {
           answers: {
             massage: { label: 'Massage', interest: 0 },
@@ -56,8 +57,11 @@ describe('profile', () => {
     })
     expect(pruned.sections).toEqual({
       dominance: { roles: { switch: { appliesTo: [] } } },
+      genitals: { parts: { vagina: {} } },
       kinks: { answers: { massage: { label: 'Massage', interest: 0 } } },
     })
+    const opted = { ...emptyProfile(), sections: { genitals: { parts: {} } } }
+    expect(pruneProfile(opted).sections).toEqual({})
   })
 })
 
