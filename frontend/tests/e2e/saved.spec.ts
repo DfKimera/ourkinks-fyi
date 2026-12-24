@@ -92,6 +92,34 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   expect(await stored(page)).toBe('{"v":1,"mode":"off"}')
 })
 
+test('asks to save only after the user starts or opens a profile', async ({ page, context }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'I am 18 or older' }).click()
+  const title = page.getByRole('heading', { level: 1 })
+  const dialog = page.getByRole('dialog')
+  await expect(title).toHaveText('Talk about what you both want')
+  await expect(dialog).toHaveCount(0)
+  for (const path of ['/compare', '/open']) {
+    await page.goto(path)
+    await expect(title).toBeVisible()
+    await expect(dialog).toHaveCount(0)
+  }
+  await home(page)
+  await page.getByRole('link', { name: 'Make my profile' }).click()
+  await expect(dialog).toBeVisible()
+  // The user can close the dialog without a choice. A profile link asks again on the next visit.
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await page.getByLabel('Alias').fill('Fox')
+  const manage = await saveNew(page)
+  const other = await context.newPage()
+  await other.goto('/')
+  await expect(other.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(other.getByRole('dialog')).toHaveCount(0)
+  await other.goto(manage)
+  await expect(other.getByRole('dialog')).toBeVisible()
+})
+
 test('protects the saved list with a password', async ({ page }) => {
   await page.goto('/new')
   await page.getByRole('button', { name: 'I am 18 or older' }).click()

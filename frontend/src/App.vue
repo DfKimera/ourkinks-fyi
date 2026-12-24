@@ -16,10 +16,18 @@ useCatalogue().refresh()
 
 /** The user closed the dialog without a choice. The next visit asks again. */
 const later = ref(false)
+/** The question has a meaning only after the user starts or opens a profile. */
+const hasProfile = computed(
+  () => route.path === '/new' || saved.pending.length > 0 || saved.oldItems.length > 0,
+)
 const askToSave = computed(
   () =>
     saved.asking ||
-    (device.adult && saved.mode === 'undecided' && !later.value && route.path !== '/about'),
+    (device.adult &&
+      saved.mode === 'undecided' &&
+      !later.value &&
+      hasProfile.value &&
+      route.path !== '/about'),
 )
 function closeDialog() {
   later.value = true
