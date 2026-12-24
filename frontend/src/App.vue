@@ -44,9 +44,12 @@ function closeDialog() {
   <main>
     <details
       v-if="saved.locked && saved.pending.length && $route.path !== '/'"
-      class="panel unlock"
+      class="panel locked"
     >
-      <summary>Your saved list is locked. Unlock it to add this page.</summary>
+      <summary>
+        <span class="icon" aria-hidden="true">🔒</span>Your saved list is locked. Unlock it to add
+        this page.
+      </summary>
       <UnlockForm />
     </details>
     <div v-if="!device.adult && $route.path !== '/about'" class="panel narrow stack gate">

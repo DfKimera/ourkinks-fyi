@@ -21,7 +21,10 @@ const example = [
         <RouterLink class="button" to="/new">Make a profile</RouterLink>
         <RouterLink class="button quiet" to="/compare">Compare two profiles</RouterLink>
       </div>
-      <UnlockForm v-if="saved.locked" />
+      <div v-if="saved.locked" class="panel locked stack">
+        <h2><span class="icon" aria-hidden="true">🔒</span>Your saved list is locked</h2>
+        <UnlockForm />
+      </div>
       <SavedList v-else />
     </section>
     <section v-else class="hero">

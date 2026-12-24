@@ -131,7 +131,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
     </nav>
 
     <section class="summary">
-      <h2>Presentation</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO.presentationPreference.icon }}</span
+        >Presentation
+      </h2>
       <ul v-if="presentation.length" class="plain">
         <li v-for="line in presentation" :key="line.text" :class="{ warning: line.bad }">
           {{ line.text }}
@@ -142,7 +145,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 
     <!-- If one person did not answer or share this section, the page does not mention it. -->
     <section v-if="result.availability.genitals === 'both'" class="summary">
-      <h2>{{ SECTION_INFO.genitals.label }}</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO.genitals.icon }}</span
+        >{{ SECTION_INFO.genitals.label }}
+      </h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
           <strong class="owner">{{ names[side] }}</strong>
@@ -152,7 +158,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
     </section>
 
     <section v-for="id in ROLES" :key="id" class="summary">
-      <h2>{{ SECTION_INFO[id].label }}</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span
+        >{{ SECTION_INFO[id].label }}
+      </h2>
       <p v-if="result.availability[id] !== 'both'" class="muted">{{ missingText(id) }}</p>
       <p v-else-if="!result[id].length">
         No roles apply to each other’s presentation. Talk about this.
@@ -179,7 +188,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
     </section>
 
     <section class="summary">
-      <h2>Kinks</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO.kinks.icon }}</span
+        >Kinks
+      </h2>
       <p v-if="result.availability.kinks !== 'both'" class="muted">{{ missingText('kinks') }}</p>
       <template v-for="group in GROUPS" :key="group.id">
         <details
@@ -228,7 +240,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
     </section>
 
     <section v-for="map in MAPS.filter((item) => inUse(item.id))" :key="map.id" class="summary">
-      <h2>{{ SECTION_INFO[map.id].label }}</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[map.id].icon }}</span
+        >{{ SECTION_INFO[map.id].label }}
+      </h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`" class="stack">
           <strong class="owner">{{ names[side] }}</strong>
@@ -245,7 +260,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
     </section>
 
     <section v-for="id in TEXTS.filter(inUse)" :key="id" class="summary">
-      <h2>{{ SECTION_INFO[id].label }}</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span
+        >{{ SECTION_INFO[id].label }}
+      </h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
           <strong class="owner">{{ names[side] }}</strong>

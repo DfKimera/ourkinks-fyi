@@ -29,8 +29,12 @@ const message = ref('')
 const heading = ref<HTMLElement>()
 
 const steps = computed(() => [
-  ...SECTION_IDS.map((id) => ({ id: id as Step, label: SECTION_INFO[id].label })),
-  { id: 'links' as Step, label: 'Links and files' },
+  ...SECTION_IDS.map((id) => ({
+    id: id as Step,
+    icon: SECTION_INFO[id].icon,
+    label: SECTION_INFO[id].label,
+  })),
+  { id: 'links' as Step, icon: '🔗', label: 'Links and files' },
 ])
 const filled = computed(() => new Set(Object.keys(pruneProfile(editor.profile).sections)))
 const position = computed(() => steps.value.findIndex((item) => item.id === step.value))
@@ -86,7 +90,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
         :aria-current="step === item.id ? 'step' : undefined"
         @click="go(item.id)"
       >
-        {{ item.label
+        <span class="icon" aria-hidden="true">{{ item.icon }}</span>{{ item.label
         }}<span v-if="filled.has(item.id)" class="tick" title="Has answers"
           ><span class="sr">, has answers</span></span
         >
@@ -100,7 +104,9 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
       </p>
       <header class="step-head">
         <h1 ref="heading" tabindex="-1">
-          {{ step === 'links' ? 'Links and files' : SECTION_INFO[step].label }}
+          <span class="icon" aria-hidden="true">{{ steps[position]!.icon }}</span>{{
+            steps[position]!.label
+          }}
         </h1>
         <p class="muted">
           {{

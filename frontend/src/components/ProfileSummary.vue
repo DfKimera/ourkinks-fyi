@@ -59,7 +59,10 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
   <div class="stack wide">
     <p v-if="!visible.length">This profile has no answers yet.</p>
     <section v-for="id in visible" :key="id" class="summary" :aria-label="SECTION_INFO[id].label">
-      <h2>{{ SECTION_INFO[id].label }}</h2>
+      <h2>
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span
+        >{{ SECTION_INFO[id].label }}
+      </h2>
       <template v-if="id === 'identity'">
         <p v-if="s.identity?.genders?.length">
           {{ labelsOf(p.genders, s.identity.genders).join(', ') }}

@@ -7,6 +7,7 @@
   --line: light-dark(#cfc3d9, #503c5e);
   --plum: light-dark(#6b2c91, #cf9bee);
   --teal: light-dark(#0b6e6a, #63cdc5);
+  --amber: light-dark(#a86400, #e9b44c);
   --rose: light-dark(#b3254f, #ff8fae);
   --on-plum: light-dark(#ffffff, #1d1026);
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -679,8 +680,18 @@ select.pick,
   color: var(--plum);
   margin-right: 0.5rem;
 }
-.unlock {
+.locked {
+  background: color-mix(in srgb, var(--amber) 18%, var(--surface));
+  border: 2px solid var(--amber);
+}
+main > .locked {
   margin-bottom: 1.5rem;
+}
+.icon {
+  display: inline-block;
+  margin-right: 0.35em;
+  text-align: center;
+  font-weight: 400;
 }
 .dialog {
   width: min(38rem, calc(100vw - 2rem));
@@ -876,7 +887,7 @@ select.pick,
 }
 .steps button {
   display: flex;
-  justify-content: space-between;
+  justify-content: start;
   align-items: center;
   gap: 0.75rem;
   min-height: 2.5rem;
@@ -897,7 +908,11 @@ select.pick,
   border-color: var(--plum);
   font-weight: 700;
 }
+.steps .icon {
+  width: 1.5em;
+}
 .tick {
+  margin-left: auto;
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
