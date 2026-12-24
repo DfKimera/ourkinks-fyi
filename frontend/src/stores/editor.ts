@@ -11,6 +11,7 @@ import {
   shareLinkFor,
   type ShareSettings,
 } from '@/crypto/vault'
+import { defaultPicture, newPicture } from '@/domain/avatar'
 import { fromStoredSections, toStoredSections } from '@/domain/convert'
 import { ENCRYPTED_FORMAT, type EncryptedFile } from '@/domain/files'
 import {
@@ -27,7 +28,7 @@ const fingerprint = (profile: Profile) => JSON.stringify(pruneProfile(profile))
 export const useEditor = defineStore('editor', () => {
   const saved = useSaved()
   const link = ref<OwnerLink | null>(null)
-  const profile = ref<Profile>(emptyProfile())
+  const profile = ref<Profile>({ ...emptyProfile(), picture: newPicture() })
   const shares = ref<ShareSettings[]>([])
   const protectedShares = ref<string[]>([])
   const hasPassword = ref(false)
@@ -42,17 +43,19 @@ export const useEditor = defineStore('editor', () => {
 
   function reset(draft: Profile = emptyProfile()) {
     link.value = null
-    profile.value = draft
+    profile.value = { ...draft, picture: draft.picture ?? newPicture() }
     shares.value = []
     protectedShares.value = []
     hasPassword.value = false
     readOnly.value = false
     revision = 0
     password = null
-    savedPrint.value = fingerprint(emptyProfile())
+    // The first picture is not a change that the user made.
+    savedPrint.value = fingerprint({ ...emptyProfile(), picture: profile.value.picture })
   }
 
-  const recordProfile = () => void saved.record('owner', formatOwner(link.value!), alias.value)
+  const recordProfile = () =>
+    void saved.record('owner', formatOwner(link.value!), alias.value, [profile.value.picture!])
 
   function applyServerState(response: OwnerResponse) {
     revision = response.revision
@@ -63,13 +66,16 @@ export const useEditor = defineStore('editor', () => {
   async function load(owner: OwnerLink, typedPassword: string | null) {
     const response = await api.read(owner, typedPassword)
     const opened = await openAsOwner(owner, response, response.ownerEnvelope)
-    const loaded = fromStoredSections(opened.sections)
+    const loaded = fromStoredSections(
+      opened.sections,
+      opened.picture ?? defaultPicture(owner.profileId),
+    )
     reset(loaded.profile)
     link.value = owner
     password = typedPassword
     shares.value = opened.shares
     readOnly.value = loaded.readOnly
-    savedPrint.value = fingerprint(loaded.profile)
+    savedPrint.value = fingerprint(profile.value)
     applyServerState(response)
     recordProfile()
   }
@@ -82,7 +88,13 @@ export const useEditor = defineStore('editor', () => {
       const pruned = pruneProfile(profile.value)
       const print = JSON.stringify(pruned)
       const owner = link.value ?? newOwnerLink()
-      const vault = await sealVault(owner, revision + 1, toStoredSections(pruned), nextShares)
+      const vault = await sealVault(
+        owner,
+        revision + 1,
+        toStoredSections(pruned),
+        nextShares,
+        pruned.picture,
+      )
       const response = link.value
         ? await api.update(owner, password, revision, vault)
         : await api.create(owner, await accessTokenHash(owner), vault)
@@ -133,7 +145,7 @@ export const useEditor = defineStore('editor', () => {
   async function encryptedFile(): Promise<EncryptedFile> {
     const owner = link.value!
     const sections = toStoredSections(pruneProfile(profile.value))
-    const vault = await sealVault(owner, revision, sections, shares.value)
+    const vault = await sealVault(owner, revision, sections, shares.value, profile.value.picture)
     return {
       format: ENCRYPTED_FORMAT,
       fileVersion: 1,

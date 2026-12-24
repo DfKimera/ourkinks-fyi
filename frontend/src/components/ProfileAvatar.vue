@@ -11,9 +11,9 @@ import {
   type Paint,
 } from './avatarShapes'
 
-/** An animal that is always the same for one profile. */
-const props = defineProps<{ id: string; size?: 'small' | 'large' }>()
-const avatar = computed(() => avatarOf(props.id))
+/** The animal of a profile. Use `ProfileTag` to show it with the name. */
+const props = defineProps<{ picture: string; decorative?: boolean }>()
+const avatar = computed(() => avatarOf(props.picture))
 const parts = computed(() => [
   ...ANIMAL_PARTS[avatar.value.animal],
   ...EXTRA_PARTS[avatar.value.extra],
@@ -27,8 +27,14 @@ const label = computed(() => describeAvatar(avatar.value))
 </script>
 
 <template>
-  <svg class="avatar" :class="size" viewBox="0 0 100 100" role="img" :aria-label="label">
-    <title>{{ label }}</title>
+  <svg
+    class="avatar"
+    viewBox="0 0 100 100"
+    :role="decorative ? undefined : 'img'"
+    :aria-label="decorative ? undefined : label"
+    :aria-hidden="decorative || undefined"
+  >
+    <title v-if="!decorative">{{ label }}</title>
     <rect width="100" height="100" :fill="BACKDROP_COLORS[avatar.backdrop]" />
     <template v-for="(part, index) in parts" :key="index">
       <path

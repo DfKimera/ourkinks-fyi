@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { avatarOf, describeAvatar } from '@/domain/avatar'
+import { avatarOf, defaultPicture, describeAvatar, isPicture, newPicture } from '@/domain/avatar'
 import { catalogueSchema, findKink, searchKinks } from '@/domain/catalogue'
 import snapshot from '@/domain/catalogue.snapshot.json'
 import { fromStoredSections, toStoredSections } from '@/domain/convert'
@@ -154,7 +154,10 @@ describe('version 1 to 2', () => {
 
 describe('avatar', () => {
   it('is always the same for a profile ID', () => {
-    const avatar = avatarOf('1b0a0903-0201-4000-8000-000000000000')
+    const picture = defaultPicture('1b0a0903-0201-4000-8000-000000000000')
+    // It keeps the choices only, not the bytes of the ID.
+    expect(picture).toBe('0b02010302')
+    const avatar = avatarOf(picture)
     expect(avatar).toEqual({
       animal: 'lion',
       coat: 'brown',
@@ -163,6 +166,24 @@ describe('avatar', () => {
       accent: 2,
     })
     expect(describeAvatar(avatar)).toBe('Brown lion with a bow')
+  })
+
+  it('makes a different picture each time', () => {
+    let picture = newPicture()
+    for (let i = 0; i < 200; i++) {
+      const next = newPicture(picture)
+      expect(isPicture(next)).toBe(true)
+      expect(next).not.toBe(picture)
+      expect(describeAvatar(avatarOf(next))).not.toContain('undefined')
+      picture = next
+    }
+  })
+
+  it('stays in a profile file, and a bad picture does not stop the profile', () => {
+    expect(loadProfile({ ...emptyProfile(), picture: '0b02010302' }).profile.picture).toBe(
+      '0b02010302',
+    )
+    expect(loadProfile({ ...emptyProfile(), picture: '<svg>' }).profile.picture).toBeUndefined()
   })
 })
 

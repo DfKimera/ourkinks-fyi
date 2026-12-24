@@ -704,15 +704,65 @@ legend small {
   height: 3rem;
   border-radius: 28%;
 }
-.avatar.small {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-right: 0.4rem;
+/* The animal and the name of a person. It looks the same on each page. */
+.profile-tag {
+  --who: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  color: var(--who);
+}
+.profile-tag[data-side='b'] {
+  --who: var(--teal);
+}
+.profile-tag .avatar {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--who);
+}
+.who {
+  display: grid;
+  min-width: 0;
+}
+.who-name {
+  font: 650 1.2rem/1.2 var(--display);
+  overflow-wrap: anywhere;
+}
+.who small {
+  color: var(--ink);
+}
+.profile-tag.small {
+  gap: 0.4rem;
+  padding: 0.1rem 0.7rem 0.1rem 0.1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--who) 12%, var(--surface));
   vertical-align: middle;
 }
-.avatar.large {
-  width: 5rem;
-  height: 5rem;
+.profile-tag.small .avatar {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.profile-tag.small .who-name {
+  font: 700 1rem/1.3 var(--text);
+}
+.profile-tag.large {
+  gap: 1.1rem;
+}
+.profile-tag.large .avatar {
+  width: clamp(5rem, 18vw, 7rem);
+  height: clamp(5rem, 18vw, 7rem);
+}
+.profile-tag.large .who-name {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+}
+.picture-input {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: center;
+  gap: 1.25rem 2rem;
 }
 .avatars {
   display: flex;
@@ -866,9 +916,14 @@ select.pick,
   border-left: 6px solid var(--line);
   overflow-wrap: anywhere;
 }
-.saved > div {
+.saved > :first-child {
   flex: 1;
   min-width: 0;
+}
+.saved-pair {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 .saved a {
   font: 650 1.2rem var(--display);
@@ -1210,12 +1265,10 @@ main > .locked {
   background: var(--rose);
   color: light-dark(#fff, #1d1026);
 }
-.person-a,
-.side-a .owner {
+.person-a {
   color: var(--plum);
 }
-.person-b,
-.side-b .owner {
+.person-b {
   color: var(--teal);
 }
 .side-a {

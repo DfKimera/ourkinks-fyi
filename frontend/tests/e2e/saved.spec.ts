@@ -34,6 +34,14 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
 
   await page.goto('/new')
   await page.getByLabel('Alias').fill('Fox')
+  // The user selects an animal, and can go back to an earlier one.
+  const mine = page.getByRole('region', { name: 'Your animal' })
+  const first = await mine.getByRole('img').getAttribute('aria-label')
+  await mine.getByRole('button', { name: 'Try another animal' }).click()
+  await mine.getByRole('button', { name: 'Previous animal' }).click()
+  await expect(mine.getByRole('img')).toHaveAttribute('aria-label', first!)
+  await mine.getByRole('button', { name: 'Try another animal' }).click()
+  const chosen = await mine.getByRole('img').getAttribute('aria-label')
   await saveNew(page)
   await expect(page.getByText('This profile is in the saved list of this browser.')).toBeVisible()
   const foxShare = await makeShare(page, 'Owl')
@@ -65,6 +73,7 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   const animal = (scope: Locator) => scope.getByRole('img').first().getAttribute('aria-label')
   await home(page)
   const savedAnimal = await animal(page.locator('.saved[data-kind=owner]'))
+  expect(savedAnimal).toBe(chosen)
   await page
     .getByRole('navigation', { name: 'Main' })
     .getByRole('link', { name: 'Compare' })

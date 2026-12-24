@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { deriveLocalKey, openLocal, sealLocal } from '@/crypto/local'
 import {
   addItems,
+  pictureIn,
   removeItem,
   removeProfileItems,
   savedPath,
@@ -42,6 +43,14 @@ describe('saved list', () => {
     expect(addItems(marked, [again])).toEqual([{ ...again, marks: ['gags'] }, owner])
     expect(addItems(marked, [{ ...again, marks: ['rope'] }])[0]!.marks).toEqual(['gags', 'rope'])
     expect(addItems(setMarks(marked, share.link, []), [again])[0]).toEqual(again)
+  })
+
+  it('finds the latest picture of a profile', () => {
+    const list = [{ ...comparison, pictures: ['0101010101', '0202020202'] }, share]
+    expect(pictureIn(list, 'owl')).toBe('0101010101')
+    expect(pictureIn(list, 'cat')).toBe('0202020202')
+    // A list from an earlier version has no pictures.
+    expect(pictureIn([share], 'owl')).toMatch(/^[0-9a-f]{10}$/)
   })
 
   it('makes the path of each item', () => {

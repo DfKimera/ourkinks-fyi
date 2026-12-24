@@ -11,7 +11,7 @@ import ChoiceInput from './ChoiceInput.vue'
 import { formatOwner } from '@/crypto/links'
 import CopyField from './CopyField.vue'
 import PasswordSetting from './PasswordSetting.vue'
-import ProfileAvatar from './ProfileAvatar.vue'
+import ProfileTag from './ProfileTag.vue'
 import { errorText } from './text'
 
 const editor = useEditor()
@@ -98,10 +98,11 @@ const removeProfile = () => {
 <template>
   <div class="stack wide">
     <div class="named">
-      <ProfileAvatar :id="editor.link!.profileId" size="large" />
+      <ProfileTag :name="editor.alias" :picture="editor.profile.picture" size="large" />
       <p>
-        This animal is the picture of this profile. Everyone with a link sees the same one, so you
-        can tell profiles with similar names apart.
+        Everyone with a link sees you like this. You can change your animal in “{{
+          SECTION_INFO.identity.label
+        }}”.
       </p>
     </div>
     <section class="stack">

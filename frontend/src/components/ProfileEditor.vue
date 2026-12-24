@@ -14,7 +14,8 @@ import GenitalsInput from './GenitalsInput.vue'
 import KinksInput from './KinksInput.vue'
 import LinksPanel from './LinksPanel.vue'
 import PointsInput from './PointsInput.vue'
-import ProfileAvatar from './ProfileAvatar.vue'
+import PictureInput from './PictureInput.vue'
+import ProfileTag from './ProfileTag.vue'
 import RangesInput from './RangesInput.vue'
 import RoleInput from './RoleInput.vue'
 import SocialsInput from './SocialsInput.vue'
@@ -119,6 +120,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
       </header>
 
       <div v-if="step === 'identity'" class="stack">
+        <PictureInput />
         <label class="field">
           <span>Alias</span>
           <input v-model="editor.section('identity').alias" maxlength="80" autocomplete="off" />
@@ -226,7 +228,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
     </div>
 
     <div class="save-bar">
-      <ProfileAvatar v-if="editor.link" :id="editor.link.profileId" />
+      <ProfileTag :name="editor.alias" :picture="editor.profile.picture" decorative />
       <p role="status">
         {{
           message ||

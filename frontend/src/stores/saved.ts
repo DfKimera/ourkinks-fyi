@@ -4,6 +4,7 @@ import { deriveLocalKey, openLocal, sealLocal, type LocalKey } from '@/crypto/lo
 import {
   addItems,
   isSameItem,
+  pictureIn,
   removeItem,
   removeProfileItems,
   savedItemsSchema,
@@ -109,10 +110,10 @@ export const useSaved = defineStore('saved', () => {
     })
 
   /** Adds a profile or a comparison that the user opened. */
-  async function record(kind: SavedItem['kind'], link: string, name: string) {
+  async function record(kind: SavedItem['kind'], link: string, name: string, pictures: string[]) {
     if (mode.value === 'off') return
     pending.value = addItems(pending.value, [
-      { kind, link, name, openedAt: new Date().toISOString() },
+      { kind, link, name, pictures, openedAt: new Date().toISOString() },
     ])
     try {
       await change((list) => list)
@@ -120,6 +121,9 @@ export const useSaved = defineStore('saved', () => {
       // The storage can be full or blocked. The page must still work.
     }
   }
+
+  const pictureOf = (profileId: string) =>
+    pictureIn(addItems(items.value, pending.value), profileId)
 
   const marksOf = (link: string) =>
     [...pending.value, ...items.value].find((item) => isSameItem(item.link, link))?.marks ?? []
@@ -209,6 +213,7 @@ export const useSaved = defineStore('saved', () => {
     active,
     has,
     record,
+    pictureOf,
     marksOf,
     mark,
     enable,

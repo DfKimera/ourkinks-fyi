@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { defaultPicture, isPicture } from './avatar'
 
 const item = z.looseObject({
   kind: z.enum(['owner', 'share', 'comparison']),
@@ -8,6 +9,8 @@ const item = z.looseObject({
   openedAt: z.string(),
   /** The IDs of the kinks that the reader wants to talk about. */
   marks: z.array(z.string()).optional(),
+  /** The animal pictures of the profiles, in the order of the link. */
+  pictures: z.array(z.string()).optional(),
 })
 export type SavedItem = z.infer<typeof item>
 export const savedItemsSchema = z.array(item)
@@ -56,6 +59,15 @@ export const addItems = (items: SavedItem[], added: SavedItem[]) =>
 /** The IDs of the profiles in a link. A comparison has two. */
 export const profileIdsOf = (link: string) =>
   link.split('~').flatMap((part) => part.split('.')[1] ?? [])
+
+/** The picture of a profile from the first item that has it. The latest item must be first. */
+export function pictureIn(items: SavedItem[], profileId: string): string {
+  for (const { link, pictures } of items) {
+    const picture = pictures?.[profileIdsOf(link).indexOf(profileId)]
+    if (isPicture(picture)) return picture
+  }
+  return defaultPicture(profileId)
+}
 
 /** Removes a deleted profile, its share links and its comparisons. */
 export const removeProfileItems = (items: SavedItem[], profileId: string) =>

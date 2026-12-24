@@ -21,20 +21,20 @@ This document describes schema version 2. The code is in `frontend/src/domain/`.
 
 ## Sections
 
-| Section | Content |
-|---|---|
-| `identity` | `alias`, `genders` (IDs), `presentations` (numbers), `comments` |
-| `orientation` | `orientations` (IDs), `comments` |
-| `genitals` | `parts`: `{ "<partId>": { origin, comfort } }` |
-| `presentationPreference` | `preferred`, `accepted`, `willing`, `notAccepted` (lists of `{ from, to }`), `comments` |
-| `dominance` | `roles`: `{ "<roleId>": { "appliesTo": [presentation IDs] } }`, `comments` |
-| `position` | The same as `dominance` |
-| `kinks` | `answers`: `{ "<kinkId>": answer }` |
-| `touchMap`, `painMap` | `segments`: `{ "<segmentId>": level }`, `strokes`, `comments` |
-| `safety` | `checks` (IDs from `domain/health.ts`), `stiTesting` (text), `text` |
-| `medical` | `checks` (IDs from `domain/health.ts`), `text` |
-| `aftercare`, `triggers` | `text` |
-| `socials` | `fetlife`, `bluesky`, `barq`, `telegram`, `signal`, `discord`, `website` (text). A comparison does not show them. |
+| Section                  | Content                                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `identity`               | `alias`, `genders` (IDs), `presentations` (numbers), `comments`                                                   |
+| `orientation`            | `orientations` (IDs), `comments`                                                                                  |
+| `genitals`               | `parts`: `{ "<partId>": { origin, comfort } }`                                                                    |
+| `presentationPreference` | `preferred`, `accepted`, `willing`, `notAccepted` (lists of `{ from, to }`), `comments`                           |
+| `dominance`              | `roles`: `{ "<roleId>": { "appliesTo": [presentation IDs] } }`, `comments`                                        |
+| `position`               | The same as `dominance`                                                                                           |
+| `kinks`                  | `answers`: `{ "<kinkId>": answer }`                                                                               |
+| `touchMap`, `painMap`    | `segments`: `{ "<segmentId>": level }`, `strokes`, `comments`                                                     |
+| `safety`                 | `checks` (IDs from `domain/health.ts`), `stiTesting` (text), `text`                                               |
+| `medical`                | `checks` (IDs from `domain/health.ts`), `text`                                                                    |
+| `aftercare`, `triggers`  | `text`                                                                                                            |
+| `socials`                | `fetlife`, `bluesky`, `barq`, `telegram`, `signal`, `discord`, `website` (text). A comparison does not show them. |
 
 Presentation numbers go from 0 (hyper masculine) to 100 (hyper feminine). 50 is androgynous. An empty `appliesTo` list means all presentations.
 
@@ -46,16 +46,16 @@ This section is discreet. A share view does not say that it is hidden. A compari
 
 ### Kink answer
 
-| Field | Values |
-|---|---|
-| `label` | A copy of the kink name at the time of the answer |
+| Field                                 | Values                                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `label`                               | A copy of the kink name at the time of the answer                                                                      |
 | `interestGiving`, `interestReceiving` | 0 to 5, or `"na"`. Giving: the user does it to, or for, another person. Receiving: another person does it to the user. |
-| `experience`, `willingness` | 0 to 5 |
-| `limit` | `"soft"` or `"hard"` |
-| `position` | `top`, `bottom`, `both`, `unsure`, `neither`, `na` |
-| `presentations` | `masculine`, `feminine`, `androgynous` |
-| `variants` | IDs of the types that the user likes, if the kink has types |
-| `notes` | Text |
+| `experience`, `willingness`           | 0 to 5                                                                                                                 |
+| `limit`                               | `"soft"` or `"hard"`                                                                                                   |
+| `position`                            | `top`, `bottom`, `both`, `unsure`, `neither`, `na`                                                                     |
+| `presentations`                       | `masculine`, `feminine`, `androgynous`                                                                                 |
+| `variants`                            | IDs of the types that the user likes, if the kink has types                                                            |
+| `notes`                               | Text                                                                                                                   |
 
 A kink with `hasPosition: false` in the catalogue does not ask for a position. Views and comparisons ignore an old position for it.
 
@@ -74,9 +74,11 @@ Levels are `avoid`, `ask`, `ok` and `please`. A stroke is `{ view, level, width,
   - the old notes, each with the old name.
 - A limit does not get lost. If all old answers were limits, the new answer is a limit too, and a hard limit wins. If only some were limits, the new answer is a soft limit and the notes tell which types had the limit.
 
-## Avatar
+## Picture
 
-Each profile has an animal picture. `domain/avatar.ts` makes it from the profile ID, not from a key. The ID is in each link, so all links of a profile show the same animal. Two profiles can have the same picture by chance. Do not use it as proof of who made a profile. Do not change the order of the lists in that file.
+Each profile has an animal picture. The optional field `picture`, next to `sections`, has 10 hexadecimal characters: the animal, coat, extra, backdrop and accent. The user can select a different picture in the editor. If there is no picture, `domain/avatar.ts` makes one from the profile ID, never from a key.
+
+An encrypted profile has the picture in its envelopes, so all links show the same animal. Two profiles can have the same picture. Do not use it as proof of who made a profile. Do not change the order of the lists in that file.
 
 ## Files
 

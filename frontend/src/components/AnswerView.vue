@@ -3,14 +3,13 @@ import { computed } from 'vue'
 import type { Option, ScaleStep } from '@/domain/catalogue'
 import type { KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
-import ProfileAvatar from './ProfileAvatar.vue'
+import ProfileTag from './ProfileTag.vue'
 import { labelsOf } from './text'
 
 const props = defineProps<{
   answer: KinkAnswer
   variants?: Option[]
-  owner?: string
-  profileId?: string
+  owner?: { name: string; picture?: string; side?: 'a' | 'b' }
 }>()
 const { parameters } = useCatalogue()
 
@@ -51,9 +50,7 @@ const facts = computed(() => [
 
 <template>
   <div class="answer">
-    <strong v-if="owner" class="owner"
-      ><ProfileAvatar v-if="profileId" :id="profileId" size="small" />{{ owner }}</strong
-    >
+    <ProfileTag v-if="owner" v-bind="owner" size="small" />
     <span v-if="answer.limit" class="limit" :data-limit="answer.limit">
       {{ labelsOf(parameters.limits, [answer.limit])[0] }}
     </span>

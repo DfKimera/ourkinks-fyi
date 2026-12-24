@@ -5,7 +5,7 @@ import { needsPassword } from '@/api/client'
 import { loadShare } from '@/api/sources'
 import ComparisonView from '@/components/ComparisonView.vue'
 import CopyField from '@/components/CopyField.vue'
-import ProfileAvatar from '@/components/ProfileAvatar.vue'
+import ProfileTag from '@/components/ProfileTag.vue'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import SourcePicker, { type Source } from '@/components/SourcePicker.vue'
 import { errorText } from '@/components/text'
@@ -79,7 +79,8 @@ const same = computed(
 watch(url, () => {
   if (!sources.a?.link || !sources.b?.link || same.value) return
   const name = `${nameOf(sources.a)} and ${nameOf(sources.b)}`
-  void saved.record('comparison', formatComparison(sources.a.link, sources.b.link), name)
+  const pictures = [sources.a, sources.b].map((source) => source.view.profile.picture!)
+  void saved.record('comparison', formatComparison(sources.a.link, sources.b.link), name, pictures)
 })
 </script>
 
@@ -111,10 +112,13 @@ watch(url, () => {
       <div v-else class="answers">
         <template v-for="side in SIDES" :key="side">
           <div v-if="sources[side]" class="panel stack" :class="`side-${side}`">
-            <div class="named">
-              <ProfileAvatar v-if="sources[side]!.view.id" :id="sources[side]!.view.id!" />
-              <h2>{{ nameOf(sources[side]!) }}</h2>
-            </div>
+            <ProfileTag
+              :name="nameOf(sources[side]!)"
+              :picture="sources[side]!.view.profile.picture"
+              :side="side"
+              size="large"
+              as="h2"
+            />
             <div>
               <button type="button" class="link" @click="sources[side] = null">
                 Use a different profile

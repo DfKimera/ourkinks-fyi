@@ -15,11 +15,15 @@ export function toStoredSections(profile: Profile): Record<string, StoredSection
   )
 }
 
-export function fromStoredSections(stored: Record<string, unknown>): LoadedProfile {
+export function fromStoredSections(
+  stored: Record<string, unknown>,
+  picture?: string,
+): LoadedProfile {
   const entries = Object.entries(stored) as [string, StoredSection][]
   return loadProfile({
     format: PROFILE_FORMAT,
     schemaVersion: entries[0]?.[1].v ?? SCHEMA_VERSION,
+    ...(picture && { picture }),
     sections: Object.fromEntries(
       entries.filter(([, section]) => section.data !== null).map(([name, s]) => [name, s.data]),
     ),

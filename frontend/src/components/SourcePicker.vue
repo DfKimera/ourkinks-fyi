@@ -6,7 +6,8 @@ import type { ProfileView } from '@/compare'
 import { parseLink, parseShare, type ShareLink } from '@/crypto/links'
 import { isEncryptedFile } from '@/domain/files'
 import { profileIdsOf, type SavedItem } from '@/domain/saved'
-import ProfileAvatar from './ProfileAvatar.vue'
+import { useSaved } from '@/stores/saved'
+import ProfileTag from './ProfileTag.vue'
 import SavedPicker from './SavedPicker.vue'
 import { errorText } from './text'
 
@@ -21,6 +22,7 @@ export interface Source {
 const props = defineProps<{ title: string; filesOnly?: boolean; exclude?: string }>()
 const emit = defineEmits<{ pick: [Source] }>()
 
+const saved = useSaved()
 const linkText = ref('')
 const password = ref('')
 const askPassword = ref(false)
@@ -86,8 +88,7 @@ async function pickFile(event: Event) {
     <h2>{{ title }}</h2>
     <SavedPicker v-if="!props.filesOnly && !chosen" :exclude="exclude" @pick="choose" />
     <div v-if="chosen" class="named">
-      <ProfileAvatar :id="profileIdsOf(chosen.link)[0]!" />
-      <strong>{{ chosen.name }}</strong>
+      <ProfileTag :name="chosen.name" :picture="saved.pictureOf(profileIdsOf(chosen.link)[0]!)" />
       <button type="button" class="link" @click="choose(null)">Use a different profile</button>
     </div>
     <label v-else-if="!props.filesOnly || encrypted" class="field">

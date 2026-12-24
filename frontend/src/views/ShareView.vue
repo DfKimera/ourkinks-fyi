@@ -5,8 +5,8 @@ import { needsPassword } from '@/api/client'
 import { loadShare } from '@/api/sources'
 import type { ProfileView } from '@/compare'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
-import ProfileAvatar from '@/components/ProfileAvatar.vue'
 import ProfileSummary from '@/components/ProfileSummary.vue'
+import ProfileTag from '@/components/ProfileTag.vue'
 import { errorText } from '@/components/text'
 import { formatShare, parseShare } from '@/crypto/links'
 import { useSaved } from '@/stores/saved'
@@ -33,7 +33,7 @@ async function open(password: string | null) {
     link.value = formatShare(parts)
     marks.value = saved.marksOf(link.value)
     view.value = next
-    void saved.record('share', link.value, alias.value)
+    void saved.record('share', link.value, alias.value, [next.profile.picture!])
   } catch (error) {
     message.value = errorText(error)
     askPassword.value = needsPassword(error)
@@ -60,10 +60,7 @@ watch(
 <template>
   <div v-if="view" class="page stack wide">
     <header class="stack">
-      <div class="named">
-        <ProfileAvatar :id="view.id!" size="large" />
-        <h1>{{ alias }}</h1>
-      </div>
+      <ProfileTag :name="alias" :picture="view.profile.picture" size="large" as="h1" />
       <p class="muted">These answers are private. Do not share them without permission.</p>
       <div>
         <RouterLink class="button" :to="{ path: '/compare', hash: route.hash }"

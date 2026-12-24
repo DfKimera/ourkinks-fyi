@@ -87,6 +87,8 @@ export async function sealVault(
   revision: number,
   sections: SectionData,
   shares: ShareSettings[],
+  /** The animal picture. Each envelope has it, because a share can hide any section. */
+  picture?: string,
 ): Promise<SealedVault> {
   const id = owner.profileId
   const keys: Record<string, string> = {}
@@ -109,7 +111,7 @@ export async function sealVault(
         readTokenHash: await accessTokenHash(link),
         envelope: await seal(
           await shareUseKey(link, 'wrap'),
-          { keys: shareKeys },
+          { keys: shareKeys, picture },
           aad(id, revision, `share:${salt}`),
         ),
       }
@@ -119,7 +121,7 @@ export async function sealVault(
     cryptoVersion: CRYPTO_VERSION,
     ownerEnvelope: await seal(
       await ownerKey(owner, 'wrap'),
-      { keys, shares },
+      { keys, shares, picture },
       aad(id, revision, 'owner'),
     ),
     sections: sealed,
@@ -159,22 +161,22 @@ function checkSource(encrypted: EncryptedProfile, link: OwnerLink | ShareLink) {
 
 export async function openAsOwner(link: OwnerLink, encrypted: EncryptedProfile, envelope: string) {
   checkSource(encrypted, link)
-  const { keys, shares } = (await openEnvelope(
+  const { keys, shares, picture } = (await openEnvelope(
     await ownerKey(link, 'wrap'),
     envelope,
     aad(encrypted.id, encrypted.revision, 'owner'),
-  )) as { keys: Record<string, string>; shares: ShareSettings[] }
-  return { sections: await openSections(encrypted, keys), shares }
+  )) as { keys: Record<string, string>; shares: ShareSettings[]; picture?: string }
+  return { sections: await openSections(encrypted, keys), shares, picture }
 }
 
 /** Opens the permitted sections. `hidden` has the names of the other sections. */
 export async function openAsShare(link: ShareLink, encrypted: EncryptedProfile, envelope: string) {
   checkSource(encrypted, link)
-  const { keys } = (await openEnvelope(
+  const { keys, picture } = (await openEnvelope(
     await shareUseKey(link, 'wrap'),
     envelope,
     aad(encrypted.id, encrypted.revision, `share:${link.salt}`),
-  )) as { keys: Record<string, string> }
+  )) as { keys: Record<string, string>; picture?: string }
   const hidden = Object.keys(encrypted.sections).filter((name) => !(name in keys))
-  return { sections: await openSections(encrypted, keys), hidden }
+  return { sections: await openSections(encrypted, keys), hidden, picture }
 }

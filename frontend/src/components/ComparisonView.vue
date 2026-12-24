@@ -16,7 +16,8 @@ import BodyMapView from './BodyMapView.vue'
 import DetailsView from './DetailsView.vue'
 import GenitalsView from './GenitalsView.vue'
 import KinkInfo from './KinkInfo.vue'
-import ProfileAvatar from './ProfileAvatar.vue'
+import MissingSection from './MissingSection.vue'
+import ProfileTag from './ProfileTag.vue'
 import { describePoint } from './text'
 
 const props = defineProps<{ a: ProfileView; b: ProfileView }>()
@@ -28,6 +29,11 @@ const names = computed(() => {
   const b = props.b.profile.sections.identity?.alias?.trim() || 'Second profile'
   return a === b ? { a: `${a} (1)`, b: `${b} (2)` } : { a, b }
 })
+const SIDES = ['a', 'b'] as const
+const people = computed(() => ({
+  a: { name: names.value.a, picture: props.a.profile.picture, side: 'a' as const },
+  b: { name: names.value.b, picture: props.b.profile.picture, side: 'b' as const },
+}))
 
 const GROUPS: { id: KinkGroup; label: string; hint: string }[] = [
   {
@@ -59,13 +65,7 @@ const count = (id: KinkGroup) => result.value.kinks.groups[id].length
 
 const kinkOf = (id: string) => findKink(store.catalogue, id)?.kink
 
-const missingText = (id: SectionId) => {
-  const who = (['a', 'b'] as const)
-    .filter((key) => props[key].hidden.includes(id))
-    .map((key) => names.value[key])
-  if (who.length) return `Not shared by ${who.join(' and ')}.`
-  return 'At least one of you did not answer this section.'
-}
+const hiddenBy = (id: SectionId) => SIDES.filter((side) => props[side].hidden.includes(id))
 const LEVELS: Record<PreferenceLevel, string> = {
   preferred: 'preferred',
   accepted: 'accepted',
@@ -74,20 +74,21 @@ const LEVELS: Record<PreferenceLevel, string> = {
 }
 const presentation = computed(() => {
   const line = (
-    who: string,
-    partner: string,
+    who: 'a' | 'b',
+    partner: 'a' | 'b',
     list: { point: number; level: PreferenceLevel | null }[],
   ) =>
-    list.map(({ point, level }) => ({
-      bad: level === 'notAccepted',
-      text: `${describePoint(point)} presentation of ${partner}: ${level ? LEVELS[level] : 'no answer'} for ${who}.`,
-    }))
-  const { a, b } = names.value
+    props[who].profile.sections.presentationPreference
+      ? list.map(({ point, level }) => ({
+          who,
+          partner,
+          bad: level === 'notAccepted',
+          style: describePoint(point),
+          level: level ? LEVELS[level] : 'no answer',
+        }))
+      : []
   const { aAboutB, bAboutA } = result.value.presentation
-  return [
-    ...(props.a.profile.sections.presentationPreference ? line(a, b, aAboutB) : []),
-    ...(props.b.profile.sections.presentationPreference ? line(b, a, bAboutA) : []),
-  ]
+  return [...line('a', 'b', aAboutB), ...line('b', 'a', bAboutA)]
 })
 const FITS: Record<RolePair['fit'], string> = {
   complementary: 'These go together.',
@@ -108,13 +109,9 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 <template>
   <div class="stack wide comparison">
     <header class="pair">
-      <div v-if="a.id || b.id" class="avatars">
-        <ProfileAvatar v-if="a.id" :id="a.id" size="large" />
-        <ProfileAvatar v-if="b.id" :id="b.id" size="large" />
-      </div>
       <h1>
-        <span class="person-a">{{ names.a }}</span>{{ ' ' }}<span class="and">and</span>{{ ' '
-        }}<span class="person-b">{{ names.b }}</span>
+        <ProfileTag v-bind="people.a" size="large" decorative />{{ ' ' }}<span class="and">and</span
+        >{{ ' ' }}<ProfileTag v-bind="people.b" size="large" decorative />
       </h1>
       <p>
         This page shows where to start a conversation. It is not consent. People can change their
@@ -146,8 +143,14 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         }}</span>Presentation
       </h2>
       <ul v-if="presentation.length" class="plain">
-        <li v-for="line in presentation" :key="line.text" :class="{ warning: line.bad }">
-          {{ line.text }}
+        <li
+          v-for="line in presentation"
+          :key="line.who + line.style"
+          :class="{ warning: line.bad }"
+        >
+          <ProfileTag v-bind="people[line.partner]" size="small" /> has a
+          {{ line.style.toLowerCase() }} presentation: {{ line.level }} for
+          <ProfileTag v-bind="people[line.who]" size="small" />
         </li>
       </ul>
       <p v-else class="muted">There are not enough answers to compare. Some may not be shared.</p>
@@ -161,12 +164,8 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         }}
       </h2>
       <div class="answers">
-        <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
-          <strong class="owner"
-            ><ProfileAvatar v-if="props[side].id" :id="props[side].id!" size="small" />{{
-              names[side]
-            }}</strong
-          >
+        <div v-for="side in SIDES" :key="side" :class="`side-${side}`">
+          <ProfileTag v-bind="people[side]" size="small" />
           <GenitalsView :section="props[side].profile.sections.genitals!" />
         </div>
       </div>
@@ -178,7 +177,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
           SECTION_INFO[id].label
         }}
       </h2>
-      <p v-if="result.availability[id] !== 'both'" class="muted">{{ missingText(id) }}</p>
+      <MissingSection
+        v-if="result.availability[id] !== 'both'"
+        :people="hiddenBy(id).map((side) => people[side])"
+      />
       <p v-else-if="!result[id].length">
         No roles apply to each other’s presentation. Talk about this.
       </p>
@@ -207,7 +209,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
       <h2>
         <span class="icon" aria-hidden="true">{{ SECTION_INFO.kinks.icon }}</span>Kinks
       </h2>
-      <p v-if="result.availability.kinks !== 'both'" class="muted">{{ missingText('kinks') }}</p>
+      <MissingSection
+        v-if="result.availability.kinks !== 'both'"
+        :people="hiddenBy('kinks').map((side) => people[side])"
+      />
       <template v-for="group in GROUPS" :key="group.id">
         <details
           v-if="count(group.id)"
@@ -230,25 +235,25 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
               You both like this, but on the same side: both to give, or both to receive.
             </p>
             <p v-if="kink.presentationFitsA === false" class="warning small">
-              {{ names.a }} wants this with other gender presentations.
+              <ProfileTag v-bind="people.a" size="small" /> wants this with other gender
+              presentations.
             </p>
             <p v-if="kink.presentationFitsB === false" class="warning small">
-              {{ names.b }} wants this with other gender presentations.
+              <ProfileTag v-bind="people.b" size="small" /> wants this with other gender
+              presentations.
             </p>
             <div class="answers">
               <AnswerView
                 class="side-a"
                 :answer="kink.a"
                 :variants="kinkOf(kink.id)?.variants"
-                :owner="names.a"
-                :profile-id="props.a.id"
+                :owner="people.a"
               />
               <AnswerView
                 class="side-b"
                 :answer="kink.b"
                 :variants="kinkOf(kink.id)?.variants"
-                :owner="names.b"
-                :profile-id="props.b.id"
+                :owner="people.b"
               />
             </div>
           </div>
@@ -266,8 +271,7 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
             :class="`side-${kink.answeredBy}`"
             :answer="kink.answer"
             :variants="kinkOf(kink.id)?.variants"
-            :owner="names[kink.answeredBy]"
-            :profile-id="props[kink.answeredBy].id"
+            :owner="people[kink.answeredBy]"
           />
         </div>
       </details>
@@ -280,12 +284,8 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         }}
       </h2>
       <div class="answers">
-        <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`" class="stack">
-          <strong class="owner"
-            ><ProfileAvatar v-if="props[side].id" :id="props[side].id!" size="small" />{{
-              names[side]
-            }}</strong
-          >
+        <div v-for="side in SIDES" :key="side" :class="`side-${side}`" class="stack">
+          <ProfileTag v-bind="people[side]" size="small" />
           <BodyMapView
             v-if="props[side].profile.sections[map.id]"
             :map="props[side].profile.sections[map.id]!"
@@ -305,12 +305,8 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         }}
       </h2>
       <div class="answers">
-        <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
-          <strong class="owner"
-            ><ProfileAvatar v-if="props[side].id" :id="props[side].id!" size="small" />{{
-              names[side]
-            }}</strong
-          >
+        <div v-for="side in SIDES" :key="side" :class="`side-${side}`">
+          <ProfileTag v-bind="people[side]" size="small" />
           <DetailsView
             v-if="props[side].profile.sections[id]"
             :id="id"

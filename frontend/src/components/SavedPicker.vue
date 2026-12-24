@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { addItems, profileIdsOf, type SavedItem } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
-import ProfileAvatar from './ProfileAvatar.vue'
+import ProfileTag from './ProfileTag.vue'
 import UnlockForm from './UnlockForm.vue'
 
 /** The profiles on this device, and the ones that this visit opened. */
@@ -27,11 +27,11 @@ const items = computed(() =>
       <ul class="picker">
         <li v-for="{ item, id } in items" :key="item.link">
           <button type="button" :data-kind="item.kind" @click="$emit('pick', item)">
-            <ProfileAvatar :id="id" />
-            <span>
-              {{ item.name }}
-              <small>{{ item.kind === 'owner' ? 'You can edit' : 'Shared with you' }}</small>
-            </span>
+            <ProfileTag :name="item.name" :picture="saved.pictureOf(id)">
+              <template #after>
+                <small>{{ item.kind === 'owner' ? 'You can edit' : 'Shared with you' }}</small>
+              </template>
+            </ProfileTag>
           </button>
         </li>
       </ul>

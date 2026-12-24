@@ -132,6 +132,16 @@ describe('vault', () => {
     return { owner, share, sealed, encrypted, link: await shareLinkFor(owner, share.salt) }
   }
 
+  it('gives the picture to the owner and to each share', async () => {
+    const { owner, share, link } = await setup()
+    const sealed = await sealVault(owner, 1, sections, [{ ...share, sections: [] }], '0b02010302')
+    const encrypted = { id: owner.profileId, revision: 1, ...sealed }
+    expect((await openAsOwner(owner, encrypted, sealed.ownerEnvelope)).picture).toBe('0b02010302')
+    const opened = await openAsShare(link, encrypted, sealed.shares[0]!.envelope)
+    expect(opened).toMatchObject({ picture: '0b02010302', sections: {} })
+    expect(JSON.stringify(sealed)).not.toContain('0b02010302')
+  })
+
   it('opens everything for the owner', async () => {
     const { owner, share, sealed, encrypted } = await setup()
     const opened = await openAsOwner(owner, encrypted, sealed.ownerEnvelope)

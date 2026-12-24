@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isPicture } from './avatar'
 import { BODY_LEVELS, BODY_VIEWS } from './body'
 import { GENITAL_COMFORTS, GENITAL_ORIGINS } from './genitals'
 
@@ -101,6 +102,8 @@ export const SECTION_IDS = Object.keys(sectionSchemas) as SectionId[]
 export const profileSchema = z.looseObject({
   format: z.literal(PROFILE_FORMAT),
   schemaVersion: z.number().int().min(1),
+  /** The animal picture. It is not in a section, so that all links show it. */
+  picture: z.string().refine(isPicture).optional().catch(undefined),
   sections: z.looseObject(sectionSchemas).partial(),
 })
 

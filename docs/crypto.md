@@ -24,17 +24,17 @@ Only WebCrypto is used: HKDF-SHA256, AES-256-GCM, SHA-256 and the secure random 
 
 ## Keys
 
-| Value | Definition |
-|---|---|
-| `profileId` | UUIDv4. The browser makes it. |
-| `root` | 32 random bytes. It is only in the management link. |
-| `ownerWrapKey` | `HKDF(root, salt = profileId, info = "okf/v1/owner-wrap")` |
-| `writeToken` | `HKDF(root, salt = profileId, info = "okf/v1/owner-write")` |
-| `shareSalt` | 16 random bytes. It also identifies the share. |
-| `shareKey` | `HKDF(root, salt = shareSalt, info = "okf/v1/share/" + profileId)` |
-| `shareWrapKey` | `HKDF(shareKey, salt = profileId, info = "okf/v1/share-wrap")` |
-| `readToken` | `HKDF(shareKey, salt = profileId, info = "okf/v1/share-read")` |
-| `sectionKey` | 32 random bytes for each section and each save. |
+| Value          | Definition                                                         |
+| -------------- | ------------------------------------------------------------------ |
+| `profileId`    | UUIDv4. The browser makes it.                                      |
+| `root`         | 32 random bytes. It is only in the management link.                |
+| `ownerWrapKey` | `HKDF(root, salt = profileId, info = "okf/v1/owner-wrap")`         |
+| `writeToken`   | `HKDF(root, salt = profileId, info = "okf/v1/owner-write")`        |
+| `shareSalt`    | 16 random bytes. It also identifies the share.                     |
+| `shareKey`     | `HKDF(root, salt = shareSalt, info = "okf/v1/share/" + profileId)` |
+| `shareWrapKey` | `HKDF(shareKey, salt = profileId, info = "okf/v1/share-wrap")`     |
+| `readToken`    | `HKDF(shareKey, salt = profileId, info = "okf/v1/share-read")`     |
+| `sectionKey`   | 32 random bytes for each section and each save.                    |
 
 All derived values have 32 bytes. The server stores `SHA-256(writeToken)` and `SHA-256(readToken)` as hexadecimal text. The hash input is the raw 32 bytes.
 
@@ -56,6 +56,8 @@ okf|1|<profileId>|<revision>|<purpose>
 
 - Owner envelope: `{ "keys": { "<section>": "<sectionKey>" }, "shares": [{ "salt", "label", "sections", "createdAt" }] }`
 - Share envelope: `{ "keys": { "<section>": "<sectionKey>" } }`, with only the permitted sections.
+
+Both envelopes can also have `picture`, the animal picture of the profile. A share always shows it, also if it hides all sections. The server cannot read it.
 
 ## Save
 
@@ -81,7 +83,7 @@ A password is an access control on the server, not a part of the encryption. The
 
 ## Saved list on the device
 
-If the user agrees, the browser keeps a list of links in `localStorage`. A shared profile in the list can also have the IDs of the kinks that the reader marked as talking points. The list is not sent to the server. The code is in `crypto/local.ts` and `stores/saved.ts`.
+If the user agrees, the browser keeps a list of links in `localStorage`. A shared profile in the list can also have the IDs of the kinks that the reader marked as talking points. An item has the name and the picture of the profile. The list is not sent to the server. The code is in `crypto/local.ts` and `stores/saved.ts`.
 
 Without a password, the list is readable text. With a password, it is an encrypted blob, as described above:
 
