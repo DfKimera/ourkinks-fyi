@@ -2,6 +2,8 @@
 import { useCatalogue } from './stores/catalogue'
 import { useDevice } from './stores/device'
 
+const source = 'https://github.com/DfKimera/ourkinks-fyi'
+
 const device = useDevice()
 useCatalogue().refresh()
 </script>
@@ -13,6 +15,10 @@ useCatalogue().refresh()
       <RouterLink to="/compare">Compare</RouterLink>
       <RouterLink to="/open">Open a file</RouterLink>
       <RouterLink to="/about">Privacy</RouterLink>
+      <a :href="`${source}/blob/main/AI-DISCLAIMER.md`" target="_blank" rel="noopener noreferrer"
+        >AI disclaimer</a
+      >
+      <a :href="source" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
   <main>

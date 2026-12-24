@@ -139,7 +139,8 @@ small {
 }
 .top nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 .top a {
   text-decoration: none;
