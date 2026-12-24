@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { needsPassword } from '@/api/client'
+import { isNotFound, needsPassword } from '@/api/client'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import ProfileEditor from '@/components/ProfileEditor.vue'
 import { errorText } from '@/components/text'
@@ -23,7 +23,9 @@ async function open(password: string | null) {
     await editor.load(link, password)
     state.value = 'ready'
   } catch (error) {
-    message.value = errorText(error)
+    message.value = isNotFound(error)
+      ? 'This profile does not exist. It was deleted, or the link is wrong.'
+      : errorText(error)
     state.value = needsPassword(error) ? 'password' : 'error'
   } finally {
     busy.value = false
