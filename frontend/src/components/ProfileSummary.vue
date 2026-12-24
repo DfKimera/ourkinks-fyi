@@ -6,6 +6,7 @@ import { DISCREET_SECTIONS, SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
 import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
+import DetailsView from './DetailsView.vue'
 import GenitalsView from './GenitalsView.vue'
 import SpectrumScale from './SpectrumScale.vue'
 import { labelsOf } from './text'
@@ -51,7 +52,6 @@ const kinkGroups = computed(() => {
   return groups.filter((group) => group.kinks.length)
 })
 const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comments
-const textOf = (id: SectionId) => (s.value[id] as { text?: string }).text
 </script>
 
 <template>
@@ -87,7 +87,7 @@ const textOf = (id: SectionId) => (s.value[id] as { text?: string }).text
           </div>
         </details>
       </template>
-      <p v-else class="notes">{{ textOf(id) }}</p>
+      <DetailsView v-else :id="id" :section="s[id]!" />
       <p v-if="comments(id) && id !== 'touchMap' && id !== 'painMap'" class="notes">
         {{ comments(id) }}
       </p>

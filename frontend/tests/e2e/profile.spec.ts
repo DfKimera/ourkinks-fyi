@@ -9,12 +9,14 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
   await rate(page, 'Blindfolds', 5)
   await rate(page, 'Tickling', 1, async (card) => card.getByLabel('Hard limit').check())
   await step(page, 'Medical')
-  await page.getByRole('textbox', { name: 'Medical' }).fill('Allergic to latex')
+  await page.getByRole('textbox', { name: 'Other details' }).fill('Allergic to latex')
   const manage = await saveNew(page)
   const shareA = await makeShare(page, 'Sam')
 
   await step(page, 'Medical')
-  await expect(page.getByRole('textbox', { name: 'Medical' })).toHaveValue('Allergic to latex')
+  await expect(page.getByRole('textbox', { name: 'Other details' })).toHaveValue(
+    'Allergic to latex',
+  )
 
   // The share hides medical data.
   const other = await context.newPage()
@@ -52,7 +54,7 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
   await expect(other.getByText(/does not exist, or the link is wrong or removed/)).toBeVisible()
 
   // The first tab has an old revision now.
-  await page.getByRole('textbox', { name: 'Medical' }).fill('Changed')
+  await page.getByRole('textbox', { name: 'Other details' }).fill('Changed')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(page.getByText(/Not saved. This profile was changed in another tab/)).toBeVisible()
 })
@@ -265,6 +267,42 @@ test('answers kinks in the full list', async ({ page }) => {
   await expect(card.getByLabel('Soft limit')).not.toBeChecked()
 })
 
+test('shows safety and medical answers to other people', async ({ page, context }) => {
+  await enter(page, '/new')
+  await step(page, 'Safety')
+  await page.getByLabel('I’m on daily PrEP').check()
+  await page.getByLabel('HPV vaccinated').check()
+  await page.getByLabel('How often do you test for STIs?').fill('Every 3 months')
+  await step(page, 'Medical')
+  await page.getByLabel('I have a latex allergy').check()
+  await page.getByRole('textbox', { name: 'Other details' }).fill('I have an inhaler')
+  await step(page, 'Touch map')
+  await page.locator('.figure-front [data-segment=throat]').click()
+  await page.locator('.figure-back [data-segment=neck]').click()
+  await saveNew(page)
+  await page
+    .getByRole('group', { name: 'Sections in this link' })
+    .last()
+    .getByLabel('Medical')
+    .check()
+  const share = await makeShare(page, 'Sam')
+
+  const other = await context.newPage()
+  await other.goto(share)
+  const safety = other.getByRole('region', { name: 'Safety' })
+  await expect(safety).toContainText('On daily PrEP')
+  await expect(safety).toContainText('HPV vaccinated')
+  await expect(safety).toContainText('Tests for STIs: Every 3 months')
+  const medical = other.getByRole('region', { name: 'Medical' })
+  await expect(medical).toContainText('Has a latex allergy')
+  await expect(medical).toContainText('I have an inhaler')
+  await expect(other.getByText('Throat, Neck', { exact: false }).first()).toBeVisible()
+
+  const key = share.split('#')[1]
+  await other.goto(`/compare#${key}~${key}`)
+  await expect(other.getByText('Has a latex allergy')).toHaveCount(2)
+})
+
 test('colors zones and draws on the body map', async ({ page }) => {
   await enter(page, '/new')
   await step(page, 'Touch map')
@@ -315,7 +353,15 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Add a point' }).click()
     await step(page, 'Genitals')
     await page.getByLabel('Penis').check()
-    for (const name of ['You', 'Genitals', 'Who you like', 'Dominance', 'Kinks', 'Touch map']) {
+    for (const name of [
+      'You',
+      'Genitals',
+      'Who you like',
+      'Dominance',
+      'Kinks',
+      'Touch map',
+      'Safety',
+    ]) {
       await step(page, name)
       await check(page, name)
     }

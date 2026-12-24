@@ -31,7 +31,9 @@ This document describes schema version 1. The code is in `frontend/src/domain/`.
 | `position` | The same as `dominance` |
 | `kinks` | `answers`: `{ "<kinkId>": answer }` |
 | `touchMap`, `painMap` | `segments`: `{ "<segmentId>": level }`, `strokes`, `comments` |
-| `safety`, `aftercare`, `medical`, `triggers` | `text` |
+| `safety` | `checks` (IDs from `domain/health.ts`), `stiTesting` (text), `text` |
+| `medical` | `checks` (IDs from `domain/health.ts`), `text` |
+| `aftercare`, `triggers` | `text` |
 
 Presentation numbers go from 0 (hyper masculine) to 100 (hyper feminine). 50 is androgynous. An empty `appliesTo` list means all presentations.
 

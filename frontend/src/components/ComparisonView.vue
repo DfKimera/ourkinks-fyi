@@ -12,6 +12,7 @@ import { SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
 import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
+import DetailsView from './DetailsView.vue'
 import GenitalsView from './GenitalsView.vue'
 import { describePoint } from './text'
 
@@ -97,10 +98,6 @@ const TEXTS = ['safety', 'aftercare', 'medical', 'triggers'] as const
 const inUse = (id: SectionId) =>
   [props.a, props.b].some((view) => view.hidden.includes(id) || view.profile.sections[id])
 const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((id) => !inUse(id)))
-const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
-  if (view.hidden.includes(id)) return 'Not shared.'
-  return view.profile.sections[id]?.text || 'Not answered.'
-}
 </script>
 
 <template>
@@ -252,7 +249,12 @@ const textOf = (view: ProfileView, id: (typeof TEXTS)[number]) => {
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
           <strong class="owner">{{ names[side] }}</strong>
-          <p class="notes">{{ textOf(props[side], id) }}</p>
+          <DetailsView
+            v-if="props[side].profile.sections[id]"
+            :id="id"
+            :section="props[side].profile.sections[id]!"
+          />
+          <p v-else>{{ props[side].hidden.includes(id) ? 'Not shared.' : 'Not answered.' }}</p>
         </div>
       </div>
     </section>

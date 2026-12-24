@@ -54,7 +54,8 @@ function setDetail(part: GenitalPart, key: 'origin' | 'comfort', value?: string)
         comparisons. Nothing else is affected.
       </p>
       <p class="muted small">
-        If you answer, your share links still hide this section until you select it for a link.
+        You can hide this section from specific share links, so not everyone you share with can see
+        it.
       </p>
     </div>
     <div

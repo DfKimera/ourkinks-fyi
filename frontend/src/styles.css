@@ -812,9 +812,6 @@ select.pick,
   stroke: var(--muted);
   stroke-width: 1;
 }
-.neck {
-  fill: var(--line);
-}
 .tool-fill .segment {
   cursor: pointer;
 }
@@ -925,6 +922,10 @@ select.pick,
 }
 
 /* Summary and comparison */
+.details {
+  display: grid;
+  gap: 0.6rem;
+}
 .summary {
   display: grid;
   gap: 1rem;

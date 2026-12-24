@@ -14,6 +14,7 @@ const range = z.looseObject({ from: z.number().min(0).max(100), to: z.number().m
 const ranges = z.array(range).optional()
 const score = z.number().int().min(0).max(5).optional()
 const text = z.looseObject({ text: z.string().optional() })
+const health = text.extend({ checks: z.array(z.string()).optional() })
 const roles = z.looseObject({
   roles: z.record(z.string(), z.looseObject({ appliesTo: z.array(z.string()) })).optional(),
   comments,
@@ -71,9 +72,9 @@ export const sectionSchemas = {
   kinks: z.looseObject({ answers: z.record(z.string(), kinkAnswer).optional() }),
   touchMap: bodyMap,
   painMap: bodyMap,
-  safety: text,
+  safety: health.extend({ stiTesting: z.string().optional() }),
   aftercare: text,
-  medical: text,
+  medical: health,
   triggers: text,
 } as const
 

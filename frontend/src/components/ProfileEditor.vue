@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import { formatOwner } from '@/crypto/links'
+import { HEALTH_OPTIONS } from '@/domain/health'
 import { pruneProfile, SECTION_IDS, type SectionId } from '@/domain/profile'
 import { SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
@@ -71,7 +72,7 @@ const PREFERENCES = [
   { key: 'willing', label: 'Willing to try', tone: 'willing' },
   { key: 'notAccepted', label: 'Not accepted', tone: 'not' },
 ] as const
-const TEXT_STEPS: Step[] = ['safety', 'aftercare', 'medical', 'triggers']
+const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
 </script>
 
 <template>
@@ -100,7 +101,13 @@ const TEXT_STEPS: Step[] = ['safety', 'aftercare', 'medical', 'triggers']
         <h1 ref="heading" tabindex="-1">
           {{ step === 'links' ? 'Links and files' : SECTION_INFO[step].label }}
         </h1>
-        <p v-if="step !== 'links'" class="muted">{{ SECTION_INFO[step].hint }}</p>
+        <p class="muted">
+          {{
+            step === 'links'
+              ? 'Choose who can see your profile, and keep a copy for yourself.'
+              : SECTION_INFO[step].hint
+          }}
+        </p>
       </header>
 
       <div v-if="step === 'identity'" class="stack">
@@ -118,7 +125,10 @@ const TEXT_STEPS: Step[] = ['safety', 'aftercare', 'medical', 'triggers']
         />
         <fieldset>
           <legend>Gender presentation</legend>
-          <p class="muted small">Add one or more points.</p>
+          <p class="muted small">
+            This is how you perceive and present yourself. If you have different presentations, you
+            can add multiple of them.
+          </p>
           <PointsInput v-model="editor.section('identity').presentations" />
         </fieldset>
         <CommentInput v-model="editor.section('identity').comments" />
@@ -174,10 +184,22 @@ const TEXT_STEPS: Step[] = ['safety', 'aftercare', 'medical', 'triggers']
         :map="editor.section('painMap')"
         kind="pain"
       />
+      <div v-else-if="step === 'safety' || step === 'medical'" :key="step" class="stack">
+        <ChoiceInput
+          v-model="editor.section(step).checks"
+          legend="What applies to you?"
+          :options="HEALTH_OPTIONS[step]!"
+        />
+        <label v-if="step === 'safety'" class="field">
+          <span>How often do you test for STIs?</span>
+          <input v-model="editor.section('safety').stiTesting" maxlength="200" autocomplete="off" />
+        </label>
+        <CommentInput v-model="editor.section(step).text" label="Other details" :rows="6" />
+      </div>
       <CommentInput
         v-else-if="TEXT_STEPS.includes(step)"
         :key="step"
-        v-model="editor.section(step as 'safety').text"
+        v-model="editor.section(step as 'aftercare').text"
         :label="SECTION_INFO[step as SectionId].label"
         :rows="10"
       />
