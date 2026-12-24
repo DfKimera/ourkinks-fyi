@@ -51,7 +51,7 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
   await expect(again.getByText('The link is removed.')).toBeVisible()
   await other.goto('/')
   await other.goto(shareA)
-  await expect(other.getByText(/does not exist, or the link is wrong or removed/)).toBeVisible()
+  await expect(other.getByText(/This link no longer works/)).toBeVisible()
 
   // The first tab has an old revision now.
   await page.getByRole('textbox', { name: 'Other details' }).fill('Changed')

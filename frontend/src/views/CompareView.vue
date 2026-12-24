@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, shallowReactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { needsPassword } from '@/api/client'
+import { isNotFound, needsPassword } from '@/api/client'
 import { loadShare } from '@/api/sources'
 import ComparisonView from '@/components/ComparisonView.vue'
 import CopyField from '@/components/CopyField.vue'
@@ -9,7 +9,13 @@ import ProfileTag from '@/components/ProfileTag.vue'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import SourcePicker, { type Source } from '@/components/SourcePicker.vue'
 import { errorText } from '@/components/text'
-import { formatComparison, parseComparison, parseShare, type ShareLink } from '@/crypto/links'
+import {
+  formatComparison,
+  formatShare,
+  parseComparison,
+  parseShare,
+  type ShareLink,
+} from '@/crypto/links'
 import { useSaved } from '@/stores/saved'
 
 type Side = 'a' | 'b'
@@ -40,6 +46,7 @@ async function load(side: Side, link: ShareLink, password: string | null) {
   } catch (error) {
     if (needsPassword(error)) waiting[side] = { link, message: `${TITLES[side]}: ${error.message}` }
     else message.value = `${TITLES[side]}: ${errorText(error)}`
+    if (isNotFound(error)) await saved.forgetShare(formatShare(link))
   }
 }
 

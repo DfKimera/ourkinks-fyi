@@ -4,6 +4,7 @@ import { deriveLocalKey, openLocal, sealLocal, type LocalKey } from '@/crypto/lo
 import {
   addItems,
   isSameItem,
+  markGone,
   pictureIn,
   removeItem,
   removeProfileItems,
@@ -54,6 +55,8 @@ export const useSaved = defineStore('saved', () => {
   /** Items from this visit that the list cannot take yet. They are only in memory. */
   const pending = shallowRef<SavedItem[]>([])
   const oldItems = shallowRef(readOldItems())
+  /** Share links that stopped working in this visit. A locked list cannot change yet. */
+  const gone = shallowRef<string[]>([])
   /** Shows the dialog again, also if the user made a choice before. */
   const asking = ref(false)
 
@@ -100,12 +103,16 @@ export const useSaved = defineStore('saved', () => {
     items.value = next
   }
 
+  const withoutGone = (list: SavedItem[]) => gone.value.reduce(markGone, list)
+
   const change = (edit: (items: SavedItem[]) => SavedItem[]) =>
     exclusive(async () => {
       await readItems()
       if (!active.value) return
       const waiting = pending.value
-      await writeItems(edit(addItems(items.value, waiting)))
+      const stopped = gone.value
+      await writeItems(withoutGone(edit(addItems(items.value, waiting))))
+      gone.value = gone.value.filter((link) => !stopped.includes(link))
       pending.value = pending.value.filter((item) => !waiting.includes(item))
     })
 
@@ -138,13 +145,24 @@ export const useSaved = defineStore('saved', () => {
     }
   }
 
+  /** Call this only if the server says that the share link does not exist. */
+  async function forgetShare(link: string) {
+    gone.value = [...gone.value, link]
+    pending.value = markGone(pending.value, link)
+    try {
+      await change((list) => list)
+    } catch {
+      // The storage can be full or blocked. The page must still work.
+    }
+  }
+
   /** Starts to save, or sets, changes or removes the password. */
   async function enable(password: string | null) {
     const nextKey = password ? await deriveLocalKey(password) : null
     await exclusive(async () => {
       await readItems()
       if (locked.value) throw new Error('The list is locked. Unlock it first.')
-      const next = addItems(items.value, [...oldItems.value, ...pending.value])
+      const next = withoutGone(addItems(items.value, [...oldItems.value, ...pending.value]))
       const previous = key.value
       key.value = nextKey
       try {
@@ -155,6 +173,7 @@ export const useSaved = defineStore('saved', () => {
       }
       localStorage.removeItem(OLD_KEY)
       oldItems.value = pending.value = []
+      gone.value = []
     })
   }
 
@@ -221,6 +240,7 @@ export const useSaved = defineStore('saved', () => {
     lock,
     clear,
     forget,
+    forgetShare,
     forgetProfile,
   }
 })

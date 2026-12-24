@@ -11,7 +11,8 @@
     <p>
       If you agree, this browser keeps a list of the profiles and comparisons that you open, with
       their links. The list is not sent to us. If you set a password, the list is encrypted with it.
-      You can delete the list in My Profiles. Profile files are never in the list.
+      You can delete the list in My Profiles. Profile files and the answers of other people are
+      never in the list. If a share link stops working, this browser deletes it when you open it.
     </p>
     <h2>What your links do</h2>
     <p>

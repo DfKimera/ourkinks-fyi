@@ -60,6 +60,29 @@ export const addItems = (items: SavedItem[], added: SavedItem[]) =>
 export const profileIdsOf = (link: string) =>
   link.split('~').flatMap((part) => part.split('.')[1] ?? [])
 
+/** The share links in an item that still have their key. */
+const isLive = (part: string) => part.split('.').length === 4
+export const liveShares = ({ kind, link }: SavedItem) =>
+  kind === 'owner' ? [] : link.split('~').filter(isLive)
+
+/** Tells if a share link of the item stopped working. The item then has no key for it. */
+export const isGone = (item: SavedItem) =>
+  item.kind !== 'owner' && !item.link.split('~').every(isLive)
+
+/**
+ * Deletes the key of a share link that stopped working, and the marks. The name and the picture
+ * stay until the reader removes the item. A comparison keeps the key of the other profile.
+ */
+export const markGone = (items: SavedItem[], share: string): SavedItem[] =>
+  items.map((item) => {
+    if (!liveShares(item).includes(share)) return item
+    const rest = { ...item }
+    delete rest.marks
+    const parts = item.link.split('~')
+    const withoutKey = share.split('.').slice(0, 3).join('.')
+    return { ...rest, link: parts.map((part) => (part === share ? withoutKey : part)).join('~') }
+  })
+
 /** The picture of a profile from the first item that has it. The latest item must be first. */
 export function pictureIn(items: SavedItem[], profileId: string): string {
   for (const { link, pictures } of items) {

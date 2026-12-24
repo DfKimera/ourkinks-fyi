@@ -975,6 +975,22 @@ select.pick,
   border-left: 6px solid var(--line);
   overflow-wrap: anywhere;
 }
+/* The link stopped working. The text keeps its contrast. */
+.saved.gone {
+  background: transparent;
+  border: 1.5px dashed var(--muted);
+}
+.gone .avatar {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.gone.profile-tag,
+.gone .profile-tag {
+  --who: var(--muted);
+}
+.gone .who-name {
+  color: var(--muted);
+}
 .saved-pair {
   display: flex;
   align-items: center;

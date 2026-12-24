@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { deriveLocalKey, openLocal, sealLocal } from '@/crypto/local'
 import {
   addItems,
+  isGone,
+  liveShares,
+  markGone,
   pictureIn,
   removeItem,
   removeProfileItems,
@@ -51,6 +54,22 @@ describe('saved list', () => {
     expect(pictureIn(list, 'cat')).toBe('0202020202')
     // A list from an earlier version has no pictures.
     expect(pictureIn([share], 'owl')).toMatch(/^[0-9a-f]{10}$/)
+  })
+
+  it('deletes the key and the marks of a link that stopped working', () => {
+    const link = '1.owl.s.k'
+    const one = { ...item('share', link, 2), marks: ['gags'], pictures: ['0101010101'] }
+    const list = [comparison, one, share, owner]
+    const [pair, single, ...others] = markGone(list, link)
+    expect(single).toEqual({ ...item('share', '1.owl.s', 2), pictures: ['0101010101'] })
+    expect(pair!.link).toBe('1.owl.s~1.cat.s.k')
+    expect(liveShares(pair!)).toEqual(['1.cat.s.k'])
+    expect([pair, single].every((x) => isGone(x!))).toBe(true)
+    // A different link of the same profile, and the management link, stay.
+    expect(others).toEqual([share, owner])
+    expect(others.some(isGone)).toBe(false)
+    expect(pictureIn([single!], 'owl')).toBe('0101010101')
+    expect(removeItem([single!], '1.owl.s')).toEqual([])
   })
 
   it('makes the path of each item', () => {

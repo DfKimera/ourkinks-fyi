@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import type { Locator, Page } from '@playwright/test'
 import { enter, expect, makeShare, rate, saveNew, test } from './helpers'
 
@@ -106,6 +107,64 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   await page.getByRole('button', { name: 'Do not save' }).click()
   await expect(page.getByText('This browser does not save what you open.')).toBeVisible()
   expect(await stored(page)).toBe('{"v":1,"mode":"off"}')
+})
+
+test('grays out a saved link that the owner removed', async ({ page, browser }) => {
+  const person = await browser.newContext()
+  const owl = await person.newPage()
+  await enter(owl, '/new')
+  await owl.getByLabel('Alias').fill('Owl')
+  await rate(owl, 'Blindfolds', 4)
+  await saveNew(owl)
+  const link = await makeShare(owl, 'Fox')
+
+  await enter(page, '/new', 'Save on this device')
+  await page.getByLabel('Alias').fill('Fox')
+  await saveNew(page)
+  const mine = await makeShare(page, 'Owl')
+  await page.goto('/about')
+  await page.goto(link)
+  await page.getByRole('button', { name: 'Talk about Blindfolds' }).click()
+  await expect.poll(() => stored(page)).toContain('"marks":["blindfolds"]')
+  await page.goto(`/compare#${key(mine)}~${key(link)}`)
+  await expect(page.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
+
+  owl.on('dialog', (dialog) => dialog.accept())
+  await owl.getByRole('button', { name: 'Remove this link' }).click()
+  await expect(owl.getByText('The link is removed.')).toBeVisible()
+  await person.close()
+
+  // A server problem does not change the list.
+  const secret = key(link).split('.').at(-1)!
+  const api = '**/api/v1/profiles/*/shares/*'
+  await page.route(api, (route) => route.fulfill({ status: 503, body: '' }))
+  await profiles(page)
+  const card = page.locator('.saved[data-kind=share]')
+  await card.getByRole('link', { name: 'View Owl' }).click()
+  await expect(page.getByRole('alert')).toContainText('The server had a problem')
+  expect(await stored(page)).toContain(secret)
+  await page.unroute(api)
+
+  await profiles(page)
+  await card.getByRole('link', { name: 'View Owl' }).click()
+  await expect(page.getByRole('alert')).toContainText('This link no longer works.')
+  await expect(page.getByRole('alert')).toContainText('Owl')
+  await expect.poll(() => stored(page)).not.toContain(secret)
+  expect(await stored(page)).not.toContain('blindfolds')
+
+  await page.getByRole('link', { name: 'Go to My Profiles' }).click()
+  await expect(card).toContainText('No longer available')
+  await expect(card.getByRole('link')).toHaveCount(0)
+  const results = await new AxeBuilder({ page }).analyze()
+  expect(results.violations).toEqual([])
+  // The comparison keeps the profile that still works.
+  const pair = page.locator('.saved[data-kind=comparison]')
+  await expect(pair).toContainText('No longer available')
+  await pair.getByRole('link', { name: 'View the other profile' }).click()
+  await expect(page.getByRole('heading', { name: 'Fox', exact: true })).toBeVisible()
+  await profiles(page)
+  await page.getByRole('button', { name: 'Remove Owl' }).click()
+  await expect(page.getByText('Owl', { exact: true })).toHaveCount(0)
 })
 
 test('asks to save only after the user starts or opens a profile', async ({ page, context }) => {

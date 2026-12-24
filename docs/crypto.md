@@ -83,7 +83,11 @@ A password is an access control on the server, not a part of the encryption. The
 
 ## Saved list on the device
 
-If the user agrees, the browser keeps a list of links in `localStorage`. A shared profile in the list can also have the IDs of the kinks that the reader marked as talking points. An item has the name and the picture of the profile. The list is not sent to the server. The code is in `crypto/local.ts` and `stores/saved.ts`.
+If the user agrees, the browser keeps a list of links in `localStorage`. A shared profile in the list can also have the IDs of the kinks that the reader marked as talking points. An item has the name and the picture of the profile. The list is not sent to the server. It never contains the answers of a profile.
+
+If the server says that a saved share link does not exist, the browser deletes its key and the talking points. The name and the picture stay until the reader removes the item. A comparison keeps the key of the other profile. An error or no connection does not change the list. The browser finds this only when the reader opens the link. It does not check the list in the background, because the server could then see which profiles one person saved.
+
+The code is in `crypto/local.ts` and `stores/saved.ts`.
 
 Without a password, the list is readable text. With a password, it is an encrypted blob, as described above:
 

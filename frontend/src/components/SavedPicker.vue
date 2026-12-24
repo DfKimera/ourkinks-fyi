@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { addItems, profileIdsOf, type SavedItem } from '@/domain/saved'
+import { addItems, isGone, profileIdsOf, type SavedItem } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
 import ProfileTag from './ProfileTag.vue'
 import UnlockForm from './UnlockForm.vue'
@@ -11,7 +11,7 @@ defineEmits<{ pick: [SavedItem] }>()
 const saved = useSaved()
 const items = computed(() =>
   addItems(saved.items, saved.pending)
-    .filter((item) => item.kind !== 'comparison')
+    .filter((item) => item.kind !== 'comparison' && !isGone(item))
     .flatMap((item) => {
       const id = profileIdsOf(item.link)[0]
       return id && id !== props.exclude ? [{ item, id }] : []

@@ -17,7 +17,7 @@ export interface ShareResponse extends EncryptedProfile {
 const MESSAGES: Record<string, string> = {
   password_required: 'This link has a password.',
   password_invalid: 'The password is wrong.',
-  not_found: 'This profile does not exist, or the link is wrong or removed.',
+  not_found: 'This link no longer works. The owner may have removed it or deleted the profile.',
   revision_conflict: 'This profile was changed in another tab or device.',
   invalid: 'The server did not accept the data.',
   rate_limited: 'There were too many requests. Wait a minute and try again.',
@@ -34,6 +34,10 @@ export class ApiError extends Error {
 
 export const needsPassword = (error: unknown): error is ApiError =>
   error instanceof ApiError && ['password_required', 'password_invalid'].includes(error.code)
+
+/** The link does not exist. This is false if the server has a problem or there is no connection. */
+export const isNotFound = (error: unknown) =>
+  error instanceof ApiError && error.code === 'not_found'
 
 interface Options {
   method?: string

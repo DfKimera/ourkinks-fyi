@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { needsPassword } from '@/api/client'
+import { isNotFound, needsPassword } from '@/api/client'
 import { loadOwned, loadShare, openEncryptedFile, openReadableFile } from '@/api/sources'
 import type { ProfileView } from '@/compare'
-import { parseLink, parseShare, type ShareLink } from '@/crypto/links'
+import { formatShare, parseLink, parseShare, type ShareLink } from '@/crypto/links'
 import { isEncryptedFile } from '@/domain/files'
 import { profileIdsOf, type SavedItem } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
@@ -50,7 +50,15 @@ const submit = () =>
     const link = chosen.value ? parseLink(chosen.value.link) : parseShare(linkText.value)
     const typed = password.value || null
     if (link.kind === 'owner') return { view: await loadOwned(link, typed) }
-    return { link, view: await loadShare(link, typed) }
+    try {
+      return { link, view: await loadShare(link, typed) }
+    } catch (error) {
+      if (isNotFound(error)) {
+        await saved.forgetShare(formatShare(link))
+        chosen.value = null
+      }
+      throw error
+    }
   })
 
 function choose(item: SavedItem | null) {

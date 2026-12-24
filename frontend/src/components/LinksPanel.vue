@@ -68,7 +68,11 @@ const add = () =>
   }, 'The link is ready.')
 
 const removeShare = (salt: string, name: string) => {
-  if (confirm(`Remove the link “${name}”? It stops working at once.`)) {
+  if (
+    confirm(
+      `Remove the link “${name}”? It stops working at once. This cannot take back what a person already saw or copied.`,
+    )
+  ) {
     run(() => editor.removeShare(salt), 'The link is removed.')
   }
 }
