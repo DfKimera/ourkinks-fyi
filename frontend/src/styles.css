@@ -159,7 +159,9 @@ small {
   color: var(--plum);
 }
 main {
-  padding: 1rem clamp(1rem, 4vw, 3rem) 6rem;
+  /* On a short page, the footer is still near the bottom of the window. */
+  min-height: calc(100dvh - 8.5rem);
+  padding: 1rem clamp(1rem, 4vw, 3rem) 4rem;
   max-width: 80rem;
   margin: 0 auto;
 }
@@ -260,6 +262,20 @@ details[open] > summary {
 }
 .gate {
   margin-top: 12vh;
+}
+
+.credit {
+  padding: 1.5rem 1rem 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+/* The save bar of the editor must not hide the footer. */
+body:has(.save-bar) .credit {
+  padding-bottom: 8rem;
+}
+.credit a {
+  color: inherit;
 }
 
 /* Choices */

@@ -62,4 +62,10 @@ function closeDialog() {
     </div>
     <RouterView v-else />
   </main>
+  <footer class="credit">
+    Made in <span role="img" aria-label="the Netherlands">🇳🇱</span> with
+    <span role="img" aria-label="love">❤️</span> by
+    <a href="https://alyx.cx" target="_blank" rel="noopener noreferrer">Alyx</a>
+    <span aria-hidden="true"> 🦊</span>
+  </footer>
 </template>
