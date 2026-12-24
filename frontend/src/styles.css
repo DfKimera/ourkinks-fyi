@@ -504,8 +504,7 @@ legend small {
 .full-group {
   display: grid;
   gap: 0.5rem;
-  /* The column names stay at the top. */
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 0.5rem;
 }
 .full-group > summary {
   padding: 0.5rem 0;

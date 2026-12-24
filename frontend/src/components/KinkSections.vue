@@ -26,11 +26,6 @@ function jump(id: string) {
         {{ section.label }}
       </button>
     </nav>
-    <div v-if="sections.length" class="full-head" aria-hidden="true">
-      <span>Kink</span><span>Giving</span><span>Receiving</span><span>Willing</span
-      ><span>Exp.</span><span>Limit</span><span>Position</span><span>Partners</span
-      ><span>Notes</span>
-    </div>
     <details
       v-for="section in sections"
       :key="section.id"
@@ -42,14 +37,20 @@ function jump(id: string) {
         <h2>{{ section.label }}</h2>
         <small class="muted"><slot name="count" :section="section" /></small>
       </summary>
-      <template v-for="group in section.groups" :key="group.label ?? ''">
+      <!-- The column names stay at the top of the page until their group ends. -->
+      <div v-for="group in section.groups" :key="group.label ?? ''">
         <h3 v-if="group.label" class="full-sub">{{ group.label }}</h3>
+        <div class="full-head" aria-hidden="true">
+          <span>Kink</span><span>Giving</span><span>Receiving</span><span>Willing</span
+          ><span>Exp.</span><span>Limit</span><span>Position</span><span>Partners</span
+          ><span>Notes</span>
+        </div>
         <ul class="full-list">
           <template v-for="kink in group.kinks" :key="kink.id">
             <slot name="row" :kink="kink" />
           </template>
         </ul>
-      </template>
+      </div>
     </details>
   </div>
 </template>
