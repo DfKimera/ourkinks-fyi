@@ -98,8 +98,27 @@ it('changes a site with an old list to the data file', function (): void {
 
     $payload = CatalogueVersion::latestPublished()->payload;
     $kinks = collect($payload['categories'])->flatMap->kinks;
-    expect($payload['version'])->toBe(2)
+    expect($payload['version'])->toBe(snapshot()['version'])
         ->and($kinks->firstWhere('id', 'own-kink')['label'])->toBe($own->label)
         ->and($kinks->where('id', '!=', 'own-kink')->values()->all())
         ->toBe(collect(snapshot()['categories'])->flatMap->kinks->values()->all());
+});
+
+it('changes the willingness label on a site that has the old one', function (): void {
+    $migration = require database_path('migrations/2026_12_24_000003_change_willingness_label.php');
+    $label = fn (): string => CatalogueVersion::latestPublished()->payload['parameters']['scales']['willingness'][1]['label'];
+    $scales = Parameter::firstWhere('key', 'scales');
+    $value = $scales->value;
+    $value['willingness'][1]['label'] = 'Maybe, as service';
+    $scales->update(['value' => $value]);
+    app(PublishCatalogue::class)->handle();
+    expect($label())->toBe('Maybe, as service');
+
+    $migration->up();
+    expect($label())->toBe("Maybe, let's discuss");
+
+    // An administrator can have a different label. The second run changes nothing.
+    $versions = CatalogueVersion::count();
+    $migration->up();
+    expect(CatalogueVersion::count())->toBe($versions);
 });

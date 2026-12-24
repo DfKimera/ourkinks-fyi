@@ -31,13 +31,13 @@ test('shows a published catalogue change in the editor', async ({ page }) => {
     .getByRole('button', { name: /Publish/ })
     .first()
     .click()
-  await expect(page.getByText('The current version is 2.')).toBeVisible()
+  await expect(page.getByText('The current version is 3.')).toBeVisible()
   await page.screenshot({ path: test.info().outputPath('publish.png') })
   await page
     .getByRole('alertdialog')
     .getByRole('button', { name: /Publish|Confirm/ })
     .click()
-  await expect(page.getByText(/version 3/i).first()).toBeVisible()
+  await expect(page.getByText(/version 4/i).first()).toBeVisible()
 
   await page.evaluate(() => localStorage.clear())
   await expect(await search()).toHaveText(/^Play wrestling/)
