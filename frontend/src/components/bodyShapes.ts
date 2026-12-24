@@ -16,7 +16,7 @@ export const VIEW_SIZE: Record<BodyView, { width: number; height: number; label:
   soles: { width: 200, height: 130, label: 'Soles' },
 }
 
-const limbs: Shape[] = [
+const limbs = [
   { segment: 'biceps', mirror: true, path: 'M62 84C50 86 46 97 45 110L42 144H57L63 112Z' },
   { segment: 'forearms', mirror: true, path: 'M42 146H57L51 192H37Z' },
   { segment: 'wrists', mirror: true, path: 'M37 194H51L50 203H36Z' },
@@ -29,7 +29,8 @@ const limbs: Shape[] = [
   },
   { segment: 'ankles', mirror: true, path: 'M80 374H95V385H80Z' },
   { segment: 'feet', mirror: true, path: 'M80 387H95L97 402C92 409 78 409 72 403Z' },
-]
+] as const satisfies Shape[]
+const backLimbs = limbs.map((shape): Shape => ({ ...shape, segment: `${shape.segment}-back` }))
 
 export const SHAPES: Record<BodyView, Shape[]> = {
   front: [
@@ -51,11 +52,11 @@ export const SHAPES: Record<BodyView, Shape[]> = {
     { segment: 'hair', path: 'M77 34C74 0 126 0 123 34C123 54 112 68 100 68C88 68 77 54 77 34Z' },
     { segment: 'neck', path: 'M86 64C91 69 95 70 100 70C105 70 109 69 114 64V80H86Z' },
     { segment: 'upper-back', path: 'M65 84C80 80 120 80 135 84L134 130H66Z' },
-    { segment: 'sides', mirror: true, path: 'M66 132H77V176H67C70 160 69 146 66 132Z' },
+    { segment: 'sides-back', mirror: true, path: 'M66 132H77V176H67C70 160 69 146 66 132Z' },
     { segment: 'lower-back', path: 'M79 132H121V176H79Z' },
     { segment: 'buttocks', path: 'M67 178H133L135 218H65Z' },
-    { segment: 'thighs', mirror: true, path: 'M65 220H98V284H74C69 262 65 240 65 220Z' },
-    ...limbs,
+    { segment: 'thighs-back', mirror: true, path: 'M65 220H98V284H74C69 262 65 240 65 220Z' },
+    ...backLimbs,
   ],
   soles: [
     {

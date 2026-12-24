@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   classifyKink,
+  compareBodyParts,
   compareProfiles,
   compareRoles,
   KINK_FILTERS,
@@ -11,7 +12,7 @@ import {
 } from '@/compare'
 import { catalogueSchema } from '@/domain/catalogue'
 import snapshot from '@/domain/catalogue.snapshot.json'
-import { emptyProfile, type KinkAnswer, type Sections } from '@/domain/profile'
+import { emptyProfile, type Genitals, type KinkAnswer, type Sections } from '@/domain/profile'
 
 const catalogue = catalogueSchema.parse(snapshot)
 const rules = catalogue.parameters.comparison
@@ -156,7 +157,30 @@ describe('roles', () => {
       uncertain: false,
     })
     expect(compareRoles(a, b(), roles)[0]).toMatchObject({ uncertain: true })
+    // All partners means any partner, so the presentation is not necessary.
+    const any = pick('absolute-dominant', ['feminine', 'androgynous', 'masculine'])
+    expect(compareRoles({ section: any }, b(), roles)[0]).toMatchObject({ uncertain: false })
   })
+})
+
+it('finds the body parts to talk about', () => {
+  const notes = (a: Genitals, b: Genitals) =>
+    compareBodyParts(a, b).map((n) => [n.who, n.part, n.answer, n.discuss])
+  const has = (comfort?: 'comfortable' | 'uncomfortable' | 'unsure') => ({
+    parts: { penis: { comfort } },
+  })
+  expect(notes({ partners: { penis: 'no' } }, has())).toEqual([['a', 'penis', 'no', true]])
+  expect(notes(has('comfortable'), { partners: { penis: 'maybe' } })).toEqual([
+    ['b', 'penis', 'maybe', true],
+  ])
+  expect(notes({ partners: { penis: 'yes' } }, has('comfortable'))).toEqual([
+    ['a', 'penis', 'yes', false],
+  ])
+  expect(notes({ partners: { penis: 'yes' } }, has('uncomfortable'))[0]![3]).toBe(true)
+  // Nothing to talk about: both say no, or the other person does not have it.
+  expect(notes({ partners: { penis: 'no' } }, has('uncomfortable'))).toEqual([])
+  expect(notes({ partners: { vagina: 'no' } }, has())).toEqual([])
+  expect(notes({ partners: { anus: 'no' } }, { parts: { anus: {} } })).toEqual([])
 })
 
 it('matches presentation preferences, and "not accepted" wins', () => {

@@ -106,7 +106,8 @@ const {
       v-model="presentations"
       :label="`Partners, ${kink.label}`"
       :options="parameters.presentations"
-      placeholder="Any partner"
+      placeholder="Any partners"
+      any
     />
     <button
       type="button"

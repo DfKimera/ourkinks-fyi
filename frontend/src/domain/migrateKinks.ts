@@ -66,6 +66,13 @@ function join(parts: { variant: string; answer: Raw }[]): Raw {
   return Object.fromEntries(Object.entries(joined).filter(([, value]) => value !== undefined))
 }
 
+/** Joins the answers of two kinks that are now one kink without types. */
+export function joinAnswers(answers: Raw[]): Raw {
+  const joined = join(answers.map((answer) => ({ variant: '', answer })))
+  delete joined.variants
+  return joined
+}
+
 /** Version 1 to 2: interest has two sides, and some kinks are now one kink with types. */
 export function splitInterestAndJoinKinks(profile: Raw): Raw {
   const sections = profile.sections

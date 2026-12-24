@@ -5,7 +5,12 @@ import ChoiceInput from './ChoiceInput.vue'
 import { labelsOf } from './text'
 
 /** A dropdown with checkboxes. */
-const props = defineProps<{ label: string; options: Option[]; placeholder: string }>()
+const props = defineProps<{
+  label: string
+  options: Option[]
+  placeholder: string
+  any?: boolean
+}>()
 const model = defineModel<string[] | undefined>()
 const open = ref(false)
 const root = ref<HTMLElement>()
@@ -37,7 +42,12 @@ function escape() {
       {{ text }}
     </button>
     <div v-if="open" class="dropdown-list">
-      <ChoiceInput v-model="model" :legend="label" :options="options" />
+      <ChoiceInput
+        v-model="model"
+        :legend="label"
+        :options="options"
+        :any="any ? placeholder : undefined"
+      />
     </div>
   </div>
 </template>

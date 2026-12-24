@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Range } from '@/domain/profile'
-import { describePoint } from './text'
+import { describePoint, NAME_BORDERS } from '@/domain/spectrum'
 
 export interface Mark {
   label?: string
@@ -23,6 +23,7 @@ const describe = ({ points = [], ranges = [] }: Mark) =>
       <span v-if="mark.label" class="spectrum-name">{{ mark.label }}</span>
       <div class="track" :data-tone="mark.tone">
         <span class="sr">{{ describe(mark) }}</span>
+        <i v-for="border in NAME_BORDERS" :key="border" :style="{ left: `${border}%` }" />
         <span
           v-for="(range, j) in mark.ranges"
           :key="`r${j}`"

@@ -1,11 +1,13 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { zoneNames } from '@/domain/body'
 import { avatarOf, defaultPicture, describeAvatar, isPicture, newPicture } from '@/domain/avatar'
 import { catalogueSchema, findKink, searchKinks } from '@/domain/catalogue'
 import snapshot from '@/domain/catalogue.snapshot.json'
 import { fromStoredSections, toStoredSections } from '@/domain/convert'
 import { JOINED_KINKS, JOINED_LABELS } from '@/domain/joinedKinks'
 import { loadProfile, migrate, migrations } from '@/domain/migrations'
+import { describePoint, pointOf, stopOf, toStop } from '@/domain/spectrum'
 import { emptyProfile, pruneProfile, SCHEMA_VERSION, SECTION_IDS } from '@/domain/profile'
 
 const catalogue = catalogueSchema.parse(snapshot)
@@ -89,7 +91,7 @@ describe('version 1 to 2', () => {
   const upgrade = (answers: Record<string, unknown>) => {
     const raw = { format: 'ourkinks-profile', schemaVersion: 1, sections: { kinks: { answers } } }
     const { profile, readOnly } = loadProfile(raw)
-    expect(profile.schemaVersion).toBe(2)
+    expect(profile.schemaVersion).toBe(SCHEMA_VERSION)
     expect(readOnly).toBe(false)
     return profile.sections.kinks!.answers!
   }
@@ -141,7 +143,8 @@ describe('version 1 to 2', () => {
     for (const [old, [id, variant]] of Object.entries(JOINED_KINKS)) {
       expect(findKink(catalogue, old)?.kink.archived, old).toBe(true)
       const { kink } = findKink(catalogue, id)!
-      expect(kink.variants.map((item) => item.id)).toContain(variant)
+      // Version 3 of the profile format moved the sizes of plugs to the notes.
+      if (id !== 'butt-plugs') expect(kink.variants.map((item) => item.id)).toContain(variant)
       expect(kink.label).toBe(JOINED_LABELS[id])
     }
   })
@@ -150,6 +153,116 @@ describe('version 1 to 2', () => {
     expect(() => upgrade({ massage: 3 })).toThrow(/massage/)
     expect(() => upgrade({ 'gags-tape': { label: 'x', interest: 'high' } })).toThrow()
   })
+})
+
+describe('version 2 to 3', () => {
+  const upgrade = (sections: Record<string, unknown>) =>
+    loadProfile({ format: 'ourkinks-profile', schemaVersion: 2, sections }).profile.sections
+
+  it('moves points to stops with the same name, and keeps their order', () => {
+    const oldName = (point: number) => {
+      if (point <= 10) return 'Hyper masculine'
+      if (point < 40) return 'Masculine'
+      if (point <= 60) return 'Androgynous'
+      return point < 90 ? 'Feminine' : 'Hyper feminine'
+    }
+    let last = 0
+    for (let point = 0; point <= 100; point++) {
+      const next = toStop(point)
+      expect(describePoint(next), String(point)).toBe(oldName(point))
+      expect(pointOf(stopOf(next))).toBe(next)
+      expect(next).toBeGreaterThanOrEqual(last)
+      last = next
+    }
+    const sections = upgrade({
+      identity: { alias: 'Fox', presentations: [0, 50, 95] },
+      presentationPreference: { preferred: [{ from: 40, to: 100 }], comments: 'x' },
+    })
+    expect(sections.identity).toEqual({
+      alias: 'Fox',
+      presentations: [{ point: 0 }, { point: 50 }, { point: 93 }],
+    })
+    expect(sections.presentationPreference).toEqual({
+      preferred: [{ from: 43, to: 100 }],
+      comments: 'x',
+    })
+  })
+
+  it('copies the zones that the front and the back share', () => {
+    const { touchMap, painMap } = upgrade({
+      touchMap: { segments: { hair: 'ok', thighs: 'ask', neck: 'avoid' } },
+      painMap: { comments: 'x' },
+    })
+    expect(touchMap!.segments).toEqual({
+      hair: 'ok',
+      thighs: 'ask',
+      'thighs-back': 'ask',
+      neck: 'avoid',
+    })
+    expect(painMap).toEqual({ comments: 'x' })
+  })
+
+  it('removes the origin of the anus', () => {
+    const parts = (anus: object) => upgrade({ genitals: { parts: { penis: {}, anus } } }).genitals
+    expect(parts({ origin: 'born' })).toEqual({ parts: { penis: {} } })
+    expect(parts({ origin: 'born', comfort: 'unsure' })).toEqual({
+      parts: { penis: {}, anus: { comfort: 'unsure' } },
+    })
+  })
+
+  it('reads a choice of all partners as any partner', () => {
+    const all = ['androgynous', 'masculine', 'feminine']
+    const roles = { switch: { appliesTo: all }, x: { appliesTo: ['feminine'] } }
+    expect(upgrade({ dominance: { roles } }).dominance!.roles).toEqual({
+      switch: { appliesTo: [] },
+      x: { appliesTo: ['feminine'] },
+    })
+  })
+
+  it('moves the sizes of plugs to the notes, and joins two kinks', () => {
+    const answers = (value: Record<string, unknown>) =>
+      upgrade({ kinks: { answers: value } }).kinks!.answers!
+    const plug = { label: 'Butt Plugs', interestGiving: 3 }
+    expect(
+      answers({ 'butt-plugs': { ...plug, variants: ['large', 'small'], notes: 'Steel' } }),
+    ).toEqual({ 'butt-plugs': { ...plug, notes: 'Sizes: Small, Large\nSteel' } })
+    expect(answers({ 'butt-plugs': { ...plug, variants: [] } })).toEqual({ 'butt-plugs': plug })
+
+    const label = 'Swallowing / Drinking Semen'
+    const drinking = { label: 'Cum Drinking', limit: 'hard', notes: 'No' }
+    expect(answers({ 'cum-drinking': drinking })).toEqual({
+      'swallowing-semen': { ...drinking, label },
+    })
+    expect(
+      answers({
+        'swallowing-semen': { label: 'Swallowing Semen', interestReceiving: 4 },
+        'cum-drinking': drinking,
+      }),
+    ).toEqual({
+      'swallowing-semen': {
+        label,
+        interestReceiving: 4,
+        limit: 'soft',
+        notes: 'Cum Drinking: Hard limit. No',
+      },
+    })
+  })
+
+  it('leaves wrong data for the check', () => {
+    for (const bad of [
+      { identity: { presentations: [200] } },
+      { identity: 3 },
+      { touchMap: { segments: { hair: 4 } } },
+      { genitals: { parts: { anus: 'x' } } },
+    ])
+      expect(() => upgrade(bad)).toThrow(/not valid/)
+  })
+})
+
+it('names the zones of the body', () => {
+  const segments = { thighs: 'ok', 'thighs-back': 'ok', 'knees-back': 'ok', hair: 'ok' } as const
+  expect(zoneNames(segments, 'ok')).toEqual(['Hair', 'Thighs', 'Knees (back)'])
+  expect(zoneNames({ ...segments, thighs: 'ask' }, 'ask')).toEqual(['Thighs (front)'])
 })
 
 describe('avatar', () => {

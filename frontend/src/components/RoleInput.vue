@@ -47,10 +47,8 @@ function toggle(id: string) {
           v-model="section.roles[role.id]!.appliesTo"
           :legend="`${role.label}: with which partners?`"
           :options="presentations"
+          any="Any partners"
         />
-        <p v-if="!section.roles[role.id]!.appliesTo.length" class="muted small">
-          With no selection, this applies to all partners.
-        </p>
       </template>
     </div>
     <!-- eslint-disable-next-line vue/no-mutating-props -->

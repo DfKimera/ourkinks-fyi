@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { BODY_LEVELS, BODY_SEGMENTS, BODY_VIEWS } from '@/domain/body'
+import { BODY_LEVELS, BODY_VIEWS, zoneNames } from '@/domain/body'
 import type { BodyMap } from '@/domain/profile'
 import BadgeList from './BadgeList.vue'
 import BodyFigure from './BodyFigure.vue'
@@ -11,9 +11,7 @@ const { colors, labels } = useBodyLevels(() => props.kind)
 const rows = computed(() =>
   BODY_LEVELS.map((level) => ({
     level,
-    segments: BODY_SEGMENTS.filter((segment) => props.map.segments?.[segment.id] === level).map(
-      ({ label }) => ({ label }),
-    ),
+    segments: zoneNames(props.map.segments ?? {}, level).map((label) => ({ label })),
   })).filter((row) => row.segments.length),
 )
 </script>

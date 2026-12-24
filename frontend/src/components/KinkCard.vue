@@ -86,6 +86,7 @@ const position = single(answer.position as WritableComputedRef<string | undefine
       v-model="presentations"
       legend="With which partners?"
       :options="store.parameters.presentations"
+      any="Any partners"
     />
     <NotesInput v-model="notes" label="Notes" :rows="2" />
   </article>

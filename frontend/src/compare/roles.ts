@@ -1,7 +1,8 @@
 import type { Role } from '../domain/catalogue'
 import type { Range, RoleSection, Sections } from '../domain/profile'
 
-export type PresentationId = 'masculine' | 'feminine' | 'androgynous'
+const PRESENTATIONS = ['masculine', 'feminine', 'androgynous'] as const
+export type PresentationId = (typeof PRESENTATIONS)[number]
 
 /** Changes a point in the spectrum to a presentation. 40 to 60 is androgynous. */
 export function presentationOf(point: number): PresentationId {
@@ -9,9 +10,9 @@ export function presentationOf(point: number): PresentationId {
   return point > 60 ? 'feminine' : 'androgynous'
 }
 
-/** Tells if a choice applies to a partner. An empty choice applies to all. Null means unknown. */
+/** Tells if a choice applies to a partner. An empty choice, or a choice of all, applies to all. Null means unknown. */
 export function appliesToPartner(choice: string[] | undefined, points: number[] | undefined) {
-  if (!choice?.length) return true
+  if (!choice?.length || PRESENTATIONS.every((id) => choice.includes(id))) return true
   if (!points?.length) return null
   return points.some((point) => choice.includes(presentationOf(point)))
 }

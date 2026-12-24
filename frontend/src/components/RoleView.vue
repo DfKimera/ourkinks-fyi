@@ -34,7 +34,7 @@ const rows = computed(() => {
     >
       <span>{{ row.label }}</span>
       <div v-if="row.chosen" class="ladder-partners">
-        <small>{{ row.partners.length ? 'With partners who are' : 'With all partners' }}</small>
+        <small>{{ row.partners.length ? 'With partners who are' : 'Any partners' }}</small>
         <BadgeList v-if="row.partners.length" :badges="row.partners" small />
       </div>
     </li>

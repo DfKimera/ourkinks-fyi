@@ -9,7 +9,9 @@ import {
 } from '@/compare'
 import { findKink } from '@/domain/catalogue'
 import type { SectionId } from '@/domain/profile'
+import { PART_LABELS } from '@/domain/genitals'
 import { SECTION_INFO } from '@/domain/sections'
+import { describePoint } from '@/domain/spectrum'
 import { useCatalogue } from '@/stores/catalogue'
 import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
@@ -18,7 +20,6 @@ import GenitalsView from './GenitalsView.vue'
 import KinkInfo from './KinkInfo.vue'
 import MissingSection from './MissingSection.vue'
 import ProfileTag from './ProfileTag.vue'
-import { describePoint } from './text'
 
 const props = defineProps<{ a: ProfileView; b: ProfileView }>()
 const store = useCatalogue()
@@ -79,17 +80,30 @@ const presentation = computed(() => {
     list: { point: number; level: PreferenceLevel | null }[],
   ) =>
     props[who].profile.sections.presentationPreference
-      ? list.map(({ point, level }) => ({
+      ? list.map(({ point, level }, i) => ({
           who,
           partner,
           bad: level === 'notAccepted',
           style: describePoint(point),
+          name: props[partner].profile.sections.identity?.presentations?.[i]?.name?.trim(),
           level: level ? LEVELS[level] : 'no answer',
         }))
       : []
   const { aAboutB, bAboutA } = result.value.presentation
   return [...line('a', 'b', aAboutB), ...line('b', 'a', bAboutA)]
 })
+const toDiscuss = computed(() => result.value.bodyParts.filter((note) => note.discuss))
+const FEELINGS = {
+  no: 'is not comfortable with a partner’s',
+  maybe: 'may be comfortable with a partner’s',
+  yes: 'is comfortable with a partner’s',
+}
+const OWN_FEELINGS = {
+  none: 'has one',
+  comfortable: 'is comfortable using theirs',
+  uncomfortable: 'is not comfortable using theirs',
+  unsure: 'is unsure about theirs',
+}
 const FITS: Record<RolePair['fit'], string> = {
   complementary: 'These go together.',
   flexible: 'These can go together.',
@@ -144,13 +158,11 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         }}</span>Presentation
       </h2>
       <ul v-if="presentation.length" class="plain">
-        <li
-          v-for="line in presentation"
-          :key="line.who + line.style"
-          :class="{ warning: line.bad }"
-        >
+        <li v-for="(line, i) in presentation" :key="i" :class="{ warning: line.bad }">
           <ProfileTag v-bind="people[line.partner]" size="small" /> has a
-          {{ line.style.toLowerCase() }} presentation: {{ line.level }} for
+          {{ line.style.toLowerCase() }} presentation<template v-if="line.name">
+            ({{ line.name }})</template
+          >: {{ line.level }} for
           <ProfileTag v-bind="people[line.who]" size="small" />
         </li>
       </ul>
@@ -164,6 +176,19 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
           SECTION_INFO.genitals.label
         }}
       </h2>
+      <div v-if="toDiscuss.length" class="panel group stack" data-group="discuss">
+        <h3>Talk about this first</h3>
+        <ul class="plain">
+          <li v-for="note in toDiscuss" :key="note.who + note.part">
+            <ProfileTag v-bind="people[note.who]" size="small" /> {{ FEELINGS[note.answer] }}
+            <strong>{{ PART_LABELS[note.part].toLowerCase() }}</strong>{{
+              note.answer === 'yes' ? ', but' : ', and'
+            }}
+            <ProfileTag v-bind="people[note.who === 'a' ? 'b' : 'a']" size="small" />
+            {{ OWN_FEELINGS[note.comfort ?? 'none'] }}.
+          </li>
+        </ul>
+      </div>
       <div class="answers">
         <div v-for="side in SIDES" :key="side" :class="`side-${side}`">
           <ProfileTag v-bind="people[side]" size="small" />

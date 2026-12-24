@@ -4,7 +4,22 @@ export type BodyView = (typeof BODY_VIEWS)[number]
 export const BODY_LEVELS = ['avoid', 'ask', 'ok', 'please'] as const
 export type BodyLevel = (typeof BODY_LEVELS)[number]
 
-export const BODY_SEGMENTS = [
+/** The zones that the front and the back both have. The ID of the back ends with `-back`. */
+export const TWO_SIDED = [
+  'sides',
+  'biceps',
+  'forearms',
+  'wrists',
+  'hands',
+  'thighs',
+  'calves',
+  'knees',
+  'ankles',
+  'feet',
+] as const
+type TwoSided = (typeof TWO_SIDED)[number]
+
+const ZONES = [
   { id: 'hair', label: 'Hair', group: 'Head' },
   { id: 'forehead', label: 'Forehead', group: 'Head' },
   { id: 'cheeks', label: 'Cheeks', group: 'Head' },
@@ -31,4 +46,34 @@ export const BODY_SEGMENTS = [
   { id: 'feet', label: 'Feet', group: 'Legs' },
   { id: 'soles', label: 'Soles', group: 'Legs' },
 ] as const
-export type SegmentId = (typeof BODY_SEGMENTS)[number]['id']
+type ZoneId = (typeof ZONES)[number]['id']
+export type SegmentId = ZoneId | `${TwoSided}-back`
+
+export interface Segment {
+  id: SegmentId
+  label: string
+  group: string
+}
+const isTwoSided = (id: ZoneId): id is TwoSided => (TWO_SIDED as readonly string[]).includes(id)
+
+export const BODY_SEGMENTS: Segment[] = ZONES.flatMap((zone): Segment[] =>
+  isTwoSided(zone.id)
+    ? [
+        { ...zone, label: `${zone.label} (front)` },
+        { ...zone, id: `${zone.id}-back`, label: `${zone.label} (back)` },
+      ]
+    : [zone],
+)
+
+/** The names of the zones with a level. A zone with the same level on both sides has one name. */
+export function zoneNames(segments: Record<string, BodyLevel>, level: BodyLevel): string[] {
+  const has = (id: string) => segments[id] === level
+  return ZONES.flatMap(({ id, label }) => {
+    if (!isTwoSided(id)) return has(id) ? [label] : []
+    if (has(id) && has(`${id}-back`)) return [label]
+    return [
+      ...(has(id) ? [`${label} (front)`] : []),
+      ...(has(`${id}-back`) ? [`${label} (back)`] : []),
+    ]
+  })
+}

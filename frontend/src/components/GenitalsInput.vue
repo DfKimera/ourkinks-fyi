@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useId } from 'vue'
 import {
   COMFORT_LABELS,
   GENITAL_COMFORTS,
@@ -7,40 +6,49 @@ import {
   GENITAL_PARTS,
   ORIGIN_LABELS,
   PART_LABELS,
+  PARTNER_ANSWERS,
+  PARTNER_LABELS,
   type GenitalPart,
 } from '@/domain/genitals'
 import type { Genitals } from '@/domain/profile'
+import ChoiceInput from './ChoiceInput.vue'
 
 const props = defineProps<{ section: Genitals }>()
-const name = useId()
 
-const DETAILS = [
-  {
-    key: 'origin',
-    legend: 'How I got it',
-    options: GENITAL_ORIGINS.map((id) => ({ id, label: ORIGIN_LABELS[id].form })),
-  },
-  {
-    key: 'comfort',
-    legend: 'How I feel about it',
-    options: GENITAL_COMFORTS.map((id) => ({ id, label: COMFORT_LABELS[id].form })),
-  },
-] as const
+const ORIGINS = GENITAL_ORIGINS.map((id) => ({ id, label: ORIGIN_LABELS[id].form }))
+const COMFORTS = GENITAL_COMFORTS.map((id) => ({ id, label: COMFORT_LABELS[id].form }))
+const ANSWERS = PARTNER_ANSWERS.map((id) => ({ id, label: PARTNER_LABELS[id] }))
+/** The page does not ask who has an anus. */
+const OWN_PARTS = ['penis', 'vagina'] as const
 
+// The section is a reactive part of the profile in the store.
 function toggle(part: GenitalPart) {
-  // The section is a reactive part of the profile in the store.
   const section = props.section
   const parts = { ...section.parts }
   if (parts[part]) delete parts[part]
   else parts[part] = {}
   section.parts = parts
 }
-
 function setDetail(part: GenitalPart, key: 'origin' | 'comfort', value?: string) {
   const answer = props.section.parts![part] as Record<string, unknown>
   if (value) answer[key] = value
   else delete answer[key]
 }
+function setAnus(value?: string) {
+  const section = props.section
+  const parts = { ...section.parts } as Record<string, unknown>
+  if (value) parts.anus = { ...section.parts?.anus, comfort: value }
+  else delete parts.anus
+  section.parts = parts as Genitals['parts']
+}
+function setPartner(part: GenitalPart, value?: string) {
+  const section = props.section
+  const partners = { ...section.partners } as Record<string, unknown>
+  if (value) partners[part] = value
+  else delete partners[part]
+  section.partners = partners as Genitals['partners']
+}
+const list = (value: string | undefined) => (value ? [value] : [])
 </script>
 
 <template>
@@ -58,8 +66,9 @@ function setDetail(part: GenitalPart, key: 'origin' | 'comfort', value?: string)
         it.
       </p>
     </div>
+    <h2>Your body</h2>
     <div
-      v-for="part in GENITAL_PARTS"
+      v-for="part in OWN_PARTS"
       :key="part"
       class="role"
       :class="{ picked: section.parts?.[part] }"
@@ -69,31 +78,41 @@ function setDetail(part: GenitalPart, key: 'origin' | 'comfort', value?: string)
         <span>{{ PART_LABELS[part] }}</span>
       </label>
       <template v-if="section.parts?.[part]">
-        <fieldset v-for="detail in DETAILS" :key="detail.key" class="choices single">
-          <legend>
-            <span class="sr">{{ PART_LABELS[part] }}: </span>{{ detail.legend }}
-            <small class="muted">Choose one</small>
-          </legend>
-          <label v-for="option in detail.options" :key="option.id" class="choice">
-            <input
-              type="radio"
-              :name="`${name}-${part}-${detail.key}`"
-              :checked="section.parts[part]![detail.key] === option.id"
-              @change="setDetail(part, detail.key, option.id)"
-            />
-            <span>{{ option.label }}</span>
-          </label>
-          <label class="choice">
-            <input
-              type="radio"
-              :name="`${name}-${part}-${detail.key}`"
-              :checked="!section.parts[part]![detail.key]"
-              @change="setDetail(part, detail.key)"
-            />
-            <span>No answer</span>
-          </label>
-        </fieldset>
+        <ChoiceInput
+          single
+          :model-value="list(section.parts[part]!.origin)"
+          :legend="`${PART_LABELS[part]}: how I got it`"
+          :options="ORIGINS"
+          @update:model-value="setDetail(part, 'origin', $event?.[0])"
+        />
+        <ChoiceInput
+          single
+          :model-value="list(section.parts[part]!.comfort)"
+          :legend="`${PART_LABELS[part]}: how I feel about it`"
+          :options="COMFORTS"
+          @update:model-value="setDetail(part, 'comfort', $event?.[0])"
+        />
       </template>
     </div>
+    <div class="role" :class="{ picked: section.parts?.anus }">
+      <ChoiceInput
+        single
+        :model-value="list(section.parts?.anus?.comfort)"
+        legend="Anus: how I feel about it"
+        :options="COMFORTS"
+        @update:model-value="setAnus($event?.[0])"
+      />
+    </div>
+    <h2>A partner’s body</h2>
+    <p>Are you comfortable with these parts of a partner?</p>
+    <ChoiceInput
+      v-for="part in GENITAL_PARTS"
+      :key="part"
+      single
+      :model-value="list(section.partners?.[part])"
+      :legend="`A partner’s ${PART_LABELS[part].toLowerCase()}`"
+      :options="ANSWERS"
+      @update:model-value="setPartner(part, $event?.[0])"
+    />
   </div>
 </template>

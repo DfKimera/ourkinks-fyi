@@ -7,9 +7,11 @@ import {
   type Profile,
   type SectionId,
 } from '../domain/profile'
+import { compareBodyParts } from './bodyParts'
 import { classifyKink, KINK_GROUPS, positionsFit, wantSameSide, type KinkGroup } from './kinks'
 import { appliesToPartner, compareRoles, matchPresentation } from './roles'
 
+export * from './bodyParts'
 export * from './filters'
 export * from './kinks'
 export * from './roles'
@@ -57,6 +59,11 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
     }),
   ) as Record<SectionId, Availability>
 
+  const pointsOf = (sections: typeof sa) =>
+    sections.identity?.presentations?.map(({ point }) => point)
+  const pointsA = pointsOf(sa)
+  const pointsB = pointsOf(sb)
+
   const groups = Object.fromEntries(
     KINK_GROUPS.map((group): [KinkGroup, KinkComparison[]] => [group, []]),
   ) as Record<KinkGroup, KinkComparison[]>
@@ -93,8 +100,8 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
           b: y!,
           positionsFit: positionsFit(x!.position, y!.position),
           sameSide: wantSameSide(x!, y!, parameters.comparison),
-          presentationFitsA: appliesToPartner(x!.presentations, sb.identity?.presentations),
-          presentationFitsB: appliesToPartner(y!.presentations, sa.identity?.presentations),
+          presentationFitsA: appliesToPartner(x!.presentations, pointsB),
+          presentationFitsB: appliesToPartner(y!.presentations, pointsA),
         })
       } else if (hasX || hasY) {
         oneSided.push({ id, ...info, answeredBy: hasX ? 'a' : 'b', answer: (hasX ? x : y)! })
@@ -102,10 +109,9 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
     }
   }
 
-  const pointsA = sa.identity?.presentations
-  const pointsB = sb.identity?.presentations
   return {
     availability,
+    bodyParts: availability.genitals === 'both' ? compareBodyParts(sa.genitals!, sb.genitals!) : [],
     kinks: { groups, oneSided },
     dominance: compareRoles(
       { section: sa.dominance, points: pointsA },

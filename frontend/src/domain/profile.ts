@@ -1,17 +1,22 @@
 import { z } from 'zod'
 import { isPicture } from './avatar'
 import { BODY_LEVELS, BODY_VIEWS } from './body'
-import { GENITAL_COMFORTS, GENITAL_ORIGINS } from './genitals'
+import { GENITAL_COMFORTS, GENITAL_ORIGINS, PARTNER_ANSWERS } from './genitals'
 
 // Zod must not compile code at run time, because the CSP does not permit it.
 z.config({ jitless: true })
 
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 export const PROFILE_FORMAT = 'ourkinks-profile'
 
 // Loose objects keep fields that this version does not know.
 const comments = z.string().optional()
 const range = z.looseObject({ from: z.number().min(0).max(100), to: z.number().min(0).max(100) })
+const presentation = z.looseObject({
+  point: z.number().min(0).max(100),
+  /** Some people have a different name for each presentation. */
+  name: z.string().optional(),
+})
 const ranges = z.array(range).optional()
 const score = z.number().int().min(0).max(5).optional()
 const text = z.looseObject({ text: z.string().optional() })
@@ -54,8 +59,12 @@ const genital = z
     comfort: z.enum(GENITAL_COMFORTS).optional(),
   })
   .optional()
+const partnerAnswer = z.enum(PARTNER_ANSWERS).optional()
 const genitals = z.looseObject({
   parts: z.looseObject({ penis: genital, vagina: genital, anus: genital }).optional(),
+  partners: z
+    .looseObject({ penis: partnerAnswer, vagina: partnerAnswer, anus: partnerAnswer })
+    .optional(),
 })
 const handle = z.string().optional()
 const socials = z.looseObject({
@@ -72,10 +81,16 @@ export const sectionSchemas = {
   identity: z.looseObject({
     alias: z.string().optional(),
     genders: z.array(z.string()).optional(),
-    presentations: z.array(z.number().min(0).max(100)).optional(),
+    /** The words of the user for the option `other`. */
+    customGender: z.string().optional(),
+    presentations: z.array(presentation).optional(),
     comments,
   }),
-  orientation: z.looseObject({ orientations: z.array(z.string()).optional(), comments }),
+  orientation: z.looseObject({
+    orientations: z.array(z.string()).optional(),
+    customOrientation: z.string().optional(),
+    comments,
+  }),
   genitals,
   presentationPreference: z.looseObject({
     preferred: ranges,
@@ -110,6 +125,7 @@ export const profileSchema = z.looseObject({
 export type Profile = z.infer<typeof profileSchema>
 export type Sections = Profile['sections']
 export type KinkAnswer = z.infer<typeof kinkAnswer>
+export type Presentation = z.infer<typeof presentation>
 export type Range = z.infer<typeof range>
 export type Stroke = z.infer<typeof stroke>
 export type BodyMap = z.infer<typeof bodyMap>

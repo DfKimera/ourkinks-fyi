@@ -13,7 +13,7 @@ export const SECTION_INFO: Record<SectionId, { icon: string; label: string; hint
   },
   genitals: {
     icon: '🩲',
-    label: 'Genitals',
+    label: 'Body parts',
     hint: 'This section is optional. Share only what you are comfortable with.',
   },
   presentationPreference: {

@@ -61,15 +61,17 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
 
 test('keeps the genitals section optional and discreet', async ({ page, context }) => {
   const genitals = (target: typeof page) =>
-    target.getByRole('heading', { name: 'Genitals', exact: true })
+    target.getByRole('heading', { name: 'Body parts', exact: true })
   const makeProfile = async (target: typeof page, alias: string) => {
     await target.getByLabel('Alias').fill(alias)
-    await step(target, 'Genitals')
+    await step(target, 'Body parts')
     await expect(target.getByText(/you absolutely do not have to answer/)).toBeVisible()
-    await target.getByLabel('Vagina').check()
+    await target.getByRole('checkbox', { name: 'Vagina' }).check()
     await target.getByLabel('I had surgery to get it').check()
-    await target.getByLabel('I’m unsure about it').check()
-    await target.getByLabel('Anus').check()
+    const group = (name: string) => target.getByRole('group', { name })
+    await group('Vagina: how I feel about it').getByLabel('I’m unsure about it').check()
+    await group('Anus: how I feel about it').getByLabel('I’m comfortable using it').check()
+    await group('A partner’s vagina').getByLabel('Maybe').check()
     return saveNew(target)
   }
   await enter(page, '/new')
@@ -78,7 +80,7 @@ test('keeps the genitals section optional and discreet', async ({ page, context 
   await page
     .getByRole('group', { name: 'Sections in this link' })
     .last()
-    .getByLabel('Genitals')
+    .getByLabel('Body parts')
     .check()
   const shown = await makeShare(page, 'Alex')
 
@@ -87,13 +89,13 @@ test('keeps the genitals section optional and discreet', async ({ page, context 
   await other.goto(hidden)
   await expect(other.getByRole('heading', { name: 'Fox' })).toBeVisible()
   await expect(other.getByText(/This link does not show: Medical, Triggers/)).toBeVisible()
-  await expect(other.getByText(/genitals/i)).toHaveCount(0)
+  await expect(other.getByText(/body parts/i)).toHaveCount(0)
 
   await other.goto('/about')
   await other.goto(shown)
   await expect(genitals(other)).toBeVisible()
-  const section = other.getByRole('region', { name: 'Genitals' })
-  for (const text of ['Vagina', 'Had surgery to get it', 'Unsure about it'])
+  const section = other.getByRole('region', { name: 'Body parts' })
+  for (const text of ['Vagina', 'Vagina: Maybe', 'Had surgery to get it', 'Unsure about it'])
     await expect(section.getByText(text, { exact: true })).toBeVisible()
   await expect(other.getByText('Anus', { exact: true })).toBeVisible()
 
@@ -101,19 +103,24 @@ test('keeps the genitals section optional and discreet', async ({ page, context 
   const key = (url: string) => url.split('#')[1]
   await other.goto(`/compare#${key(shown)}~${key(hidden)}`)
   await expect(other.getByRole('heading', { name: 'Fox (1) and Fox (2)' })).toBeVisible()
-  await expect(other.getByText(/genitals|vagina/i)).toHaveCount(0)
+  await expect(other.getByText(/body parts|vagina/i)).toHaveCount(0)
   await other.goto('/about')
   await other.goto(`/compare#${key(shown)}~${key(shown)}`)
   await expect(genitals(other)).toBeVisible()
+  const first = other.locator('[data-group=discuss]').filter({ hasText: 'Talk about this first' })
+  await expect(first.getByRole('listitem').first()).toHaveText(
+    /Fox \(1\) may be comfortable with a partner’s vagina, and\s+Fox \(2\) is unsure about theirs/,
+  )
 
   // The answers stay after a reload, and the owner can remove them.
   await other.goto('/about')
   await other.goto(manage)
-  await step(other, 'Genitals')
-  const origin = other.getByRole('group', { name: 'Vagina: How I got it' })
+  await step(other, 'Body parts')
+  const origin = other.getByRole('group', { name: 'Vagina: how I got it' })
   await expect(origin.getByLabel('I had surgery to get it')).toBeChecked()
-  await other.getByLabel('Vagina').uncheck()
-  await other.getByLabel('Anus').uncheck()
+  await other.getByRole('checkbox', { name: 'Vagina' }).uncheck()
+  for (const name of ['Anus: how I feel about it', 'A partner’s vagina'])
+    await other.getByRole('group', { name }).getByLabel('No answer').check()
   await expect(other.getByRole('button', { name: 'Skip this section' })).toBeVisible()
 })
 
@@ -239,8 +246,13 @@ test('answers kinks in the full list', async ({ page }) => {
   await row.getByLabel(/^Limit/).selectOption('Soft limit')
   await row.getByLabel(/^Position/).selectOption('Top')
   await row.getByRole('button', { name: /^Partners/ }).click()
-  await row.getByLabel('Feminine', { exact: true }).check()
-  await row.getByLabel('Masculine', { exact: true }).check()
+  // All partners are selected at the start, and one must stay.
+  const partner = (name: string) => row.getByRole('checkbox', { name, exact: true })
+  await expect(row.getByRole('button', { name: /^Partners/ })).toHaveText('Any partners')
+  await partner('Enby / androgynous').uncheck()
+  await partner('Masculine').uncheck()
+  await expect(partner('Feminine')).toBeDisabled()
+  await partner('Masculine').check()
   await row.getByLabel(/^Position/).focus()
   await expect(row.locator('.dropdown-list')).toHaveCount(0)
   await expect(row).not.toHaveClass(/noted/)
@@ -365,6 +377,48 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   await expect(points).toContainText('It goes away when you close this page.')
 })
 
+test('shows the words and names that the user wrote', async ({ page, context }) => {
+  await enter(page, '/new')
+  await page.getByLabel('Alias').fill('Fox')
+  await page.getByRole('textbox', { name: 'Bio / Intro' }).fill('Hello')
+  await page.getByLabel('Other', { exact: true }).check()
+  await page.getByLabel('In your own words').fill('Moon being')
+  await page.getByRole('button', { name: 'Add a point' }).click()
+  // One presentation needs no name.
+  await expect(page.getByLabel('I use different names for these')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Add another point' }).click()
+  await page.getByLabel('I use different names for these').check()
+  await page.getByLabel('Name for presentation 1').fill('Reynard')
+  await page.getByLabel('Name for presentation 2').fill('Vixen')
+  // Three steps go to the next name.
+  const slider = page.getByRole('slider', { name: 'Gender presentation 2' })
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Androgynous')
+  for (let i = 0; i < 3; i++) await slider.press('ArrowRight')
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Feminine')
+  await step(page, 'Orientation')
+  await page.getByLabel('Other', { exact: true }).check()
+  await saveNew(page)
+  const share = await makeShare(page, 'Sam')
+
+  const other = await context.newPage()
+  await other.goto(share)
+  const about = other.getByRole('region', { name: 'About' })
+  for (const text of ['Moon being', 'Reynard: androgynous', 'Vixen: feminine'])
+    await expect(about.getByText(text, { exact: true })).toBeVisible()
+  await expect(about.getByText('Other', { exact: true })).toHaveCount(0)
+  await expect(other.getByRole('region', { name: 'Orientation' })).toContainText('Other')
+
+  // Words and names do not stay in the profile if the page does not show them.
+  await step(page, 'You')
+  await page.getByLabel('Other', { exact: true }).uncheck()
+  await page.getByRole('button', { name: 'Remove' }).first().click()
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible()
+  await other.reload()
+  await expect(about.getByText('Feminine', { exact: true })).toBeVisible()
+  await expect(about.getByText(/Moon being|Vixen|Reynard/)).toHaveCount(0)
+})
+
 test('shows safety and medical answers to other people', async ({ page, context }) => {
   await enter(page, '/new')
   await step(page, 'Safety')
@@ -448,13 +502,16 @@ test('colors zones and draws on the body map', async ({ page }) => {
   await expect(page.locator('.stroke')).toHaveCount(1)
 
   await page.getByText('Use a list instead').click()
-  await page.getByLabel('Knees').selectOption('ask')
+  await page.getByLabel('Knees (front)').selectOption('ask')
   const manage = await saveNew(page)
   await page.goto('/about')
   await page.goto(manage)
   await step(page, 'Touch map')
   await expect(page.locator('.figure-back .stroke')).toHaveCount(1)
   await expect(page.locator('.figure-front [data-segment=knees] title')).toContainText('Ask first')
+  await expect(page.locator('.figure-back [data-segment=knees-back] title')).toContainText(
+    'Not answered',
+  )
 })
 
 const check = async (page: Page, name: string) => {
@@ -470,9 +527,12 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme })
     await enter(page, '/new')
     await page.getByRole('button', { name: 'Add a point' }).click()
-    await step(page, 'Genitals')
-    await page.getByLabel('Penis').check()
-    for (const name of ['You', 'Genitals', 'Who you like', 'Dominance', 'Touch map', 'Safety']) {
+    await page.getByRole('button', { name: 'Add another point' }).click()
+    await page.getByLabel('I use different names for these').check()
+    await page.getByLabel('Other', { exact: true }).check()
+    await step(page, 'Body parts')
+    await page.getByRole('checkbox', { name: 'Penis' }).check()
+    for (const name of ['You', 'Body parts', 'Who you like', 'Dominance', 'Touch map', 'Safety']) {
       await step(page, name)
       await check(page, name)
     }
@@ -512,7 +572,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.getByLabel('Alias').fill('Fox')
     await step(page, 'Dominance')
     await page.getByLabel('Switchy Dom').check()
-    await page.getByLabel('Feminine').check()
+    await page.getByLabel('Feminine').uncheck()
     await step(page, 'Safety')
     await page.getByLabel('HPV vaccinated').check()
     await rate(page, 'Blindfolds', 4)

@@ -9,6 +9,7 @@ import { useCatalogue } from '@/stores/catalogue'
 import { useEditor } from '@/stores/editor'
 import BodyMapInput from './BodyMapInput.vue'
 import ChoiceInput from './ChoiceInput.vue'
+import CustomChoice from './CustomChoice.vue'
 import NotesInput from './NotesInput.vue'
 import GenitalsInput from './GenitalsInput.vue'
 import KinksInput from './KinksInput.vue'
@@ -128,8 +129,9 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
             >Do not use your real name. Use a nickname that does not identify you.</small
           >
         </label>
-        <ChoiceInput
+        <CustomChoice
           v-model="editor.section('identity').genders"
+          v-model:custom="editor.section('identity').customGender"
           legend="Gender"
           :options="parameters.genders"
         />
@@ -145,8 +147,9 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
       </div>
 
       <div v-else-if="step === 'orientation'" class="stack">
-        <ChoiceInput
+        <CustomChoice
           v-model="editor.section('orientation').orientations"
+          v-model:custom="editor.section('orientation').customOrientation"
           legend="Sexual orientation"
           hide-legend
           :options="parameters.orientations"

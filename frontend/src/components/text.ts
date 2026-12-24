@@ -1,11 +1,14 @@
 import type { Option } from '@/domain/catalogue'
 
-export function describePoint(point: number): string {
-  if (point <= 10) return 'Hyper masculine'
-  if (point < 40) return 'Masculine'
-  if (point <= 60) return 'Androgynous'
-  return point < 90 ? 'Feminine' : 'Hyper feminine'
-}
+/** The option that also accepts the words of the user. */
+export const OTHER = 'other'
+
+/** The labels, with the words of the user in place of “Other”. */
+export const labelsWithCustom = (
+  options: Option[],
+  ids: string[] | undefined,
+  custom: string | undefined,
+) => (ids ?? []).map((id) => (id === OTHER && custom?.trim()) || labelsOf(options, [id])[0]!)
 
 /** Uses the ID if the catalogue does not know it. */
 export const labelsOf = (options: Option[], ids: string[] | undefined) =>

@@ -15,7 +15,8 @@ import SectionNav from './SectionNav.vue'
 import SocialsView from './SocialsView.vue'
 import SpectrumScale from './SpectrumScale.vue'
 import TalkingPoints from './TalkingPoints.vue'
-import { describePoint, labelsOf } from './text'
+import { describePoint } from '@/domain/spectrum'
+import { labelsWithCustom } from './text'
 
 const props = defineProps<{ view: ProfileView; name: string; marksSaved?: boolean }>()
 /** The IDs of the kinks that the reader wants to talk about. */
@@ -56,10 +57,18 @@ const nav = computed(() => [
     ? [{ target: 'section-talk', icon: '🔖', label: 'Talking points', count: marks.value.length }]
     : []),
 ])
-const badges = (options: Option[], ids: string[] | undefined) =>
-  labelsOf(options, ids).map((label) => ({ label }))
+const badges = (options: Option[], ids?: string[], custom?: string) =>
+  labelsWithCustom(options, ids, custom).map((label) => ({ label }))
 const looks = computed(() =>
-  [...new Set(s.value.identity?.presentations?.map(describePoint))].map((label) => ({ label })),
+  [
+    ...new Set(
+      s.value.identity?.presentations?.map(({ point, name }) =>
+        name?.trim()
+          ? `${name.trim()}: ${describePoint(point).toLowerCase()}`
+          : describePoint(point),
+      ),
+    ),
+  ].map((label) => ({ label })),
 )
 const preferenceMarks = computed(() => {
   const x = s.value.presentationPreference
@@ -96,17 +105,21 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
         <template v-if="id === 'identity'">
           <div v-if="s.identity?.genders?.length" class="labeled">
             <h3>Gender</h3>
-            <BadgeList :badges="badges(p.genders, s.identity.genders)" />
+            <BadgeList :badges="badges(p.genders, s.identity.genders, s.identity.customGender)" />
           </div>
           <div v-if="s.identity?.presentations?.length" class="labeled">
             <h3>Gender presentation</h3>
             <BadgeList :badges="looks" />
-            <SpectrumScale :marks="[{ points: s.identity.presentations }]" />
+            <SpectrumScale
+              :marks="[{ points: s.identity.presentations.map(({ point }) => point) }]"
+            />
           </div>
         </template>
         <BadgeList
           v-else-if="id === 'orientation'"
-          :badges="badges(p.orientations, s.orientation?.orientations)"
+          :badges="
+            badges(p.orientations, s.orientation?.orientations, s.orientation?.customOrientation)
+          "
         />
         <GenitalsView v-else-if="id === 'genitals'" :section="s.genitals!" />
         <SpectrumScale v-else-if="id === 'presentationPreference'" :marks="preferenceMarks" />
