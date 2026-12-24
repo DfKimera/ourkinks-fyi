@@ -42,9 +42,10 @@ export const test = base.extend<{ guard: void }>({
 })
 export { expect }
 
-export async function enter(page: Page, path = '/') {
+export async function enter(page: Page, path = '/', choice = 'Do not save') {
   await page.goto(path)
   await page.getByRole('button', { name: 'I am 18 or older' }).click()
+  await page.getByRole('button', { name: choice }).click()
 }
 
 export const step = (page: Page, name: string) =>

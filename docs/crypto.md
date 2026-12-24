@@ -14,7 +14,7 @@ This document describes crypto version 1. The code is in `frontend/src/crypto/`.
 - It does not take back data that a share recipient saw or saved before.
 - It does not protect a user from a changed web application. A server that sends bad JavaScript can steal keys.
 - It does not detect an old copy. A bad server can send an earlier revision that was correct at that time.
-- It does not protect a remembered link from other code on the same origin. This includes the admin panel.
+- It does not protect a link in the saved list from other code on the same origin. This includes the admin panel.
 - It does not hide metadata: IP addresses, times, number of shares, and approximate sizes.
 - A lost management link cannot be recovered.
 
@@ -78,6 +78,18 @@ The first field is the crypto version.
 ## Passwords
 
 A password is an access control on the server, not a part of the encryption. The server stores an Argon2id hash. It checks the token first and then the password. It sends no ciphertext before both are correct.
+
+## Saved list on the device
+
+If the user agrees, the browser keeps a list of links in `localStorage`. The list is not sent to the server. The code is in `crypto/local.ts` and `stores/saved.ts`.
+
+Without a password, the list is readable text. With a password, it is an encrypted blob, as described above:
+
+- Key: `PBKDF2-SHA256(password in Unicode NFC, 16-byte random salt, 600000 iterations)`, 32 bytes.
+- Additional authenticated data: `okf|local|1|saved`.
+- The salt and the number of iterations are with the blob. The key stays only in the memory of the tab.
+
+This password is different from the password of a profile. Nobody can recover it. The list never contains the password of a profile.
 
 ## Changes
 

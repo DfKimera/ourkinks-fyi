@@ -20,10 +20,12 @@ import {
   type SectionId,
   type Sections,
 } from '@/domain/profile'
+import { useSaved } from './saved'
 
 const fingerprint = (profile: Profile) => JSON.stringify(pruneProfile(profile))
 
 export const useEditor = defineStore('editor', () => {
+  const saved = useSaved()
   const link = ref<OwnerLink | null>(null)
   const profile = ref<Profile>(emptyProfile())
   const shares = ref<ShareSettings[]>([])
@@ -50,6 +52,8 @@ export const useEditor = defineStore('editor', () => {
     savedPrint.value = fingerprint(emptyProfile())
   }
 
+  const recordProfile = () => void saved.record('owner', formatOwner(link.value!), alias.value)
+
   function applyServerState(response: OwnerResponse) {
     revision = response.revision
     hasPassword.value = response.hasPassword
@@ -67,6 +71,7 @@ export const useEditor = defineStore('editor', () => {
     readOnly.value = loaded.readOnly
     savedPrint.value = fingerprint(loaded.profile)
     applyServerState(response)
+    recordProfile()
   }
 
   /** Saves the profile with the given shares. The first save makes the profile. */
@@ -85,6 +90,7 @@ export const useEditor = defineStore('editor', () => {
       shares.value = nextShares
       savedPrint.value = print
       applyServerState(response)
+      recordProfile()
     } finally {
       saving.value = false
     }
@@ -114,7 +120,9 @@ export const useEditor = defineStore('editor', () => {
   }
 
   async function remove() {
+    const { profileId } = link.value!
     await api.remove(link.value!, password)
+    await saved.forgetProfile(profileId)
     reset()
   }
 

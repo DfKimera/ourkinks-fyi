@@ -1,0 +1,102 @@
+import type { Page } from '@playwright/test'
+import { enter, expect, makeShare, saveNew, test } from './helpers'
+
+const home = (page: Page) => page.getByRole('link', { name: 'OurKinks.fyi' }).click()
+const stored = (page: Page) => page.evaluate(() => localStorage.getItem('okf:saved'))
+const key = (url: string) => url.split('#')[1]!
+
+test('saves opened profiles and comparisons on the device', async ({ page, context, browser }) => {
+  // Another person makes a profile and does not save it.
+  const person = await browser.newContext()
+  const owl = await person.newPage()
+  await enter(owl, '/new')
+  await owl.getByLabel('Alias').fill('Owl')
+  await saveNew(owl)
+  const owlShare = await makeShare(owl, 'Fox')
+  expect(await stored(owl)).toBe('{"v":1,"mode":"off"}')
+  await person.close()
+
+  // The page that is open at the time of the choice is also saved.
+  await page.goto(owlShare)
+  await page.getByRole('button', { name: 'I am 18 or older' }).click()
+  await expect(page.getByRole('heading', { name: 'Owl', includeHidden: true })).toBeAttached()
+  expect(await stored(page)).toBeNull()
+  await page.getByRole('button', { name: 'Save on this device' }).click()
+  await expect.poll(() => stored(page)).toContain('Owl')
+
+  await page.goto('/new')
+  await page.getByLabel('Alias').fill('Fox')
+  await saveNew(page)
+  await expect(page.getByText('This profile is in the saved list of this browser.')).toBeVisible()
+  const foxShare = await makeShare(page, 'Owl')
+  const other = await context.newPage()
+  await other.goto(`/compare#${key(foxShare)}~${key(owlShare)}`)
+  await expect(other.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
+
+  // The first tab gets the change of the other tab.
+  await home(page)
+  await expect(page.locator('.saved')).toHaveCount(3)
+  const fox = page.locator('.saved[data-kind=owner]')
+  await expect(fox).toHaveCount(1)
+  await expect(fox).toContainText('You can edit')
+  const color = (kind: string) =>
+    page
+      .locator(`.saved[data-kind=${kind}]`)
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+  expect(await color('owner')).not.toBe(await color('share'))
+
+  await page.getByRole('link', { name: 'Fox and Owl' }).click()
+  await expect(page.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
+  await home(page)
+  await page.getByRole('button', { name: 'Remove Owl' }).click()
+  await expect(page.locator('.saved')).toHaveCount(2)
+  await page.getByRole('link', { name: 'Fox', exact: true }).click()
+  await expect(page.getByLabel('Alias')).toHaveValue('Fox')
+
+  // The user can stop, and this deletes the list.
+  await home(page)
+  page.on('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Change this' }).click()
+  await page.getByRole('button', { name: 'Do not save' }).click()
+  await expect(page.getByText('This browser does not save what you open.')).toBeVisible()
+  expect(await stored(page)).toBe('{"v":1,"mode":"off"}')
+})
+
+test('protects the saved list with a password', async ({ page }) => {
+  await page.goto('/new')
+  await page.getByRole('button', { name: 'I am 18 or older' }).click()
+  await page.getByLabel('Protect the list with a password').check()
+  await page.getByLabel('Password for this list').fill('horse battery')
+  await page.getByRole('button', { name: 'Save on this device' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByLabel('Alias').fill('Fluffy Fox')
+  const manage = await saveNew(page)
+  const share = await makeShare(page, 'Sam')
+  await expect(page.getByText('This profile is in the saved list of this browser.')).toBeVisible()
+  const text = (await stored(page))!
+  expect(text).toContain('"mode":"password"')
+  expect(text).not.toContain('Fluffy')
+  expect(text).not.toContain(key(manage))
+
+  // A new visit needs the password. The list then also gets the page that was opened before.
+  await page.goto('/about')
+  await page.goto(share)
+  await page.getByText('Your saved list is locked').click()
+  const field = page.getByLabel('Password for your saved list')
+  await field.fill('wrong password')
+  await page.getByRole('button', { name: 'Unlock' }).click()
+  await expect(page.getByText('The password is wrong.')).toBeVisible()
+  await field.fill('horse battery')
+  await page.getByRole('button', { name: 'Unlock' }).click()
+  await expect(field).toHaveCount(0)
+  await home(page)
+  await expect(page.locator('.saved')).toHaveCount(2)
+
+  await page.getByRole('button', { name: 'Lock the list' }).click()
+  await expect(page.locator('.saved')).toHaveCount(0)
+  await expect(field).toBeVisible()
+  page.on('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'I forgot this password' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  expect(await stored(page)).toBeNull()
+})

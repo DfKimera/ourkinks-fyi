@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest'
+import { deriveLocalKey, openLocal, sealLocal } from '@/crypto/local'
+import { addItems, removeItem, removeProfileItems, savedPath, type SavedItem } from '@/domain/saved'
+
+const item = (kind: SavedItem['kind'], link: string, day: number, name = 'Fox'): SavedItem => ({
+  kind,
+  link,
+  name,
+  openedAt: `2026-01-0${day}T00:00:00.000Z`,
+})
+const owner = item('owner', '1.fox.root', 1)
+const share = item('share', '1.owl.salt.key', 2)
+const comparison = item('comparison', '1.owl.s.k~1.cat.s.k', 3)
+
+describe('saved list', () => {
+  it('puts the latest item first and replaces an item with the same link', () => {
+    const list = addItems([], [owner, share, comparison])
+    expect(list).toEqual([comparison, share, owner])
+    const renamed = item('owner', owner.link, 4, 'Red Fox')
+    expect(addItems(list, [renamed])).toEqual([renamed, comparison, share])
+  })
+
+  it('knows a comparison in the other order', () => {
+    expect(removeItem([comparison], '1.cat.s.k~1.owl.s.k')).toEqual([])
+  })
+
+  it('removes all items of a deleted profile', () => {
+    expect(removeProfileItems([owner, share, comparison], 'owl')).toEqual([owner])
+  })
+
+  it('makes the path of each item', () => {
+    expect(savedPath(owner)).toEqual({ path: '/manage', hash: '#1.fox.root' })
+    expect(savedPath(comparison).path).toBe('/compare')
+  })
+})
+
+describe('list password', () => {
+  it('opens the list with the correct password only', async () => {
+    const key = await deriveLocalKey('hörse', undefined, 1000)
+    const blob = await sealLocal(key, [owner])
+    const again = await deriveLocalKey('ho\u0308rse', key.salt, key.iterations)
+    expect(await openLocal(again, blob)).toEqual([owner])
+    const wrong = await deriveLocalKey('horse', key.salt, key.iterations)
+    await expect(openLocal(wrong, blob)).rejects.toThrow()
+  })
+
+  // Calculated with node:crypto: pbkdf2Sync('password', Buffer.alloc(16), 600000, 32, 'sha256')
+  it('derives the documented key', async () => {
+    const { key, iterations } = await deriveLocalKey('password', 'AAAAAAAAAAAAAAAAAAAAAA')
+    expect(iterations).toBe(600_000)
+    expect(Buffer.from(key).toString('hex')).toBe(
+      'b7512a8a51d930ef39e84215000314df3c1b8d716610d5a0fb657d40e73173df',
+    )
+  })
+})

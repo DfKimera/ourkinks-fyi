@@ -7,9 +7,11 @@ import type { ProfileView } from '@/compare'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import ProfileSummary from '@/components/ProfileSummary.vue'
 import { errorText } from '@/components/text'
-import { parseShare } from '@/crypto/links'
+import { formatShare, parseShare } from '@/crypto/links'
+import { useSaved } from '@/stores/saved'
 
 const route = useRoute()
+const saved = useSaved()
 const view = shallowRef<ProfileView | null>(null)
 const message = ref('')
 const askPassword = ref(false)
@@ -22,7 +24,9 @@ async function open(password: string | null) {
   busy.value = true
   message.value = ''
   try {
-    view.value = await loadShare(parseShare(route.hash), password)
+    const link = parseShare(route.hash)
+    view.value = await loadShare(link, password)
+    void saved.record('share', formatShare(link), alias.value)
   } catch (error) {
     message.value = errorText(error)
     askPassword.value = needsPassword(error)

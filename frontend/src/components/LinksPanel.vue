@@ -5,15 +5,16 @@ import { download } from '@/api/sources'
 import { SECTION_IDS } from '@/domain/profile'
 import { pruneProfile } from '@/domain/profile'
 import { PRIVATE_SECTIONS, SECTION_INFO } from '@/domain/sections'
-import { useDevice } from '@/stores/device'
 import { useEditor } from '@/stores/editor'
+import { useSaved } from '@/stores/saved'
 import ChoiceInput from './ChoiceInput.vue'
+import { formatOwner } from '@/crypto/links'
 import CopyField from './CopyField.vue'
 import PasswordSetting from './PasswordSetting.vue'
 import { errorText } from './text'
 
 const editor = useEditor()
-const device = useDevice()
+const saved = useSaved()
 const router = useRouter()
 
 const urls = ref<Record<string, string>>({})
@@ -71,11 +72,7 @@ const removeShare = (salt: string, name: string) => {
   }
 }
 
-const isRemembered = computed(() => device.remembered.some((item) => item.link === manageUrl.value))
-const toggleRemember = () =>
-  isRemembered.value
-    ? device.forget(manageUrl.value)
-    : device.remember(editor.alias, manageUrl.value)
+const isSaved = computed(() => saved.has(formatOwner(editor.link!)))
 
 const exportReadable = () => {
   if (confirm('Anyone who gets this file can read your full profile. Download it?')) {
@@ -90,10 +87,8 @@ const exportEncrypted = () =>
 
 const removeProfile = () => {
   if (!confirm('Delete this profile and all its links? You cannot undo this.')) return
-  const url = manageUrl.value
   run(async () => {
     await editor.remove()
-    device.forget(url)
     await router.push('/')
   }, '')
 }
@@ -112,13 +107,13 @@ const removeProfile = () => {
         <summary>Copy a note with your links</summary>
         <CopyField label="Note" :value="template" multiline />
       </details>
-      <label class="choice big">
-        <input type="checkbox" :checked="isRemembered" @change="toggleRemember" />
-        <span
-          >Remember this profile on this device. Other people who use this device can then open
-          it.</span
-        >
-      </label>
+      <p v-if="isSaved">This profile is in the saved list of this browser.</p>
+      <p v-else>
+        This profile is not in a saved list in this browser.
+        <button v-if="!saved.locked" type="button" class="link" @click="saved.asking = true">
+          Save my links on this device
+        </button>
+      </p>
       <PasswordSetting :active="editor.hasPassword" what="the management link" />
       <p class="muted small">If you forget this password, nobody can recover it.</p>
     </section>

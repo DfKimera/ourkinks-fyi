@@ -15,11 +15,13 @@ import {
   parseShare,
   type ShareLink,
 } from '@/crypto/links'
+import { useSaved } from '@/stores/saved'
 
 type Side = 'a' | 'b'
 const SIDES: Side[] = ['a', 'b']
 const TITLES: Record<Side, string> = { a: 'First profile', b: 'Second profile' }
 const route = useRoute()
+const saved = useSaved()
 const router = useRouter()
 const sources = shallowReactive<Record<Side, Source | null>>({ a: null, b: null })
 const waiting = reactive<Record<Side, { link: ShareLink; message: string } | null>>({
@@ -81,6 +83,12 @@ const same = computed(
     sources.b?.link &&
     formatShare(sources.a.link) === formatShare(sources.b.link),
 )
+
+watch(url, () => {
+  if (!sources.a?.link || !sources.b?.link || same.value) return
+  const name = `${nameOf(sources.a)} and ${nameOf(sources.b)}`
+  void saved.record('comparison', formatComparison(sources.a.link, sources.b.link), name)
+})
 </script>
 
 <template>

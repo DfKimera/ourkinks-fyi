@@ -39,6 +39,6 @@ test('shows a published catalogue change in the editor', async ({ page }) => {
     .click()
   await expect(page.getByText(/version 2/i).first()).toBeVisible()
 
-  await page.evaluate(() => localStorage.removeItem('okf:adult'))
+  await page.evaluate(() => localStorage.clear())
   await expect(await search()).toHaveText(/^Play wrestling/)
 })
