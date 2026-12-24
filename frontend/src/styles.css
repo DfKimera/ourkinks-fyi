@@ -1199,8 +1199,17 @@ main > .locked {
   align-items: center;
   margin-bottom: 0.5rem;
 }
+/* The text has its own line, so that a longer name does not change the size of the sliders. */
 .slider-row.two {
-  grid-template-columns: 1fr 1fr auto auto;
+  grid-template-columns: 1fr 1fr;
+}
+.slider-row.two .slider-text {
+  grid-area: 2 / 1 / auto / -1;
+  padding-right: 5rem;
+}
+.slider-row.two .link {
+  grid-area: 2 / 2;
+  justify-self: end;
 }
 .ranges {
   padding-bottom: 1.25rem;
@@ -1866,9 +1875,6 @@ main > .locked {
   }
   .slider-row > input {
     grid-column: 1 / -1;
-  }
-  .slider-row.two {
-    grid-template-columns: 1fr 1fr;
   }
   .slider-row.two > input {
     grid-column: auto;

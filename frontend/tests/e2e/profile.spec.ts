@@ -449,6 +449,25 @@ test('shows the words and names that the user wrote', async ({ page, context }) 
   await expect(slider).toHaveAttribute('aria-valuetext', 'Feminine')
   await step(page, 'Orientation')
   await page.getByLabel('Other', { exact: true }).check()
+
+  // A longer name does not change the size or the place of the sliders.
+  await step(page, 'Who you like')
+  await page.getByRole('button', { name: 'Add a range' }).first().click()
+  const [start, end] = [/range 1, start/, /range 1, end/].map((name) =>
+    page.getByRole('slider', { name }),
+  )
+  const boxes = () => Promise.all([start!.boundingBox(), end!.boundingBox()])
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 720 })
+    await start!.press('End')
+    await end!.press('Home')
+    const before = await boxes()
+    await start!.press('Home')
+    await end!.press('End')
+    await expect(page.getByText('Hyper masculine to hyper feminine').last()).toBeVisible()
+    expect(await boxes()).toEqual(before)
+  }
+  await page.setViewportSize({ width: 1280, height: 720 })
   await saveNew(page)
   const share = await makeShare(page, 'Sam')
 
