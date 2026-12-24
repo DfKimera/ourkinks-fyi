@@ -43,6 +43,7 @@ function jump(id: string) {
       <div v-for="group in section.groups" :key="group.label ?? ''">
         <h3 v-if="group.label" class="full-sub">{{ group.label }}</h3>
         <div class="full-head" aria-hidden="true">
+          <span class="over">Interest</span>
           <span>Kink</span><span>Giving</span><span>Receiving</span><span>Willing</span
           ><span>Exp.</span><span>Limit</span><span>Position</span><span>Partners</span
           ><span>{{ lastColumn }}</span>

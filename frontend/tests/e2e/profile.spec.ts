@@ -399,6 +399,18 @@ test('uses the correct numbers for each kink, and shows details', async ({ page,
   await row('Latex').getByRole('slider', { name: 'On me, Latex' }).press('5')
   await row('Latex').getByRole('slider', { name: 'On a partner, Latex' }).press('2')
 
+  // “Interest” is above its two columns, and stays there when the page scrolls.
+  await expect(row('Kissing').getByText('Interest', { exact: true })).toBeHidden()
+  const group = page.locator('[data-category=power-play] > div').first()
+  const [names, last] = [group.locator('.full-head'), group.locator('.full-row').last()]
+  await last.evaluate((item) => item.scrollIntoView({ block: 'center' }))
+  await expect(names.getByText('Interest')).toBeInViewport()
+  // The numbers of a row are in one line, also if two of them have their own names.
+  const tops = await row('Latex')
+    .getByRole('slider')
+    .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)))
+  expect(new Set(tops).size).toBe(1)
+
   // The detailed list has the explanation and a photo. The browser remembers the choice.
   const photo = row('Latex').getByRole('img')
   await expect(photo).toHaveCount(0)
