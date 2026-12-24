@@ -220,8 +220,8 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
           <p class="muted small">{{ group.hint }}</p>
           <div v-for="kink in result.kinks.groups[group.id]" :key="kink.id" class="answer-row">
             <h3>
-              {{ kink.label }} <small class="muted">{{ kink.category }}</small>
-              {{ ' ' }}<KinkInfo v-if="kinkOf(kink.id)" :kink="kinkOf(kink.id)!" />
+              {{ kink.label }} <small class="muted">{{ kink.category }}</small> {{ ' '
+              }}<KinkInfo v-if="kinkOf(kink.id)" :kink="kinkOf(kink.id)!" />
             </h3>
             <p v-if="kink.positionsFit === false" class="warning small">
               You both have the same position.
@@ -259,8 +259,8 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         <p class="muted small">No answer does not mean yes or no. Ask.</p>
         <div v-for="kink in result.kinks.oneSided" :key="kink.id" class="answer-row">
           <h3>
-            {{ kink.label }} <small class="muted">{{ kink.category }}</small>
-            {{ ' ' }}<KinkInfo v-if="kinkOf(kink.id)" :kink="kinkOf(kink.id)!" />
+            {{ kink.label }} <small class="muted">{{ kink.category }}</small> {{ ' '
+            }}<KinkInfo v-if="kinkOf(kink.id)" :kink="kinkOf(kink.id)!" />
           </h3>
           <AnswerView
             :class="`side-${kink.answeredBy}`"
