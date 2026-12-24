@@ -143,6 +143,16 @@ small {
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
 }
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.menu-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
 .top a {
   text-decoration: none;
 }
@@ -274,6 +284,9 @@ details[open] > summary {
 /* The save bar of the editor must not hide the footer. */
 body:has(.save-bar) .credit {
   padding-bottom: 8rem;
+}
+.credit p {
+  margin-top: 0.6rem;
 }
 .credit a {
   color: inherit;
@@ -908,6 +921,43 @@ select.pick,
   background: var(--plum);
   color: var(--on-plum);
 }
+.saved .avatar {
+  width: 4.25rem;
+  height: 4.25rem;
+}
+/* The two animals of a comparison are partly on top of each other. */
+.saved .avatars .avatar + .avatar {
+  margin-left: -1.6rem;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.saved-hint {
+  margin-bottom: -2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  justify-self: start;
+  max-width: 100%;
+  padding: 0.6rem 1.1rem 0.6rem 0.7rem;
+  border: 1.5px solid var(--plum);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--plum) 12%, var(--surface));
+  color: var(--ink);
+  text-decoration: none;
+}
+.saved-hint:hover strong {
+  text-decoration: underline;
+}
+.saved-hint small {
+  display: block;
+}
+.saved-hint .avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.saved-hint .icon {
+  margin: 0;
+  font-size: 1.5rem;
+}
 .saved-list {
   list-style: none;
   padding: 0;
@@ -916,25 +966,21 @@ select.pick,
   gap: 0.75rem;
 }
 .saved {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
+  display: grid;
+  align-content: space-between;
   gap: 1rem;
-  padding: 0.9rem 1.1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.75rem;
   background: var(--surface);
   border-left: 6px solid var(--line);
   overflow-wrap: anywhere;
-}
-.saved > :first-child {
-  flex: 1;
-  min-width: 0;
 }
 .saved-pair {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
-.saved a {
+.saved a:not(.button) {
   font: 650 1.2rem var(--display);
 }
 .saved[data-kind='owner'] {

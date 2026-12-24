@@ -95,7 +95,7 @@ function decline() {
           Do not save
         </button>
       </div>
-      <p class="muted small">You can change this at any time on the home page.</p>
+      <p class="muted small">You can change this at any time in My Profiles.</p>
     </form>
   </dialog>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import MenuIcon from './components/MenuIcon.vue'
 import SaveDialog from './components/SaveDialog.vue'
 import UnlockForm from './components/UnlockForm.vue'
 import { useCatalogue } from './stores/catalogue'
@@ -8,6 +9,7 @@ import { useDevice } from './stores/device'
 import { useSaved } from './stores/saved'
 
 const source = 'https://github.com/DfKimera/ourkinks-fyi'
+const disclaimer = `${source}/blob/main/AI-DISCLAIMER.md`
 
 const device = useDevice()
 const saved = useSaved()
@@ -39,19 +41,22 @@ function closeDialog() {
   <header class="top">
     <RouterLink to="/" class="brand">OurKinks<span>.fyi</span></RouterLink>
     <nav aria-label="Main">
-      <RouterLink to="/compare">Compare</RouterLink>
-      <RouterLink to="/open">Open a file</RouterLink>
-      <RouterLink to="/about">Privacy</RouterLink>
-      <a :href="`${source}/blob/main/AI-DISCLAIMER.md`" target="_blank" rel="noopener noreferrer"
-        >AI disclaimer</a
+      <RouterLink to="/profiles"><MenuIcon name="profiles" />My Profiles</RouterLink>
+      <RouterLink to="/compare"><MenuIcon name="compare" />Compare</RouterLink>
+      <RouterLink to="/open"><MenuIcon name="file" />Open a file</RouterLink>
+      <RouterLink to="/about"><MenuIcon name="privacy" />Privacy</RouterLink>
+      <a :href="disclaimer" target="_blank" rel="noopener noreferrer"
+        ><MenuIcon name="ai" />AI disclaimer</a
       >
-      <a :href="source" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a :href="source" target="_blank" rel="noopener noreferrer"
+        ><MenuIcon name="github" />GitHub</a
+      >
     </nav>
   </header>
   <SaveDialog v-if="askToSave" @close="closeDialog" />
   <main>
     <details
-      v-if="saved.locked && saved.pending.length && $route.path !== '/'"
+      v-if="saved.locked && saved.pending.length && !['/', '/profiles'].includes($route.path)"
       class="panel locked"
     >
       <summary>
@@ -78,5 +83,15 @@ function closeDialog() {
     <span role="img" aria-label="love">❤️</span> by
     <a href="https://alyx.cx" target="_blank" rel="noopener noreferrer">Alyx</a>
     <span aria-hidden="true"> 🦊</span>
+    <p>
+      <a
+        href="https://creativecommons.org/publicdomain/zero/1.0/"
+        target="_blank"
+        rel="license noopener noreferrer"
+        >Copyleft (c) CC0/Public Domain</a
+      >
+      - <RouterLink to="/about">Privacy Policy</RouterLink> -
+      <a :href="disclaimer" target="_blank" rel="noopener noreferrer">AI usage disclaimer</a>
+    </p>
   </footer>
 </template>

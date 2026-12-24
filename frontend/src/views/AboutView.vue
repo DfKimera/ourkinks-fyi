@@ -4,13 +4,14 @@
     <h2>What we store</h2>
     <p>
       We store your profile in encrypted form. We do not have the key. We can see your IP address,
-      the times when you use a link, the number of links, and the approximate size of your data.
+      the times when you use a link, the number of links, and the approximate size of your data. We
+      also count all profiles and share links once a day.
     </p>
     <h2>What this browser stores</h2>
     <p>
       If you agree, this browser keeps a list of the profiles and comparisons that you open, with
       their links. The list is not sent to us. If you set a password, the list is encrypted with it.
-      You can delete the list on the home page. Profile files are never in the list.
+      You can delete the list in My Profiles. Profile files are never in the list.
     </p>
     <h2>What your links do</h2>
     <p>

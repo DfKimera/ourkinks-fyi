@@ -2,6 +2,9 @@ import type { Locator, Page } from '@playwright/test'
 import { enter, expect, makeShare, rate, saveNew, test } from './helpers'
 
 const home = (page: Page) => page.getByRole('link', { name: 'OurKinks.fyi' }).click()
+const menu = (page: Page, name: string) =>
+  page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click()
+const profiles = (page: Page) => menu(page, 'My Profiles')
 const stored = (page: Page) => page.evaluate(() => localStorage.getItem('okf:saved'))
 const key = (url: string) => url.split('#')[1]!
 
@@ -49,21 +52,25 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   await other.goto(`/compare#${key(foxShare)}~${key(owlShare)}`)
   await expect(other.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
 
-  // The first tab gets the change of the other tab.
+  // The home page keeps its content, and points to the list.
   await home(page)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Talk about what you both want')
+  await page.getByRole('link', { name: 'Welcome back' }).click()
+  await expect(page).toHaveURL(/\/profiles$/)
+  // The first tab gets the change of the other tab.
+  await profiles(page)
   await expect(page.locator('.saved')).toHaveCount(3)
   const fox = page.locator('.saved[data-kind=owner]')
   await expect(fox).toHaveCount(1)
-  await expect(fox).toContainText('You can edit')
   const color = (kind: string) =>
     page
       .locator(`.saved[data-kind=${kind}]`)
       .evaluate((element) => getComputedStyle(element).backgroundColor)
   expect(await color('owner')).not.toBe(await color('share'))
 
-  await page.getByRole('link', { name: 'Fox and Owl' }).click()
+  await page.getByRole('link', { name: 'Fox and Owl', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
-  await home(page)
+  await profiles(page)
   await page.getByRole('button', { name: 'Remove Owl' }).click()
   await expect(page.locator('.saved')).toHaveCount(2)
   await page.getByRole('link', { name: 'Fox', exact: true }).click()
@@ -71,7 +78,7 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
 
   // The compare page has the saved profiles. The animal is the same for all links of a profile.
   const animal = (scope: Locator) => scope.getByRole('img').first().getAttribute('aria-label')
-  await home(page)
+  await profiles(page)
   const savedAnimal = await animal(page.locator('.saved[data-kind=owner]'))
   expect(savedAnimal).toBe(chosen)
   await page
@@ -93,7 +100,7 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   expect(page.url()).not.toContain('#')
 
   // The user can stop, and this deletes the list.
-  await home(page)
+  await profiles(page)
   page.on('dialog', (dialog) => dialog.accept())
   await page.getByRole('button', { name: 'Change this' }).click()
   await page.getByRole('button', { name: 'Do not save' }).click()
@@ -156,7 +163,7 @@ test('protects the saved list with a password', async ({ page }) => {
   await field.fill('horse battery')
   await page.getByRole('button', { name: 'Unlock' }).click()
   await expect(field).toHaveCount(0)
-  await home(page)
+  await profiles(page)
   await expect(page.locator('.saved')).toHaveCount(2)
 
   await page.getByRole('button', { name: 'Lock the list' }).click()

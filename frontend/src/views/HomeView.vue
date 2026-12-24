@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import SavedList from '@/components/SavedList.vue'
-import UnlockForm from '@/components/UnlockForm.vue'
+import { computed } from 'vue'
+import ProfileAvatar from '@/components/ProfileAvatar.vue'
+import { profileIdsOf } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
 
 const saved = useSaved()
+/** Some animals from the saved list. The latest is first. */
+const recent = computed(() =>
+  [...new Set(saved.items.flatMap((item) => profileIdsOf(item.link)))].slice(0, 3),
+)
 // An example of two people who answer the same question.
 const example = [
   { name: 'Rope', a: 5, b: 4 },
@@ -15,19 +20,19 @@ const example = [
 
 <template>
   <div class="home">
-    <section v-if="saved.locked || saved.items.length" class="stack wide">
-      <h1>Your profiles and comparisons</h1>
-      <div class="actions">
-        <RouterLink class="button" to="/new">Make a profile</RouterLink>
-        <RouterLink class="button quiet" to="/compare">Compare two profiles</RouterLink>
-      </div>
-      <div v-if="saved.locked" class="panel locked stack">
-        <h2><span class="icon" aria-hidden="true">🔒</span>Your saved list is locked</h2>
-        <UnlockForm />
-      </div>
-      <SavedList v-else />
-    </section>
-    <section v-else class="hero">
+    <RouterLink v-if="saved.locked || saved.items.length" to="/profiles" class="saved-hint">
+      <span v-if="saved.locked" class="icon" aria-hidden="true">🔒</span>
+      <span v-else class="avatars">
+        <ProfileAvatar v-for="id in recent" :key="id" :picture="saved.pictureOf(id)" decorative />
+      </span>
+      <span>
+        <strong>{{ saved.locked ? 'Your saved list is locked' : 'Welcome back' }}</strong>
+        <small>{{
+          saved.locked ? 'Unlock it in My Profiles.' : 'Your saved profiles are in My Profiles.'
+        }}</small>
+      </span>
+    </RouterLink>
+    <section class="hero">
       <div class="stack">
         <h1>Talk about what you both want</h1>
         <p class="lead">
@@ -53,23 +58,6 @@ const example = [
         </div>
       </div>
     </section>
-
-    <p v-if="saved.active" class="muted small">
-      {{
-        saved.mode === 'password'
-          ? 'This browser saves what you open. A password protects the list.'
-          : 'This browser saves what you open. The list has no password.'
-      }}
-      <button type="button" class="link" @click="saved.asking = true">Change this</button>
-      {{ ' ' }}
-      <button v-if="saved.mode === 'password'" type="button" class="link" @click="saved.lock()">
-        Lock the list
-      </button>
-    </p>
-    <p v-else-if="!saved.locked" class="muted small">
-      This browser does not save what you open.
-      <button type="button" class="link" @click="saved.asking = true">Change this</button>
-    </p>
 
     <section class="facts">
       <div>

@@ -8,16 +8,22 @@ import ProfileTag from './ProfileTag.vue'
 const saved = useSaved()
 const groups = computed(() =>
   [
-    { label: 'Profiles you can edit', kinds: ['owner'] },
-    { label: 'Profiles shared with you', kinds: ['share'] },
-    { label: 'Comparisons', kinds: ['comparison'] },
+    { label: 'Profiles you can edit', hint: 'You have the management link.', kinds: ['owner'] },
+    {
+      label: 'Profiles shared with you',
+      hint: 'Another person gave you a share link.',
+      kinds: ['share'],
+    },
+    { label: 'Comparisons', hint: 'Two profiles next to each other.', kinds: ['comparison'] },
   ]
-    .map(({ label, kinds }) => ({
+    .map(({ label, hint, kinds }) => ({
       label,
+      hint,
       items: saved.items.filter((item) => kinds.includes(item.kind)),
     }))
     .filter((group) => group.items.length),
 )
+const ACTIONS = { owner: 'Edit', share: 'View', comparison: 'View' }
 const date = (item: SavedItem) =>
   new Date(item.openedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })
 
@@ -36,7 +42,10 @@ function forget(item: SavedItem) {
 <template>
   <div class="stack wide">
     <section v-for="group in groups" :key="group.label" class="stack">
-      <h2>{{ group.label }}</h2>
+      <div>
+        <h2>{{ group.label }} ({{ group.items.length }})</h2>
+        <p class="muted">{{ group.hint }}</p>
+      </div>
       <ul class="saved-list">
         <li v-for="item in group.items" :key="item.link" class="saved" :data-kind="item.kind">
           <div v-if="item.kind === 'comparison'" class="saved-pair">
@@ -54,20 +63,30 @@ function forget(item: SavedItem) {
           </div>
           <ProfileTag
             v-else
+            class="saved-who"
             :name="item.name"
             :picture="saved.pictureOf(profileIdsOf(item.link)[0]!)"
           >
             <RouterLink :to="savedPath(item)">{{ item.name }}</RouterLink>
             <template #after>
-              <small class="muted">
-                <strong v-if="item.kind === 'owner'" class="tag">You can edit</strong>
-                Opened {{ date(item) }}
-              </small>
+              <small class="muted"> Opened {{ date(item) }} </small>
             </template>
           </ProfileTag>
-          <button type="button" class="link" @click="forget(item)">
-            Remove<span class="sr"> {{ item.name }}</span>
-          </button>
+          <div class="actions">
+            <RouterLink class="button quiet" :to="savedPath(item)"
+              >{{ ACTIONS[item.kind] }}<span class="sr"> {{ item.name }}</span></RouterLink
+            >
+            <!-- A management link must never get into a comparison link. -->
+            <RouterLink
+              v-if="item.kind === 'share'"
+              class="button quiet"
+              :to="{ path: '/compare', hash: `#${item.link}` }"
+              >Compare<span class="sr"> {{ item.name }}</span></RouterLink
+            >
+            <button type="button" class="link" @click="forget(item)">
+              Remove<span class="sr"> {{ item.name }}</span>
+            </button>
+          </div>
         </li>
       </ul>
     </section>
