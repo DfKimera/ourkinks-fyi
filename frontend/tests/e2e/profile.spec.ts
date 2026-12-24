@@ -206,7 +206,6 @@ test('exports, then opens and compares files offline', async ({ page, context })
 test('answers kinks in the full list', async ({ page }) => {
   await enter(page, '/new')
   await step(page, 'Kinks')
-  await page.getByText('Full list', { exact: true }).click()
   const row = page.getByRole('listitem', { name: 'Blindfolds' })
   const interest = row.getByRole('slider', { name: /^Giving/ })
   const drag = async (up: number, right = 0) => {
@@ -276,7 +275,6 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
 }) => {
   await enter(page, '/new')
   await step(page, 'Kinks')
-  await page.getByText('Full list', { exact: true }).click()
   const row = (name: string) => page.getByRole('listitem', { name, exact: true })
   const search = page.getByRole('searchbox', { name: 'Search' })
   const set = async (name: string, values: Record<string, string>) => {
@@ -290,6 +288,9 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   await page.getByLabel('Category').selectOption('bondage/Restraints and gear')
   await expect(row('Restraints')).toBeVisible()
   await expect(row('Blindfolds')).toHaveCount(0)
+  await page.getByLabel('Category').selectOption('bondage')
+  // Each group has its own column names.
+  await expect(page.locator('.full-head')).toHaveCount(await page.locator('.full-sub').count())
   await row('Restraints')
     .getByRole('button', { name: /^Types/ })
     .click()
@@ -435,19 +436,13 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Add a point' }).click()
     await step(page, 'Genitals')
     await page.getByLabel('Penis').check()
-    for (const name of [
-      'You',
-      'Genitals',
-      'Who you like',
-      'Dominance',
-      'Kinks',
-      'Touch map',
-      'Safety',
-    ]) {
+    for (const name of ['You', 'Genitals', 'Who you like', 'Dominance', 'Touch map', 'Safety']) {
       await step(page, name)
       await check(page, name)
     }
     await step(page, 'Kinks')
+    await page.getByText('One by one', { exact: true }).click()
+    await check(page, 'Kinks, one by one')
     await page.getByText('Full list', { exact: true }).click()
     // All rows are the same, and a check of the full list is slow.
     await page.getByLabel('Category').selectOption('role-play')

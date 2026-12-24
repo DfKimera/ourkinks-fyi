@@ -20,7 +20,7 @@ test('shows a published catalogue change in the editor', async ({ page }) => {
   const search = async () => {
     await enter(page, '/new')
     await step(page, 'Kinks')
-    await page.getByText('Search', { exact: true }).click()
+    await page.locator('.segmented').getByText('Search', { exact: true }).click()
     await page.getByLabel('Search kinks').fill('wrestling')
     return page.getByRole('button', { name: /restling/ })
   }

@@ -10,15 +10,15 @@ import ScaleHelp from './ScaleHelp.vue'
 
 type Mode = 'browse' | 'full' | 'search' | 'answers'
 const MODES: { id: Mode; label: string }[] = [
-  { id: 'browse', label: 'One by one' },
   { id: 'full', label: 'Full list' },
+  { id: 'browse', label: 'One by one' },
   { id: 'search', label: 'Search' },
   { id: 'answers', label: 'My answers' },
 ]
 
 const store = useCatalogue()
 const editor = useEditor()
-const mode = ref<Mode>('browse')
+const mode = ref<Mode>('full')
 const categoryId = ref('')
 const index = ref(0)
 const query = ref('')
@@ -129,7 +129,7 @@ function shortcut(event: KeyboardEvent) {
         No kink has these words. Try a shorter word.
       </p>
       <p v-if="mode === 'answers' && !list.length">
-        You have no answers yet. Use “One by one”, “Full list” or “Search” to add some.
+        You have no answers yet. Use “Full list”, “One by one” or “Search” to add some.
       </p>
       <ul class="kink-list">
         <li v-for="item in list" :key="item.kink.id">

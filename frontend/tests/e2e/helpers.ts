@@ -63,7 +63,7 @@ export async function rate(
   extra?: (card: ReturnType<Page['getByRole']>) => Promise<void>,
 ) {
   await step(page, 'Kinks')
-  await page.getByText('Search', { exact: true }).click()
+  await page.locator('.segmented').getByText('Search', { exact: true }).click()
   await page.getByLabel('Search kinks').fill(kink)
   await page.getByRole('button', { name: new RegExp(`^${kink}`) }).click()
   const card = page.getByRole('article', { name: kink })
