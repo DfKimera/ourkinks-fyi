@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { enter, step } from './helpers'
+
+const { version } = JSON.parse(readFileSync('src/domain/catalogue.snapshot.json', 'utf8'))
 
 test('shows a published catalogue change in the editor', async ({ page }) => {
   await page.goto('/admin')
@@ -31,13 +34,13 @@ test('shows a published catalogue change in the editor', async ({ page }) => {
     .getByRole('button', { name: /Publish/ })
     .first()
     .click()
-  await expect(page.getByText('The current version is 4.')).toBeVisible()
+  await expect(page.getByText(`The current version is ${version}.`)).toBeVisible()
   await page.screenshot({ path: test.info().outputPath('publish.png') })
   await page
     .getByRole('alertdialog')
     .getByRole('button', { name: /Publish|Confirm/ })
     .click()
-  await expect(page.getByText(/version 5/i).first()).toBeVisible()
+  await expect(page.getByText(`version ${version + 1}`).first()).toBeVisible()
 
   await page.evaluate(() => localStorage.clear())
   await expect(await search()).toHaveText(/^Play wrestling/)

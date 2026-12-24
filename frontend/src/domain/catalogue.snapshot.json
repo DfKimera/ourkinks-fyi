@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "publishedAt": "2026-12-24T17:00:00Z",
+  "version": 5,
+  "publishedAt": "2026-12-25T09:00:00Z",
   "categories": [
     {
       "id": "intimacy",
@@ -800,7 +800,7 @@
         },
         {
           "id": "golden-showers-external",
-          "label": "Golden Showers - On the body",
+          "label": "Peeing / Golden Showers - On the body",
           "description": "To be peed on, but not to drink",
           "aliases": [
             "Watersports",
@@ -815,7 +815,7 @@
         },
         {
           "id": "golden-showers-drinking",
-          "label": "Golden Showers - Drinking",
+          "label": "Peeing / Golden Showers - Drinking",
           "description": null,
           "aliases": [
             "Watersports",
@@ -830,14 +830,14 @@
         },
         {
           "id": "brown-showers",
-          "label": "Brown Showers",
+          "label": "Scat / Brown Showers",
           "description": null,
           "aliases": [
             "Scat"
           ],
           "archived": false,
           "group": "Toilet play",
-          "explanation": "Play with feces.",
+          "explanation": "Play with feces, also called scat.",
           "hasPosition": true,
           "variants": [],
           "image": null
@@ -1526,7 +1526,7 @@
           "aliases": [],
           "archived": false,
           "group": "Head, mouth and senses",
-          "explanation": "A cover over the mouth and jaw, often used in animal play.",
+          "explanation": "A cover over the mouth and jaw, often used in pet play.",
           "hasPosition": true,
           "variants": [],
           "image": null
@@ -3081,6 +3081,21 @@
           "image": null
         },
         {
+          "id": "worship-whole-person",
+          "label": "Worship - Whole person",
+          "description": null,
+          "aliases": [
+            "Body worship",
+            "Devotion"
+          ],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Showing devotion to all of a person, for example with words, touch, gifts or acts of service.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
           "id": "butler",
           "label": "Butler",
           "description": null,
@@ -3689,7 +3704,7 @@
     },
     {
       "id": "animal-play",
-      "label": "Furry / Animal play",
+      "label": "Furry / Pet Play",
       "description": null,
       "kinks": [
         {
@@ -3721,9 +3736,11 @@
         },
         {
           "id": "other-animal-play",
-          "label": "Other Animal Play",
+          "label": "Other Pet Play",
           "description": null,
-          "aliases": [],
+          "aliases": [
+            "Animal play"
+          ],
           "archived": false,
           "group": "Animal roles",
           "explanation": "Taking the role of a different animal.",
@@ -4752,17 +4769,17 @@
       },
       {
         "id": "switchy-top",
-        "label": "Switchy Top",
+        "label": "Vers Top",
         "value": 1
       },
       {
         "id": "switch",
-        "label": "Switch",
+        "label": "Vers",
         "value": 0
       },
       {
         "id": "switchy-bottom",
-        "label": "Switchy Bottom",
+        "label": "Vers Bottom",
         "value": -1
       },
       {

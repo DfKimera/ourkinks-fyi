@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Kink;
 use App\Models\Parameter;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 function snapshot(): array
@@ -144,5 +145,33 @@ it('removes the safety advice and keeps the changes of an administrator', functi
     expect($text('anal-sex'))->toBe($expected)
         ->and($text('latex'))->toBe('My own text.')
         ->and($text('gun-play'))->toBe('My own text.')
+        ->and(CatalogueVersion::count())->toBe($versions + 1);
+});
+
+it('revises an existing catalogue and keeps the changes of an administrator', function (): void {
+    $migration = require database_path('migrations/2026_12_25_000001_change_kink_and_role_names.php');
+    $versions = CatalogueVersion::count();
+    $migration->up();
+    expect(CatalogueVersion::count())->toBe($versions);
+
+    // Go back to the old catalogue, with one label that an administrator changed.
+    DB::table('kinks')->where('slug', 'worship-whole-person')->delete();
+    Kink::firstWhere('slug', 'brown-showers')->update(['label' => 'Brown Showers', 'explanation' => 'Play with feces.']);
+    Kink::firstWhere('slug', 'other-animal-play')->update(['label' => 'My own label']);
+    Category::firstWhere('slug', 'animal-play')->update(['label' => 'Furry / Animal play']);
+    $roles = Parameter::firstWhere('key', 'positionRoles');
+    $roles->update(['value' => array_map(fn (array $role): array => $role['id'] === 'switch' ? [...$role, 'label' => 'Switch'] : $role, $roles->value)]);
+
+    $migration->up();
+    $expected = snapshot();
+    foreach ($expected['categories'] as &$category) {
+        foreach ($category['kinks'] as &$kink) {
+            $kink['label'] = $kink['id'] === 'other-animal-play' ? 'My own label' : $kink['label'];
+        }
+    }
+    unset($category, $kink);
+    $payload = CatalogueVersion::latestPublished()->payload;
+    expect($payload['categories'])->toBe($expected['categories'])
+        ->and($payload['parameters']['positionRoles'])->toBe($expected['parameters']['positionRoles'])
         ->and(CatalogueVersion::count())->toBe($versions + 1);
 });
