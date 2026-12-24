@@ -6,7 +6,7 @@ One Forge site serves the application, the API and the admin panel. They must ha
 
 - PHP 8.5 with `intl`, `sodium` and `pdo_pgsql`
 - PostgreSQL
-- Node 24. Run `node -v` on the server first. The build needs version 22.12 or later.
+- Node 24. If the site user has NVM, run `nvm install 24` as that user. The build script then selects the version from `frontend/.nvmrc`. Without NVM, `node` must be version 22.12 or later.
 - A minimum of 2 GB of memory for the front-end build
 
 ## Site
@@ -49,7 +49,10 @@ cd $FORGE_RELEASE_DIRECTORY
 bash scripts/forge-deploy.sh
 
 $ACTIVATE_RELEASE()
+$RESTART_QUEUES()
 ```
+
+Do not call `scripts/build.sh` directly in Forge. It only builds the front-end. It does not install the Composer packages or migrate the database.
 
 Without zero-downtime deployments:
 
@@ -60,7 +63,7 @@ bash scripts/forge-deploy.sh
 ( flock -w 10 9 || exit 1; sudo -S service $FORGE_PHP_FPM reload ) 9>/tmp/fpmlock
 ```
 
-Forge writes `.env` in the root of the checkout. The script links it to `backend/.env`. Sessions and the cache are in the database, so `storage` does not need to be a shared path. If you want to keep the logs, add `backend/storage/logs` as a shared path.
+Laravel reads `backend/.env`. The script looks for `.env` in the checkout and, with zero-downtime deployments, in the site directory. It then links the file to `backend/.env`. If it finds no file, it shows the paths that it looked at. Sessions and the cache are in the database, so `storage` does not need to be a shared path. If you want to keep the logs, add `backend/storage/logs` as a shared path.
 
 ## First deployment
 
