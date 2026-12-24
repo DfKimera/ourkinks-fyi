@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { needsPassword } from '@/api/client'
-import { loadShare, openEncryptedFile, openReadableFile } from '@/api/sources'
+import { loadOwned, loadShare, openEncryptedFile, openReadableFile } from '@/api/sources'
 import type { ProfileView } from '@/compare'
-import { parseShare, type ShareLink } from '@/crypto/links'
+import { parseLink, parseShare, type ShareLink } from '@/crypto/links'
 import { isEncryptedFile } from '@/domain/files'
+import { profileIdsOf, type SavedItem } from '@/domain/saved'
+import ProfileAvatar from './ProfileAvatar.vue'
+import SavedPicker from './SavedPicker.vue'
 import { errorText } from './text'
 
 export interface Source {
   view: ProfileView
-  /** Not there if the profile came from a file. */
+  /**
+   * Not there if the profile came from a file or from a management link. A management link must
+   * never get into a comparison link.
+   */
   link?: ShareLink
 }
-const props = defineProps<{ title: string; filesOnly?: boolean }>()
+const props = defineProps<{ title: string; filesOnly?: boolean; exclude?: string }>()
 const emit = defineEmits<{ pick: [Source] }>()
 
 const linkText = ref('')
@@ -21,6 +27,8 @@ const askPassword = ref(false)
 const encrypted = ref<unknown>(null)
 const message = ref('')
 const busy = ref(false)
+/** A profile from the list on this device. */
+const chosen = ref<SavedItem | null>(null)
 
 async function attempt(action: () => Promise<Source>) {
   busy.value = true
@@ -37,14 +45,26 @@ async function attempt(action: () => Promise<Source>) {
 const submit = () =>
   attempt(async () => {
     if (encrypted.value) return { view: await openEncryptedFile(encrypted.value, linkText.value) }
-    const link = parseShare(linkText.value)
-    return { link, view: await loadShare(link, password.value || null) }
+    const link = chosen.value ? parseLink(chosen.value.link) : parseShare(linkText.value)
+    const typed = password.value || null
+    if (link.kind === 'owner') return { view: await loadOwned(link, typed) }
+    return { link, view: await loadShare(link, typed) }
   })
+
+function choose(item: SavedItem | null) {
+  chosen.value = item
+  encrypted.value = null
+  password.value = ''
+  askPassword.value = false
+  message.value = ''
+  if (item) submit()
+}
 
 async function pickFile(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
   if (!file) return
   encrypted.value = null
+  askPassword.value = false
   await attempt(async () => {
     let json: unknown
     try {
@@ -64,7 +84,13 @@ async function pickFile(event: Event) {
 <template>
   <form class="panel stack" @submit.prevent="submit">
     <h2>{{ title }}</h2>
-    <label v-if="!props.filesOnly || encrypted" class="field">
+    <SavedPicker v-if="!props.filesOnly && !chosen" :exclude="exclude" @pick="choose" />
+    <div v-if="chosen" class="named">
+      <ProfileAvatar :id="profileIdsOf(chosen.link)[0]!" />
+      <strong>{{ chosen.name }}</strong>
+      <button type="button" class="link" @click="choose(null)">Use a different profile</button>
+    </div>
+    <label v-else-if="!props.filesOnly || encrypted" class="field">
       <span>{{ encrypted ? 'Management link or share link' : 'Share link' }}</span>
       <input v-model="linkText" required autocomplete="off" spellcheck="false" />
     </label>
@@ -73,7 +99,7 @@ async function pickFile(event: Event) {
       <input v-model="password" type="password" autocomplete="off" />
     </label>
     <button v-if="!props.filesOnly || encrypted" class="button" :disabled="busy">Open</button>
-    <label class="field">
+    <label v-if="!chosen" class="field">
       <span>{{ props.filesOnly ? 'Profile file' : 'Or use a profile file' }}</span>
       <input type="file" accept=".json,application/json" @change="pickFile" />
     </label>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { savedPath, type SavedItem } from '@/domain/saved'
+import { profileIdsOf, savedPath, type SavedItem } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
+import ProfileAvatar from './ProfileAvatar.vue'
 
 const saved = useSaved()
 const groups = computed(() =>
@@ -37,6 +38,9 @@ function forget(item: SavedItem) {
       <h2>{{ group.label }}</h2>
       <ul class="saved-list">
         <li v-for="item in group.items" :key="item.link" class="saved" :data-kind="item.kind">
+          <span class="avatars">
+            <ProfileAvatar v-for="id in profileIdsOf(item.link)" :id="id" :key="id" />
+          </span>
           <div>
             <RouterLink :to="savedPath(item)">{{ item.name }}</RouterLink>
             <p class="small muted">

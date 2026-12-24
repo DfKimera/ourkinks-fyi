@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { enter, expect, makeShare, saveNew, test } from './helpers'
 
 const home = (page: Page) => page.getByRole('link', { name: 'OurKinks.fyi' }).click()
@@ -52,6 +52,28 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   await expect(page.locator('.saved')).toHaveCount(2)
   await page.getByRole('link', { name: 'Fox', exact: true }).click()
   await expect(page.getByLabel('Alias')).toHaveValue('Fox')
+
+  // The compare page has the saved profiles. The animal is the same for all links of a profile.
+  const animal = (scope: Locator) => scope.getByRole('img').first().getAttribute('aria-label')
+  await home(page)
+  const savedAnimal = await animal(page.locator('.saved[data-kind=owner]'))
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Compare' })
+    .click()
+  const form = (title: string) => page.locator('form').filter({ hasText: title })
+  await form('First profile').getByRole('button', { name: /Fox/ }).click()
+  const picked = page.locator('.side-a')
+  await expect(picked.getByRole('heading', { name: 'Fox' })).toBeVisible()
+  expect(await animal(picked)).toBe(savedAnimal)
+  // The other side does not offer the same profile.
+  await expect(form('Second profile').getByRole('button', { name: /Fox/ })).toHaveCount(0)
+  await form('Second profile').getByLabel('Share link').fill(owlShare)
+  await form('Second profile').getByRole('button', { name: 'Open' }).click()
+  await expect(page.getByRole('heading', { name: 'Fox and Owl' })).toBeVisible()
+  // A management link gives no comparison link.
+  await expect(page.getByText('This comparison is only on this device.')).toBeVisible()
+  expect(page.url()).not.toContain('#')
 
   // The user can stop, and this deletes the list.
   await home(page)

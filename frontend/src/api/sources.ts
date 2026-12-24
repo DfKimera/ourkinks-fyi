@@ -1,5 +1,5 @@
 import type { ProfileView } from '@/compare'
-import { parseLink, type ShareLink } from '@/crypto/links'
+import { parseLink, type OwnerLink, type ShareLink } from '@/crypto/links'
 import { CannotOpenError, openAsOwner, openAsShare } from '@/crypto/vault'
 import { fromStoredSections } from '@/domain/convert'
 import { encryptedFileSchema } from '@/domain/files'
@@ -10,7 +10,14 @@ import { api } from './client'
 export async function loadShare(link: ShareLink, password: string | null): Promise<ProfileView> {
   const response = await api.readShare(link, password)
   const { sections, hidden } = await openAsShare(link, response, response.envelope)
-  return { profile: fromStoredSections(sections).profile, hidden }
+  return { id: link.profileId, profile: fromStoredSections(sections).profile, hidden }
+}
+
+/** Loads a profile that the user can edit. The view has all sections. */
+export async function loadOwned(link: OwnerLink, password: string | null): Promise<ProfileView> {
+  const response = await api.read(link, password)
+  const { sections } = await openAsOwner(link, response, response.ownerEnvelope)
+  return { id: link.profileId, profile: fromStoredSections(sections).profile, hidden: [] }
 }
 
 /** Opens an encrypted file with a management link or a share link. No network is necessary. */
@@ -19,12 +26,12 @@ export async function openEncryptedFile(json: unknown, linkText: string): Promis
   const link = parseLink(linkText)
   if (link.kind === 'owner') {
     const { sections } = await openAsOwner(link, file, file.ownerEnvelope)
-    return { profile: fromStoredSections(sections).profile, hidden: [] }
+    return { id: link.profileId, profile: fromStoredSections(sections).profile, hidden: [] }
   }
   const share = file.shares.find(({ salt }) => salt === link.salt)
   if (!share) throw new CannotOpenError()
   const { sections, hidden } = await openAsShare(link, file, share.envelope)
-  return { profile: fromStoredSections(sections).profile, hidden }
+  return { id: link.profileId, profile: fromStoredSections(sections).profile, hidden }
 }
 
 export const openReadableFile = (json: unknown): ProfileView => ({

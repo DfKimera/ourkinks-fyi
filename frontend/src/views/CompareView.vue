@@ -5,16 +5,11 @@ import { needsPassword } from '@/api/client'
 import { loadShare } from '@/api/sources'
 import ComparisonView from '@/components/ComparisonView.vue'
 import CopyField from '@/components/CopyField.vue'
+import ProfileAvatar from '@/components/ProfileAvatar.vue'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import SourcePicker, { type Source } from '@/components/SourcePicker.vue'
 import { errorText } from '@/components/text'
-import {
-  formatComparison,
-  formatShare,
-  parseComparison,
-  parseShare,
-  type ShareLink,
-} from '@/crypto/links'
+import { formatComparison, parseComparison, parseShare, type ShareLink } from '@/crypto/links'
 import { useSaved } from '@/stores/saved'
 
 type Side = 'a' | 'b'
@@ -78,10 +73,7 @@ watch(
   { immediate: true },
 )
 const same = computed(
-  () =>
-    sources.a?.link &&
-    sources.b?.link &&
-    formatShare(sources.a.link) === formatShare(sources.b.link),
+  () => sources.a?.view.id !== undefined && sources.a.view.id === sources.b?.view.id,
 )
 
 watch(url, () => {
@@ -94,19 +86,24 @@ watch(url, () => {
 <template>
   <div class="page stack wide">
     <template v-if="sources.a && sources.b">
-      <p v-if="same" class="panel" role="alert">Both links are the same profile.</p>
+      <p v-if="same" class="panel" role="alert">These are the same profile.</p>
       <ComparisonView :a="sources.a.view" :b="sources.b.view" />
       <section v-if="url" class="stack">
         <h2>Share this comparison</h2>
         <p>Anyone with this link can open both profiles.</p>
         <CopyField label="Comparison link" :value="url" />
       </section>
+      <p v-else class="panel">
+        This comparison is only on this device. One of the profiles came from a file, or is your own
+        full profile. To get a link for this comparison, use a share link for each profile.
+      </p>
     </template>
     <template v-else>
       <header>
         <h1>Compare two profiles</h1>
         <p class="lead">
-          Use a share link or a file for each profile. Your browser does the comparison.
+          Pick a profile from this device, or use a share link or a file. Your browser does the
+          comparison.
         </p>
       </header>
       <p v-if="message" role="alert" class="panel">{{ message }}</p>
@@ -114,7 +111,10 @@ watch(url, () => {
       <div v-else class="answers">
         <template v-for="side in SIDES" :key="side">
           <div v-if="sources[side]" class="panel stack" :class="`side-${side}`">
-            <h2>{{ nameOf(sources[side]!) }}</h2>
+            <div class="named">
+              <ProfileAvatar v-if="sources[side]!.view.id" :id="sources[side]!.view.id!" />
+              <h2>{{ nameOf(sources[side]!) }}</h2>
+            </div>
             <div>
               <button type="button" class="link" @click="sources[side] = null">
                 Use a different profile
@@ -126,7 +126,12 @@ watch(url, () => {
             :message="waiting[side]!.message"
             @submit="load(side, waiting[side]!.link, $event)"
           />
-          <SourcePicker v-else :title="TITLES[side]" @pick="pick(side, $event)" />
+          <SourcePicker
+            v-else
+            :title="TITLES[side]"
+            :exclude="sources[side === 'a' ? 'b' : 'a']?.view.id"
+            @pick="pick(side, $event)"
+          />
         </template>
       </div>
     </template>

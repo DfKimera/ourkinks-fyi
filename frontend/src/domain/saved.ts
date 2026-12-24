@@ -39,6 +39,10 @@ export const addItems = (items: SavedItem[], added: SavedItem[]) =>
     .reduce((list, next) => [...removeItem(list, next.link), next], items)
     .sort((a, b) => b.openedAt.localeCompare(a.openedAt))
 
+/** The IDs of the profiles in a link. A comparison has two. */
+export const profileIdsOf = (link: string) =>
+  link.split('~').flatMap((part) => part.split('.')[1] ?? [])
+
 /** Removes a deleted profile, its share links and its comparisons. */
 export const removeProfileItems = (items: SavedItem[], profileId: string) =>
-  items.filter(({ link }) => !link.split('~').some((part) => part.split('.')[1] === profileId))
+  items.filter(({ link }) => !profileIdsOf(link).includes(profileId))
