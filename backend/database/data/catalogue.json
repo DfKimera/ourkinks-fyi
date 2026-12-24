@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "publishedAt": "2026-12-25T09:00:00Z",
+  "version": 6,
+  "publishedAt": "2026-12-25T10:00:00Z",
   "categories": [
     {
       "id": "intimacy",
@@ -400,20 +400,7 @@
           "group": "Toys",
           "explanation": "Toys with a wide base that stay in the anus.",
           "hasPosition": false,
-          "variants": [
-            {
-              "id": "small",
-              "label": "Small"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "large",
-              "label": "Large"
-            }
-          ],
+          "variants": [],
           "image": {
             "src": "/kinks/butt-plugs.webp",
             "alt": "Two purple butt plugs, with the sizes next to them",
@@ -738,12 +725,15 @@
         },
         {
           "id": "swallowing-semen",
-          "label": "Swallowing Semen",
+          "label": "Swallowing / Drinking Semen",
           "description": null,
-          "aliases": [],
+          "aliases": [
+            "Cum drinking",
+            "Cum swallowing"
+          ],
           "archived": false,
           "group": "Cum",
-          "explanation": "Swallowing semen after oral sex.",
+          "explanation": "Swallowing semen after oral sex, or drinking it, for example from a glass, a condom or the body.",
           "hasPosition": true,
           "variants": [],
           "image": null
@@ -753,7 +743,7 @@
           "label": "Cum Drinking",
           "description": null,
           "aliases": [],
-          "archived": false,
+          "archived": true,
           "group": "Cum",
           "explanation": "Drinking semen that was collected, for example from a glass, a condom or the body.",
           "hasPosition": true,
@@ -4680,6 +4670,10 @@
       {
         "id": "intersex",
         "label": "Intersex"
+      },
+      {
+        "id": "other",
+        "label": "Other"
       }
     ],
     "orientations": [
@@ -4718,6 +4712,10 @@
       {
         "id": "t4t",
         "label": "T4T"
+      },
+      {
+        "id": "other",
+        "label": "Other"
       }
     ],
     "presentations": [
