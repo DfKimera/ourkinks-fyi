@@ -207,3 +207,15 @@ it('uses the JSON error format for other errors', function (): void {
         ->assertStatus(413)
         ->assertJsonPath('code', 'payload_too_large');
 });
+
+it('treats salts and section names with different letter cases as different', function (): void {
+    $this->postJson('/api/v1/profiles', profileBody([
+        'sections' => ['kinks' => 'lower-blob', 'Kinks' => 'upper-blob'],
+        'shares' => [shareBody('a'), shareBody('A')],
+    ]))->assertCreated();
+
+    $this->getJson(shareUrl('A'), ['X-Access-Token' => accessToken('read-A')])
+        ->assertOk()
+        ->assertJsonPath('envelope', 'envelope-A');
+    $this->getJson(shareUrl('b'), ['X-Access-Token' => accessToken('read-A')])->assertNotFound();
+});

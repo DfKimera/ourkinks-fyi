@@ -21,7 +21,8 @@ return new class extends Migration
         Schema::create('profile_sections', function (Blueprint $table): void {
             $table->id();
             $table->foreignUuid('profile_id')->constrained()->cascadeOnDelete();
-            $table->string('name', 32);
+            // MySQL ignores the letter case of text, but not of binary columns.
+            $table->string('name', 32)->charset('binary');
             $table->longText('ciphertext');
             $table->unique(['profile_id', 'name']);
         });
@@ -29,7 +30,7 @@ return new class extends Migration
         Schema::create('shares', function (Blueprint $table): void {
             $table->id();
             $table->foreignUuid('profile_id')->constrained()->cascadeOnDelete();
-            $table->char('salt', 22);
+            $table->char('salt', 22)->charset('binary');
             $table->char('read_token_hash', 64);
             $table->string('password_hash')->nullable();
             $table->longText('envelope');

@@ -33,14 +33,15 @@ return new class extends Migration
         Schema::create('parameters', function (Blueprint $table): void {
             $table->id();
             $table->string('key')->unique();
-            $table->json('value');
+            // The JSON type of MySQL changes the order of the keys.
+            $table->longText('value');
             $table->timestamps();
         });
 
         Schema::create('catalogue_versions', function (Blueprint $table): void {
             $table->id();
             $table->unsignedInteger('version')->unique();
-            $table->json('payload');
+            $table->longText('payload');
             $table->timestamp('published_at');
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
         });

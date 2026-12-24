@@ -7,26 +7,26 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: backend } }
     services:
-      postgres:
-        image: postgres:17
-        env: { POSTGRES_USER: test, POSTGRES_PASSWORD: test, POSTGRES_DB: test }
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ROOT_PASSWORD: test, MYSQL_DATABASE: test }
+        ports: ['3306:3306']
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1 -ptest" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.5', extensions: 'sqlite3, pdo_pgsql, intl, sodium' }
+        with: { php-version: '8.5', extensions: 'sqlite3, pdo_mysql, intl, sodium' }
       - run: composer install --no-interaction --prefer-dist
       - run: composer audit
       - run: vendor/bin/pint --test
       - run: vendor/bin/pest --parallel
-      - name: Run the tests on PostgreSQL
+      - name: Run the tests on MySQL
         run: vendor/bin/pest
         env:
-          DB_CONNECTION: pgsql
+          DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
           DB_DATABASE: test
-          DB_USERNAME: test
+          DB_USERNAME: root
           DB_PASSWORD: test
   frontend:
     runs-on: ubuntu-latest

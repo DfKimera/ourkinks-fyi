@@ -4,8 +4,8 @@ One Forge site serves the application, the API and the admin panel. They must ha
 
 ## Server
 
-- PHP 8.5 with `intl`, `sodium` and `pdo_pgsql`
-- PostgreSQL
+- PHP 8.5 with `intl`, `sodium` and `pdo_mysql`
+- MySQL 8
 - Node 24. If the site user has NVM, run `nvm install 24` as that user. The build script then selects the version from `frontend/.nvmrc`. Without NVM, `node` must be version 22.12 or later.
 - A minimum of 2 GB of memory for the front-end build
 
@@ -26,8 +26,9 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://ourkinks.fyi
 APP_KEY=                      # php artisan key:generate --show
-DB_CONNECTION=pgsql
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
+DB_PORT=3306
 DB_DATABASE=
 DB_USERNAME=
 DB_PASSWORD=
