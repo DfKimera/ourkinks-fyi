@@ -46,6 +46,8 @@ export async function enter(page: Page, path = '/', choice = 'Do not save') {
   await page.goto(path)
   await page.getByRole('button', { name: 'I am 18 or older' }).click()
   await page.getByRole('button', { name: choice }).click()
+  // The page behind the dialog accepts no text before the dialog is closed.
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 }
 
 export const step = (page: Page, name: string) =>
