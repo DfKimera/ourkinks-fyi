@@ -5,10 +5,12 @@ import { isKinkAnswered } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
 import { useEditor } from '@/stores/editor'
 import KinkCard from './KinkCard.vue'
+import KinkTable from './KinkTable.vue'
 
-type Mode = 'browse' | 'search' | 'answers'
+type Mode = 'browse' | 'full' | 'search' | 'answers'
 const MODES: { id: Mode; label: string }[] = [
   { id: 'browse', label: 'One by one' },
+  { id: 'full', label: 'Full list' },
   { id: 'search', label: 'Search' },
   { id: 'answers', label: 'My answers' },
 ]
@@ -132,6 +134,8 @@ function shortcut(event: KeyboardEvent) {
       <p class="muted small">Keyboard: N for next, P for previous, arrow keys for the scales.</p>
     </div>
 
+    <KinkTable v-else-if="mode === 'full'" />
+
     <template v-else>
       <label v-if="mode === 'search'" class="field">
         <span>Search kinks</span>
@@ -141,7 +145,7 @@ function shortcut(event: KeyboardEvent) {
         No kink has these words. Try a shorter word.
       </p>
       <p v-if="mode === 'answers' && !list.length">
-        You have no answers yet. Use “One by one” or “Search” to add some.
+        You have no answers yet. Use “One by one”, “Full list” or “Search” to add some.
       </p>
       <ul class="kink-list">
         <li v-for="item in list" :key="item.kink.id">

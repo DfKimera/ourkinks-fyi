@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { enter, expect, makeShare, rate, saveNew, step, test } from './helpers'
 
@@ -200,6 +201,70 @@ test('exports, then opens and compares files offline', async ({ page, context })
   await expect(page.getByText(/Not saved. The server did not answer/)).toBeVisible()
 })
 
+test('answers kinks in the full list', async ({ page }) => {
+  await enter(page, '/new')
+  await step(page, 'Kinks')
+  await page.getByText('Full list', { exact: true }).click()
+  const row = page.getByRole('listitem', { name: 'Blindfolds' })
+  const interest = row.getByRole('slider', { name: /^Interest/ })
+  const drag = async (up: number, right = 0) => {
+    const box = (await interest.boundingBox())!
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + right, y - up, { steps: 5 })
+    await page.mouse.up()
+  }
+  await interest.scrollIntoViewIfNeeded()
+  await expect(row).not.toHaveClass(/answered/)
+  await drag(16 * 5)
+  await expect(interest).toHaveText('4')
+  await expect(row).toHaveClass(/answered/)
+  await drag(-16 * 2)
+  await expect(interest).toHaveText('2')
+  await drag(0, 16)
+  await expect(interest).toHaveText('3')
+  await interest.click()
+  await expect(interest).toHaveText('4')
+  await drag(-16 * 5)
+  await expect(interest).toHaveText('–')
+  await expect(row).not.toHaveClass(/answered/)
+  await interest.press('n')
+  await expect(interest).toHaveText('N/A')
+  await interest.press('5')
+
+  await row.getByLabel(/^Limit/).selectOption('Soft limit')
+  await row.getByLabel(/^Position/).selectOption('Top')
+  await row.getByRole('button', { name: /^Partners/ }).click()
+  await row.getByLabel('Feminine', { exact: true }).check()
+  await row.getByLabel('Masculine', { exact: true }).check()
+  await row.getByLabel(/^Position/).focus()
+  await expect(row.locator('.dropdown-list')).toHaveCount(0)
+  await expect(row).not.toHaveClass(/noted/)
+  await row.getByRole('button', { name: /notes/ }).click()
+  await page.getByRole('textbox', { name: 'Notes' }).fill('Silk only')
+  await page.keyboard.press('Escape')
+  await expect(row).toHaveClass(/noted/)
+  await page.locator('.full-filters').getByLabel('Show').selectOption('With notes')
+  await expect(page.locator('.full-row')).toHaveCount(1)
+
+  const manage = await saveNew(page)
+  await page.goto('/about')
+  await page.goto(manage)
+  await step(page, 'Kinks')
+  await page.getByText(/^My answers/).click()
+  await page.getByRole('button', { name: /^Blindfolds/ }).click()
+  const card = page.getByRole('article', { name: 'Blindfolds' })
+  await expect(card.getByLabel('Notes')).toHaveValue('Silk only')
+  for (const label of ['Soft limit', 'Top', 'Feminine', 'Masculine'])
+    await expect(card.getByLabel(label, { exact: true })).toBeChecked()
+  // One answer is possible for a limit, and more than one for partners.
+  await expect(card.getByRole('radio', { name: 'Soft limit' })).toBeChecked()
+  await expect(card.getByRole('checkbox', { name: 'Masculine' })).toBeChecked()
+  await card.getByRole('group', { name: /limit/ }).getByLabel('No answer').check()
+  await expect(card.getByLabel('Soft limit')).not.toBeChecked()
+})
+
 test('colors zones and draws on the body map', async ({ page }) => {
   await enter(page, '/new')
   await step(page, 'Touch map')
@@ -235,30 +300,74 @@ test('colors zones and draws on the body map', async ({ page }) => {
   await expect(page.locator('.figure-front [data-segment=knees] title')).toContainText('Ask first')
 })
 
+const check = async (page: Page, name: string) => {
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(
+    violations.map((v) => [v.id, v.nodes[0]?.html]),
+    name,
+  ).toEqual([])
+}
+
 for (const scheme of ['light', 'dark'] as const) {
-  test(`has no accessibility problems that axe can find (${scheme})`, async ({ page }) => {
+  test(`has no accessibility problems in the editor (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme })
-    await enter(page)
-    const check = async (name: string) => {
-      const { violations } = await new AxeBuilder({ page }).analyze()
-      expect(
-        violations.map((v) => [v.id, v.nodes[0]?.html]),
-        name,
-      ).toEqual([])
-    }
-    await check('home')
-    await page.goto('/new')
+    await enter(page, '/new')
     await page.getByRole('button', { name: 'Add a point' }).click()
     await step(page, 'Genitals')
     await page.getByLabel('Penis').check()
     for (const name of ['You', 'Genitals', 'Who you like', 'Dominance', 'Kinks', 'Touch map']) {
       await step(page, name)
-      await check(name)
+      await check(page, name)
     }
+    await step(page, 'Kinks')
+    await page.getByText('Full list', { exact: true }).click()
+    // All rows are the same, and a check of the full list is slow.
+    await page.getByLabel('Category').selectOption('Role play')
+    await page
+      .getByRole('slider', { name: /^Interest/ })
+      .first()
+      .press('4')
+    await page
+      .getByRole('button', { name: /^Add notes/ })
+      .first()
+      .click()
+    await page.getByRole('textbox', { name: 'Notes' }).fill('Silk only')
+    await check(page, 'notes dialog')
+    await page.getByRole('button', { name: 'Done' }).click()
+    await page
+      .getByRole('button', { name: /^Partners/ })
+      .first()
+      .click()
+    await check(page, 'full list')
+  })
+
+  test(`has no accessibility problems on the other pages (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto('/new')
+    await page.getByRole('button', { name: 'I am 18 or older' }).click()
+    await page.getByLabel('Protect the list with a password').check()
+    await check(page, 'save dialog')
+    await page.getByLabel('Password for this list').fill('horse battery')
+    await page.getByRole('button', { name: 'Save on this device' }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.getByLabel('Alias').fill('Fox')
+    await saveNew(page)
+    await check(page, 'links')
+    await page.getByRole('link', { name: 'OurKinks.fyi' }).click()
+    await expect(page.getByRole('heading', { name: 'Profiles you can edit' })).toBeVisible()
+    await check(page, 'saved list')
+    await page.reload()
+    await expect(page.getByLabel('Password for your saved list')).toBeVisible()
+    await check(page, 'locked list')
+    page.on('dialog', (dialog) => dialog.accept())
+    await page.getByRole('button', { name: 'I forgot this password' }).click()
+    await page.getByRole('button', { name: 'Do not save' }).click()
+    await expect(page.getByRole('heading', { name: 'Talk about what you both want' })).toBeVisible()
+    await check(page, 'home')
     for (const path of ['/compare', '/about', '/open']) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      await check(path)
+      await check(page, path)
     }
   })
 }

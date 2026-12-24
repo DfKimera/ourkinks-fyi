@@ -1,52 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type WritableComputedRef } from 'vue'
 import type { Kink } from '@/domain/catalogue'
-import { isKinkAnswered, type KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
-import { useEditor } from '@/stores/editor'
 import ChoiceInput from './ChoiceInput.vue'
 import CommentInput from './CommentInput.vue'
 import ScaleInput from './ScaleInput.vue'
+import { useKinkAnswer } from './useKinkAnswer'
 
 const props = defineProps<{ kink: Pick<Kink, 'id' | 'label' | 'description'>; category: string }>()
 const store = useCatalogue()
-const editor = useEditor()
+const answer = useKinkAnswer(() => props.kink)
+const { answered, interest, experience, willingness, presentations, notes, clear } = answer
 
-const answer = computed(() => editor.profile.sections.kinks?.answers?.[props.kink.id])
-const answered = computed(() => isKinkAnswered(answer.value))
-
-function field<K extends keyof KinkAnswer>(key: K) {
-  return computed<KinkAnswer[K]>({
-    get: () => answer.value?.[key] as KinkAnswer[K],
-    set: (value) => {
-      const section = editor.section('kinks')
-      section.answers ??= {}
-      section.answers[props.kink.id] = {
-        ...section.answers[props.kink.id],
-        label: props.kink.label,
-        [key]: value,
-      }
-    },
+const single = (source: WritableComputedRef<string | undefined>) =>
+  computed<string[] | undefined>({
+    get: () => (source.value ? [source.value] : []),
+    set: (value) => (source.value = value?.[0]),
   })
-}
-function single<K extends 'limit' | 'position'>(key: K) {
-  const source = field(key)
-  return computed<string[] | undefined>({
-    get: () => (source.value ? [source.value as string] : []),
-    set: (value) => (source.value = value?.[0] as KinkAnswer[K]),
-  })
-}
-const interest = field('interest')
-const experience = field('experience')
-const willingness = field('willingness')
-const presentations = field('presentations')
-const notes = field('notes')
-const limit = single('limit')
-const position = single('position')
-
-function clear() {
-  delete editor.profile.sections.kinks?.answers?.[props.kink.id]
-}
+const limit = single(answer.limit as WritableComputedRef<string | undefined>)
+const position = single(answer.position as WritableComputedRef<string | undefined>)
 </script>
 
 <template>
