@@ -1,6 +1,4 @@
-# Issues are public. Do not write the details of a security problem in an issue.
-# Open an issue that only asks for a private way to talk.
-Contact: https://github.com/DfKimera/ourkinks-fyi/issues
+Contact: https://github.com/DfKimera/ourkinks-fyi/security/advisories/new
 Expires: 2027-12-01T00:00:00Z
 Preferred-Languages: en
 Canonical: https://ourkinks.fyi/.well-known/security.txt

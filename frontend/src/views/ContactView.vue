@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const issues = 'https://github.com/DfKimera/ourkinks-fyi/issues'
+const repository = 'https://github.com/DfKimera/ourkinks-fyi'
+const issues = `${repository}/issues`
+const report = `${repository}/security/advisories/new`
 </script>
 
 <template>
@@ -16,9 +18,14 @@ const issues = 'https://github.com/DfKimera/ourkinks-fyi/issues'
     </p>
     <h2>Security problems</h2>
     <p>
-      If you find a security problem, do not write the details in an issue. Open an issue that only
-      asks for a private way to talk to us.
+      If you find a security problem, do not write about it in an issue. Send us a private report on
+      GitHub. Only we can read it. You need a free GitHub account.
     </p>
+    <div>
+      <a class="button quiet" :href="report" target="_blank" rel="noopener noreferrer"
+        >Send a private report</a
+      >
+    </div>
     <h2>Lost links</h2>
     <p>
       We cannot recover a lost management link or password, because we never have them. The
