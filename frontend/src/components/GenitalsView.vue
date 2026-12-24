@@ -2,23 +2,30 @@
 import { computed } from 'vue'
 import { COMFORT_LABELS, GENITAL_PARTS, ORIGIN_LABELS, PART_LABELS } from '@/domain/genitals'
 import type { Genitals } from '@/domain/profile'
+import BadgeList, { type Badge } from './BadgeList.vue'
 
 const props = defineProps<{ section: Genitals }>()
-const lines = computed(() =>
+const TONES = { comfortable: 'good', uncomfortable: 'stop', unsure: 'care' } as const
+const capital = (text: string) => text[0]!.toUpperCase() + text.slice(1)
+const parts = computed(() =>
   GENITAL_PARTS.flatMap((part) => {
     const answer = props.section.parts?.[part]
     if (!answer) return []
-    const details = [
-      answer.origin && ORIGIN_LABELS[answer.origin].view,
-      answer.comfort && COMFORT_LABELS[answer.comfort].view,
-    ].filter(Boolean)
-    return PART_LABELS[part] + (details.length ? `: ${details.join(', ')}` : '')
+    const { origin, comfort } = answer
+    const badges: Badge[] = [
+      ...(origin ? [{ label: capital(ORIGIN_LABELS[origin].view) }] : []),
+      ...(comfort ? [{ label: capital(COMFORT_LABELS[comfort].view), tone: TONES[comfort] }] : []),
+    ]
+    return { label: PART_LABELS[part], badges }
   }),
 )
 </script>
 
 <template>
-  <ul>
-    <li v-for="line in lines" :key="line">{{ line }}</li>
-  </ul>
+  <dl class="pairs">
+    <div v-for="part in parts" :key="part.label">
+      <dt>{{ part.label }}</dt>
+      <dd><BadgeList v-if="part.badges.length" :badges="part.badges" /></dd>
+    </div>
+  </dl>
 </template>

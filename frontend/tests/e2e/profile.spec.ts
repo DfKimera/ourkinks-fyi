@@ -92,7 +92,9 @@ test('keeps the genitals section optional and discreet', async ({ page, context 
   await other.goto('/about')
   await other.goto(shown)
   await expect(genitals(other)).toBeVisible()
-  await expect(other.getByText('Vagina: had surgery to get it, unsure about it')).toBeVisible()
+  const section = other.getByRole('region', { name: 'Genitals' })
+  for (const text of ['Vagina', 'Had surgery to get it', 'Unsure about it'])
+    await expect(section.getByText(text, { exact: true })).toBeVisible()
   await expect(other.getByText('Anus', { exact: true })).toBeVisible()
 
   // A comparison uses the section only if both links show it.
@@ -346,7 +348,8 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   const points = other.getByRole('region', { name: 'Talking points' })
   for (const name of ['Restraints', 'Tickling'])
     await list.getByRole('button', { name: `Talk about ${name}` }).click()
-  await other.getByRole('button', { name: 'Go to your talking points (2)' }).click()
+  await other.getByRole('button', { name: 'Talking points (2)' }).click()
+  await expect(points).toBeInViewport()
   await expect(points).toBeFocused()
   await expect(points).toBeInViewport()
   await expect(points.getByRole('listitem')).toHaveCount(2)
@@ -393,12 +396,26 @@ test('shows safety and medical answers to other people', async ({ page, context 
   const medical = other.getByRole('region', { name: 'Medical' })
   await expect(medical).toContainText('Has a latex allergy')
   await expect(medical).toContainText('I have an inhaler')
-  await expect(other.getByRole('region', { name: 'Socials' })).toContainText('Telegram: @fox')
+  await expect(other.getByRole('region', { name: 'Socials' })).toContainText('Telegram@fox')
   await expect(other.getByRole('link', { name: 'fox.example' })).toHaveAttribute(
     'href',
     'https://fox.example/',
   )
-  await expect(other.getByText('Throat, Neck', { exact: false }).first()).toBeVisible()
+  const touch = other.getByRole('region', { name: 'Touch map' })
+  for (const name of ['Throat', 'Neck'])
+    await expect(touch.getByRole('listitem').getByText(name, { exact: true })).toBeVisible()
+
+  // The side bar scrolls to a section. On a small screen, it is a dropdown list.
+  const nav = other.getByRole('navigation', { name: 'Sections of this profile' })
+  await nav.getByRole('button', { name: 'Safety' }).click()
+  await expect(safety).toBeInViewport()
+  await other.setViewportSize({ width: 390, height: 700 })
+  await expect(nav).toBeHidden()
+  const select = other.getByLabel('Go to section')
+  await select.selectOption({ label: '🩺 Medical' })
+  await expect(medical).toBeInViewport()
+  await other.evaluate(() => scrollTo(0, 0))
+  await expect(select).toHaveValue('section-touchMap')
 
   const key = share.split('#')[1]
   await other.goto(`/compare#${key}~${key}`)

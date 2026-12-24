@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { findKink, unknownKink, type Kink } from '@/domain/catalogue'
 import type { KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
+import BookmarkIcon from './BookmarkIcon.vue'
 import CopyField from './CopyField.vue'
 import KinkInfo from './KinkInfo.vue'
 import { labelsOf } from './text'
@@ -11,7 +12,6 @@ import { labelsOf } from './text'
 const props = defineProps<{ answers: Record<string, KinkAnswer>; saved: boolean }>()
 const marks = defineModel<string[]>({ required: true })
 const store = useCatalogue()
-const section = ref<HTMLElement>()
 
 function describe(kink: Kink, answer: KinkAnswer) {
   const { limits, kinkPositions, presentations } = store.parameters
@@ -48,25 +48,20 @@ const text = computed(() =>
     .join('\n'),
 )
 const remove = (id: string) => (marks.value = marks.value.filter((mark) => mark !== id))
-/** The fragment of the address is the key of the profile, so a normal link cannot be used. */
-function show() {
-  section.value?.scrollIntoView()
-  section.value?.focus({ preventScroll: true })
-}
 function clear() {
   if (confirm('Remove all your talking points for this profile?')) marks.value = []
 }
 </script>
 
 <template>
-  <button v-if="points.length" type="button" class="button points-bar" @click="show">
-    Go to your talking points ({{ points.length }})
-  </button>
-  <section ref="section" class="summary" aria-label="Talking points" tabindex="-1">
+  <section class="summary" aria-label="Talking points" tabindex="-1">
     <h2><span class="icon" aria-hidden="true">🔖</span>Talking points</h2>
-    <p v-if="!points.length">
-      Select the bookmark next to a kink to add it here. Then you have a list of things to talk
-      about.
+    <p v-if="!points.length" class="mark-hint">
+      <BookmarkIcon />
+      <span
+        >Select this bookmark next to a kink to add the kink here. Then you have a list of things to
+        talk about.</span
+      >
     </p>
     <template v-else>
       <p class="muted">

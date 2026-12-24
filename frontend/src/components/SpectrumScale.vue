@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Range } from '@/domain/profile'
+import { describePoint } from './text'
 
 export interface Mark {
   label?: string
@@ -9,6 +10,11 @@ export interface Mark {
 }
 defineProps<{ marks: Mark[] }>()
 const width = (range: Range) => `${Math.max(1, Math.abs(range.to - range.from))}%`
+const describe = ({ points = [], ranges = [] }: Mark) =>
+  [
+    ...points.map(describePoint),
+    ...ranges.map(({ from, to }) => `${describePoint(from)} to ${describePoint(to).toLowerCase()}`),
+  ].join(', ')
 </script>
 
 <template>
@@ -16,6 +22,7 @@ const width = (range: Range) => `${Math.max(1, Math.abs(range.to - range.from))}
     <div v-for="(mark, i) in marks" :key="i" class="spectrum-row">
       <span v-if="mark.label" class="spectrum-name">{{ mark.label }}</span>
       <div class="track" :data-tone="mark.tone">
+        <span class="sr">{{ describe(mark) }}</span>
         <span
           v-for="(range, j) in mark.ranges"
           :key="`r${j}`"

@@ -3,7 +3,9 @@ import { ref } from 'vue'
 import type { Kink, KinkSection } from '@/domain/catalogue'
 
 /** The layout of a long kink list: links to the categories, then categories with groups. */
-defineProps<{ sections: KinkSection[] }>()
+withDefaults(defineProps<{ sections: KinkSection[]; lastColumn?: string }>(), {
+  lastColumn: 'Notes',
+})
 defineSlots<{
   row(props: { kink: Kink }): unknown
   count(props: { section: KinkSection }): unknown
@@ -43,7 +45,7 @@ function jump(id: string) {
         <div class="full-head" aria-hidden="true">
           <span>Kink</span><span>Giving</span><span>Receiving</span><span>Willing</span
           ><span>Exp.</span><span>Limit</span><span>Position</span><span>Partners</span
-          ><span>Notes</span>
+          ><span>{{ lastColumn }}</span>
         </div>
         <ul class="full-list">
           <template v-for="kink in group.kinks" :key="kink.id">

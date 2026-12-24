@@ -73,6 +73,13 @@ export const SECTION_INFO: Record<SectionId, { icon: string; label: string; hint
   },
 }
 
+/** The names of the sections for other people. */
+const VIEW_LABELS: Partial<Record<SectionId, string>> = {
+  identity: 'About',
+  presentationPreference: 'Who they like',
+}
+export const viewLabel = (id: SectionId) => VIEW_LABELS[id] ?? SECTION_INFO[id].label
+
 /** New share links hide these sections until the owner selects them. */
 export const PRIVATE_SECTIONS: SectionId[] = ['genitals', 'medical', 'triggers', 'socials']
 

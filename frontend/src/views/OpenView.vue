@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue'
+import { computed, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import ProfileSummary from '@/components/ProfileSummary.vue'
 import ProfileTag from '@/components/ProfileTag.vue'
@@ -8,6 +8,9 @@ import { SCHEMA_VERSION } from '@/domain/profile'
 import { useEditor } from '@/stores/editor'
 
 const source = shallowRef<Source | null>(null)
+const name = computed(
+  () => source.value?.view.profile.sections.identity?.alias?.trim() || 'Profile file',
+)
 const editor = useEditor()
 const router = useRouter()
 
@@ -21,12 +24,7 @@ function edit() {
   <div class="page stack wide">
     <template v-if="source">
       <header class="stack">
-        <ProfileTag
-          :name="source.view.profile.sections.identity?.alias || 'Profile file'"
-          :picture="source.view.profile.picture"
-          size="large"
-          as="h1"
-        />
+        <ProfileTag :name="name" :picture="source.view.profile.picture" size="large" as="h1" />
         <div class="actions">
           <button
             v-if="!source.view.hidden.length && source.view.profile.schemaVersion <= SCHEMA_VERSION"
@@ -39,7 +37,7 @@ function edit() {
           <button type="button" class="button quiet" @click="source = null">Close file</button>
         </div>
       </header>
-      <ProfileSummary :view="source.view" />
+      <ProfileSummary :view="source.view" :name="name" />
     </template>
     <template v-else>
       <header>

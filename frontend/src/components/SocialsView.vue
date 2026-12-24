@@ -13,12 +13,14 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <ul>
-    <li v-for="row in rows" :key="row.label" class="notes">
-      {{ row.label }}:
-      <a v-if="row.url" :href="row.url" target="_blank" rel="noopener noreferrer nofollow">{{
-        row.text
-      }}</a><template v-else>{{ row.text }}</template>
-    </li>
-  </ul>
+  <dl class="pairs">
+    <div v-for="row in rows" :key="row.label">
+      <dt>{{ row.label }}</dt>
+      <dd class="notes">
+        <a v-if="row.url" :href="row.url" target="_blank" rel="noopener noreferrer nofollow">{{
+          row.text
+        }}</a><template v-else>{{ row.text }}</template>
+      </dd>
+    </div>
+  </dl>
 </template>

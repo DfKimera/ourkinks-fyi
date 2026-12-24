@@ -70,6 +70,7 @@ watch(
     </header>
     <ProfileSummary
       :view="view"
+      :name="alias"
       :marks="marks"
       :marks-saved="saved.active && saved.has(link)"
       @update:marks="mark"

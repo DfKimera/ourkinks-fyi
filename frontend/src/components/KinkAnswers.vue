@@ -4,6 +4,7 @@ import { KINK_FILTERS, passesFilter, type KinkFilter } from '@/compare'
 import { groupKinks, isInSection, matchesSearch, unknownKink } from '@/domain/catalogue'
 import { isKinkAnswered, type KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
+import BookmarkIcon from './BookmarkIcon.vue'
 import KinkAnswerRow from './KinkAnswerRow.vue'
 import KinkSections from './KinkSections.vue'
 import ScaleHelp from './ScaleHelp.vue'
@@ -88,16 +89,20 @@ function reset() {
       </label>
       <SectionSelect v-model="place" :sections="all" />
     </div>
-    <p class="muted small">
-      Select the bookmark of a kink that you want to talk about. Your talking points are at the
-      bottom of this page. The owner of the profile does not see them.
+    <p class="mark-hint">
+      <BookmarkIcon />
+      <span
+        >Select this bookmark, in the “Talk” column, for each kink that you want to talk about. Your
+        talking points are at the bottom of this page. The owner of the profile does not see
+        them.</span
+      >
     </p>
     <ScaleHelp />
     <p role="status" :class="total ? 'sr' : undefined">
       {{ total ? `${total} kinks` : 'No kinks to show here.' }}
       <button v-if="!total" type="button" class="link" @click="reset">Show all</button>
     </p>
-    <KinkSections :sections="sections">
+    <KinkSections :sections="sections" last-column="Talk">
       <template #count="{ section }">{{ section.count }}</template>
       <template #row="{ kink }">
         <KinkAnswerRow

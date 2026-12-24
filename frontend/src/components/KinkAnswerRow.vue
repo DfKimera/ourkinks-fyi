@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { Kink, ScaleStep } from '@/domain/catalogue'
 import type { KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
+import BookmarkIcon from './BookmarkIcon.vue'
 import KinkInfo from './KinkInfo.vue'
 import { labelsOf } from './text'
 
@@ -84,7 +85,8 @@ const variants = computed(() => labelsOf(props.kink.variants, props.answer.varia
       title="Talk about this"
       @click="$emit('mark')"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" /></svg>
+      <small aria-hidden="true">Talk</small>
+      <BookmarkIcon />
     </button>
     <p v-if="answer.notes" class="notes">{{ answer.notes }}</p>
   </li>
