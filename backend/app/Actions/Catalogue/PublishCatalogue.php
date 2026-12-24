@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\DB;
 
 class PublishCatalogue
 {
-    public function handle(?User $user = null, ?CarbonInterface $publishedAt = null): CatalogueVersion
+    public function handle(?User $user = null, ?CarbonInterface $publishedAt = null, int $minVersion = 1): CatalogueVersion
     {
-        return DB::transaction(function () use ($user, $publishedAt): CatalogueVersion {
-            $version = (int) CatalogueVersion::query()->max('version') + 1;
+        return DB::transaction(function () use ($user, $publishedAt, $minVersion): CatalogueVersion {
+            $version = max((int) CatalogueVersion::query()->max('version') + 1, $minVersion);
             $publishedAt ??= now();
 
             return CatalogueVersion::create([
@@ -54,6 +54,11 @@ class PublishCatalogue
                     'description' => $kink->description,
                     'aliases' => array_values($kink->aliases),
                     'archived' => $category->isArchived() || $kink->isArchived(),
+                    'group' => $kink->group,
+                    'explanation' => $kink->explanation,
+                    'hasPosition' => $kink->has_position,
+                    'variants' => array_map(fn (array $variant): array => ['id' => $variant['id'], 'label' => $variant['label']], array_values($kink->variants)),
+                    'image' => $kink->image,
                 ])->all(),
             ])
             ->all();

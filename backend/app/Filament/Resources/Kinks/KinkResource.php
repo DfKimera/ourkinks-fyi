@@ -7,8 +7,12 @@ use App\Filament\Support\CatalogueFields;
 use App\Models\Kink;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -35,8 +39,27 @@ class KinkResource extends Resource
                 ->relationship('category', 'label', fn ($query) => $query->ordered())
                 ->required(),
             CatalogueFields::label(),
-            CatalogueFields::description(),
+            TextInput::make('group')
+                ->maxLength(255)
+                ->helperText('Kinks with the same group are together in the full list.'),
+            CatalogueFields::description()
+                ->helperText('A short text below the name.'),
+            Textarea::make('explanation')
+                ->rows(4)
+                ->helperText('The text that the information button shows.'),
             TagsInput::make('aliases'),
+            Toggle::make('has_position')
+                ->label('Ask for a position')
+                ->default(true),
+            Repeater::make('variants')
+                ->label('Types')
+                ->helperText('The user can select one or more. Do not change or remove an ID after you publish it.')
+                ->schema([
+                    TextInput::make('id')->label('ID')->required()->distinct()->regex('/^[a-z0-9]+(-[a-z0-9]+)*\z/'),
+                    TextInput::make('label')->required()->maxLength(255),
+                ])
+                ->columns(2)
+                ->defaultItems(0),
         ]);
     }
 
@@ -47,6 +70,7 @@ class KinkResource extends Resource
                 TextColumn::make('label')->searchable(),
                 TextColumn::make('slug')->label('ID')->searchable(),
                 TextColumn::make('category.label'),
+                TextColumn::make('group'),
                 CatalogueFields::archivedColumn(),
             ])
             ->filters([

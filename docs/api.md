@@ -38,11 +38,23 @@ Returns the published catalogue. It supports `ETag` and `If-None-Match`.
   "publishedAt": "2026-12-23T00:00:00Z",
   "categories": [
     { "id": "sex", "label": "Sex", "description": null,
-      "kinks": [{ "id": "massage", "label": "Massage", "description": null, "aliases": [], "archived": false }] }
+      "kinks": [{
+        "id": "gags", "label": "Gags", "description": null, "aliases": ["Ball gag"], "archived": false,
+        "group": "Head, mouth and senses", "explanation": "Something in or over the mouth...",
+        "hasPosition": true, "variants": [{ "id": "ball", "label": "Ball" }],
+        "image": { "src": "/kinks/gags.webp", "alt": "...", "credit": "...", "license": "CC BY-SA 4.0", "source": "https://..." }
+      }] }
   ],
   "parameters": { "...": "see catalogue data" }
 }
 ```
+
+- `description` is a short text below the name. `explanation` is the text of the information button.
+- `group` puts kinks together in a category. `variants` are the types that the user can select.
+- `image` can be `null`. The file is in `frontend/public/kinks/`. The application does not load images from other sites. Always show the credit and the license.
+- Photos must be real, free to use (CC0, CC BY, CC BY-SA or public domain) and have a known source. Show equipment or persons with clothes. Do not show nudity, sexual acts or a face that a person can recognize.
+
+`backend/database/data/catalogue.json` and `frontend/src/domain/catalogue.snapshot.json` are the same. The seeder fills a new site from the first file. It does not change an existing site. For a large change, add a migration that calls `CatalogueSeeder::overwrite()`. It also replaces changes from the admin for the kinks in the file.
 
 ## `POST /profiles`
 

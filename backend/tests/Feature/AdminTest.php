@@ -39,7 +39,7 @@ it('publishes from the admin', function (string $page): void {
 
     Livewire::test($page)->callAction('publish')->assertNotified();
 
-    expect(CatalogueVersion::latestPublished())->version->toBe(2)->user_id->toBe($user->id);
+    expect(CatalogueVersion::latestPublished())->version->toBe(3)->user_id->toBe($user->id);
 })->with([ManageKinks::class, ManageCategories::class, ManageParameters::class]);
 
 it('creates a kink and keeps its ID on edit', function (): void {

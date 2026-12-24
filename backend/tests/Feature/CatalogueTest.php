@@ -15,7 +15,7 @@ function snapshot(): array
 
 beforeEach(fn () => $this->seed(DatabaseSeeder::class));
 
-it('seeds version 1 that is equal to the data file', function (): void {
+it('seeds a version that is equal to the data file', function (): void {
     $this->getJson('/api/v1/catalogue')->assertOk()->assertExactJson(snapshot());
 
     expect(CatalogueVersion::count())->toBe(1);
@@ -38,17 +38,18 @@ it('publishes the next version with archived records', function (): void {
     $kink = Kink::where('slug', 'massage')->firstOrFail();
     $kink->archive();
     $category = Category::where('slug', '!=', $kink->category->slug)->firstOrFail();
+    $archived = $category->kinks()->whereNotNull('archived_at')->count();
     $category->archive();
 
     $version = app(PublishCatalogue::class)->handle();
     $categories = collect($version->payload['categories']);
 
-    expect($version->version)->toBe(2)
+    expect($version->version)->toBe(snapshot()['version'] + 1)
         ->and($categories->flatMap->kinks->firstWhere('id', 'massage')['archived'])->toBeTrue()
         ->and(collect($categories->firstWhere('id', $category->slug)['kinks'])->every->archived)->toBeTrue()
-        ->and($category->kinks()->whereNotNull('archived_at')->count())->toBe(0);
+        ->and($category->kinks()->whereNotNull('archived_at')->count())->toBe($archived);
 
-    $this->getJson('/api/v1/catalogue')->assertJsonPath('version', 2);
+    $this->getJson('/api/v1/catalogue')->assertJsonPath('version', snapshot()['version'] + 1);
 });
 
 it('supports ETag and gives 304', function (): void {
@@ -85,4 +86,20 @@ it('exports the published catalogue in the format of the data file', function ()
     expect(File::get($path))->toBe(File::get(database_path('data/catalogue.json')));
 
     File::delete($path);
+});
+
+it('changes a site with an old list to the data file', function (): void {
+    CatalogueVersion::query()->update(['version' => 1]);
+    Kink::where('slug', 'spanking')->firstOrFail()->update(['label' => 'Old', 'variants' => [], 'group' => null]);
+    Kink::where('slug', 'padlocks')->firstOrFail()->restore();
+    $own = Kink::create(['slug' => 'own-kink', 'label' => 'Own', 'category_id' => Category::firstOrFail()->id]);
+
+    (require database_path('migrations/2026_12_24_000002_update_catalogue_to_version_2.php'))->up();
+
+    $payload = CatalogueVersion::latestPublished()->payload;
+    $kinks = collect($payload['categories'])->flatMap->kinks;
+    expect($payload['version'])->toBe(2)
+        ->and($kinks->firstWhere('id', 'own-kink')['label'])->toBe($own->label)
+        ->and($kinks->where('id', '!=', 'own-kink')->values()->all())
+        ->toBe(collect(snapshot()['categories'])->flatMap->kinks->values()->all());
 });
