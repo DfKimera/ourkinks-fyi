@@ -1,6 +1,7 @@
 {
   "name": "ourkinks-frontend",
   "private": true,
+  "license": "CC0-1.0",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
