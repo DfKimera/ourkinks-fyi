@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Database\Schema\Blueprint;
+use App\Models\Profile;
+use App\Models\Share;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 
 beforeEach(function (): void {
     $this->log = storage_path('framework/testing/log-'.getmypid().'.log');
@@ -25,7 +25,10 @@ function expectNoSecrets(string $log, array $secrets): void
 }
 
 it('does not log blobs or hashes when a save fails', function (): void {
-    Schema::drop('shares');
+    // The column does not exist, so the save fails. Do not change the schema here: MySQL then commits the test data.
+    Share::creating(function (Share $share): void {
+        $share->setAttribute('missing_column', 1);
+    });
 
     $this->postJson('/api/v1/profiles', profileBody())
         ->assertInternalServerError()
@@ -36,8 +39,10 @@ it('does not log blobs or hashes when a save fails', function (): void {
 
 it('does not log a token or a password when a password change fails', function (): void {
     $this->postJson('/api/v1/profiles', profileBody())->assertCreated();
-    // Without the column, the update fails on each database system.
-    Schema::table('profiles', fn (Blueprint $table) => $table->renameColumn('password_hash', 'old_hash'));
+    // The column does not exist, so the update fails on each database system.
+    Profile::updating(function (Profile $profile): void {
+        $profile->setAttribute('missing_column', 1);
+    });
 
     $this->putJson(profileUrl('/password'), ['password' => 'secret password'], writeHeaders())
         ->assertInternalServerError();
