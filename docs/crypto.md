@@ -70,12 +70,12 @@ The browser always sends all sections. Thus, the server cannot see which section
 The browser does not send the URL fragment to the server.
 
 ```
-/manage#1.<profileId>.<root>
-/s#1.<profileId>.<shareSalt>.<shareKey>
+/private-manage#1.<profileId>.<root>
+/share#1.<profileId>.<shareSalt>.<shareKey>
 /compare#<share>~<share>
 ```
 
-The first field is the crypto version.
+The first field is the crypto version. The old paths `/manage` and `/s` also work, because people saved those links.
 
 A comparison link never contains a management link. If the user compares a profile that they can edit, the page uses one of its share links, or makes a new one.
 

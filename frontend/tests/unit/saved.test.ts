@@ -73,7 +73,7 @@ describe('saved list', () => {
   })
 
   it('makes the path of each item', () => {
-    expect(savedPath(owner)).toEqual({ path: '/manage', hash: '#1.fox.root' })
+    expect(savedPath(owner)).toEqual({ path: '/private-manage', hash: '#1.fox.root' })
     expect(savedPath(comparison).path).toBe('/compare')
   })
 })

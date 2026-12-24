@@ -2,6 +2,16 @@ import { fromBase64Url } from './primitives'
 
 export const CRYPTO_VERSION = 1
 
+/**
+ * The path of each type of link. The paths tell the user which link is private. `router.ts` also
+ * accepts the old paths `/manage` and `/s`. They are in saved links, so do not remove them.
+ */
+export const LINK_PATHS = {
+  owner: '/private-manage',
+  share: '/share',
+  comparison: '/compare',
+} as const
+
 export interface OwnerLink {
   kind: 'owner'
   profileId: string

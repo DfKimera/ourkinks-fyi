@@ -38,6 +38,10 @@ Open the address that Vite shows. To use the admin panel, run `php artisan make:
 - [Deployment](docs/deployment.md)
 - [AI usage disclaimer](AI-DISCLAIMER.md)
 
+## Contact
+
+[Open an issue](https://github.com/DfKimera/ourkinks-fyi/issues) for a question, an idea or a problem. Issues are public. Do not put a link, an answer or the details of a security problem in an issue. For a security problem, open an issue that only asks for a private way to talk.
+
 ## License
 
 [![CC0 1.0 Public domain](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)

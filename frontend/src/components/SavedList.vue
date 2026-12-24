@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LINK_PATHS } from '@/crypto/links'
 import { computed } from 'vue'
 import { isGone, liveShares, profileIdsOf, savedPath, type SavedItem } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
@@ -93,7 +94,7 @@ function forget(item: SavedItem) {
               v-for="link in isGone(item) ? liveShares(item) : []"
               :key="link"
               class="button quiet"
-              :to="{ path: '/s', hash: `#${link}` }"
+              :to="{ path: LINK_PATHS.share, hash: `#${link}` }"
               >View the other profile</RouterLink
             >
             <RouterLink v-if="!isGone(item)" class="button quiet" :to="savedPath(item)"

@@ -76,6 +76,10 @@ The script caches the environment. If you change `.env`, deploy again.
 2. In `backend/`, run `php artisan make:filament-user` to make an administrator. Use a long random password.
 3. Open `/admin` and log in.
 
+## Contact for security
+
+`frontend/public/.well-known/security.txt` has a date in `Expires`. Before that date, check the text and set a new date, not more than one year later.
+
 ## Statistics
 
 The dashboard at `/admin` shows the number of profiles and share links, and a graph of the totals for each day. The API records the totals in `daily_totals` after each change to a profile. You do not need the Laravel scheduler. The table contains only a date (UTC) and two counts.

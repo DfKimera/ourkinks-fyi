@@ -36,3 +36,4 @@ Thumbs.db
 /public/icon.svg
 /public/manifest.webmanifest
 /public/kinks
+/public/.well-known

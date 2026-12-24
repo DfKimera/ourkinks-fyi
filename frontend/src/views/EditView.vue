@@ -5,7 +5,7 @@ import { isNotFound, needsPassword } from '@/api/client'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import ProfileEditor from '@/components/ProfileEditor.vue'
 import { errorText } from '@/components/text'
-import { formatOwner, parseLink } from '@/crypto/links'
+import { formatOwner, LINK_PATHS, parseLink } from '@/crypto/links'
 import { useEditor } from '@/stores/editor'
 
 const route = useRoute()
@@ -39,7 +39,7 @@ watch(
       // An imported file is already in the store as a draft.
       if (editor.link || !route.query.draft) editor.reset()
       state.value = 'ready'
-    } else if (path === '/manage') {
+    } else if (path === LINK_PATHS.owner) {
       if (editor.link && hash === `#${formatOwner(editor.link)}`) {
         state.value = 'ready'
         return

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LINK_PATHS } from '../crypto/links'
 import { defaultPicture, isPicture } from './avatar'
 
 const item = z.looseObject({
@@ -28,8 +29,10 @@ export const savedStateSchema = z.discriminatedUnion('mode', [
 ])
 export type SavedState = z.infer<typeof savedStateSchema>
 
-const PATHS = { owner: '/manage', share: '/s', comparison: '/compare' } as const
-export const savedPath = ({ kind, link }: SavedItem) => ({ path: PATHS[kind], hash: `#${link}` })
+export const savedPath = ({ kind, link }: SavedItem) => ({
+  path: LINK_PATHS[kind],
+  hash: `#${link}`,
+})
 
 /** The order of the two profiles in a comparison does not matter. */
 const identity = (link: string) => link.split('~').sort().join('~')

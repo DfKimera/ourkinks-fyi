@@ -17,7 +17,7 @@ it('serves the application with security headers and no cookie', function (strin
         ->toContain("default-src 'none'", "script-src 'self'")
         ->not->toContain('unsafe');
     expect($response->headers->getCookies())->toBe([]);
-})->with(['/', '/manage', '/s', '/compare', '/administrator']);
+})->with(['/', '/private-manage', '/share', '/manage', '/s', '/compare', '/contact', '/administrator']);
 
 it('gives 404 before the first build', function (): void {
     config(['ourkinks.spa_page' => '/does/not/exist']);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
-import { formatOwner } from '@/crypto/links'
+import { formatOwner, LINK_PATHS } from '@/crypto/links'
 import { HEALTH_OPTIONS } from '@/domain/health'
 import { pruneProfile, SECTION_IDS, type SectionId } from '@/domain/profile'
 import { ROLE_HELP, SECTION_INFO } from '@/domain/sections'
@@ -57,7 +57,7 @@ async function save() {
     message.value = 'Saved.'
     if (first) {
       go('links')
-      await router.replace({ path: '/manage', hash: `#${formatOwner(editor.link!)}` })
+      await router.replace({ path: LINK_PATHS.owner, hash: `#${formatOwner(editor.link!)}` })
     }
   } catch (error) {
     message.value = `Not saved. ${errorText(error)}`
@@ -70,7 +70,7 @@ const warn = (event: BeforeUnloadEvent) => {
 onMounted(() => window.addEventListener('beforeunload', warn))
 onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
 onBeforeRouteLeave((to) => {
-  if (to.path === '/manage' || !editor.dirty) return true
+  if (to.path === LINK_PATHS.owner || !editor.dirty) return true
   return confirm('You have changes that are not saved. Leave this page?')
 })
 

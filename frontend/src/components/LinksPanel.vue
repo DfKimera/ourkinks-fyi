@@ -110,13 +110,21 @@ const removeProfile = () => {
         }}”.
       </p>
     </div>
-    <section class="stack">
-      <h2>Your management link</h2>
+    <section class="panel stack private-link">
+      <h2><span class="icon" aria-hidden="true">🔒</span>Your management link</h2>
+      <p class="link-tag">Only for you. Do not send it.</p>
       <p>
         <strong>Save this link in your password manager now.</strong> It is the only way to open and
         change your profile. Nobody can recover it, and anyone who has it has full control.
       </p>
       <CopyField label="Management link" :value="manageUrl" />
+      <p>
+        Or drag this link to your bookmarks bar:
+        <a :href="manageUrl">Manage {{ editor.alias }} (private)</a>
+      </p>
+      <p class="muted small">
+        If your browser copies your bookmarks to other devices, those devices also get the link.
+      </p>
       <details class="panel">
         <summary>Copy a note with your links for your password manager</summary>
         <CopyField label="Note" :value="template" multiline />
@@ -141,7 +149,8 @@ const removeProfile = () => {
         Make a link for each person. You can then remove one link and keep the others.
       </p>
       <article v-for="share in editor.shares" :key="share.salt" class="panel stack share">
-        <h3>{{ share.label }}</h3>
+        <h3><span class="icon" aria-hidden="true">📤</span>{{ share.label }}</h3>
+        <p class="link-tag">Send this one to other people.</p>
         <CopyField label="Share link" :value="urls[share.salt] ?? ''" />
         <details>
           <summary>Shows {{ share.sections.length }} of {{ options.length }} sections</summary>

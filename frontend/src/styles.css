@@ -551,7 +551,7 @@ legend small {
 .full-head,
 .full-row {
   display: grid;
-  grid-template-columns: minmax(8.5rem, 1fr) repeat(4, 3.3rem) 6.4rem 5.6rem 6.4rem 5.4rem;
+  grid-template-columns: minmax(8rem, 1fr) repeat(4, 3.3rem) 6.2rem 5.6rem 7.4rem 5.2rem;
   gap: 0.4rem;
   align-items: center;
   padding: 0.35rem 0.5rem 0.35rem 0.6rem;
@@ -1057,6 +1057,20 @@ main > .locked {
 }
 .dialog::backdrop {
   background: rgb(20 8 28 / 0.65);
+}
+.private-link {
+  background: color-mix(in srgb, var(--rose) 8%, var(--surface));
+  border: 2px solid var(--rose);
+}
+.private-link .link-tag {
+  color: var(--rose);
+}
+.panel.share {
+  border: 2px solid var(--teal);
+}
+.link-tag {
+  color: var(--teal);
+  font-weight: 700;
 }
 .link-choices {
   display: grid;
@@ -1824,7 +1838,10 @@ main > .locked {
   .fact small {
     display: block;
   }
-  .cell small {
+  .cell small,
+  .cell.one small,
+  .cell.worn small {
+    font-size: inherit;
     text-align: center;
   }
 }

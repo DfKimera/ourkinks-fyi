@@ -16,6 +16,9 @@ const saved = useSaved()
 const route = useRoute()
 useCatalogue().refresh()
 
+/** These pages have no adult content and no profiles. */
+const OPEN_PAGES = ['/about', '/contact']
+
 /** The user closed the dialog without a choice. The next visit asks again. */
 const later = ref(false)
 /** The question has a meaning only after the user starts or opens a profile. */
@@ -29,7 +32,7 @@ const askToSave = computed(
       saved.mode === 'undecided' &&
       !later.value &&
       hasProfile.value &&
-      route.path !== '/about'),
+      !OPEN_PAGES.includes(route.path)),
 )
 function closeDialog() {
   later.value = true
@@ -65,7 +68,7 @@ function closeDialog() {
       </summary>
       <UnlockForm />
     </details>
-    <div v-if="!device.adult && $route.path !== '/about'" class="panel narrow stack gate">
+    <div v-if="!device.adult && !OPEN_PAGES.includes($route.path)" class="panel narrow stack gate">
       <h1>This site is for adults</h1>
       <p>
         It has explicit words about sex and kink. You must be 18 or older, and an adult where you
@@ -91,6 +94,7 @@ function closeDialog() {
         >Copyleft (c) CC0/Public Domain</a
       >
       - <RouterLink to="/about">Privacy Policy</RouterLink> -
+      <RouterLink to="/contact">Contact</RouterLink> -
       <a :href="disclaimer" target="_blank" rel="noopener noreferrer">AI usage disclaimer</a>
     </p>
   </footer>

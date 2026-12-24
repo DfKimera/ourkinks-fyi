@@ -8,7 +8,7 @@ import PasswordPrompt from '@/components/PasswordPrompt.vue'
 import ProfileSummary from '@/components/ProfileSummary.vue'
 import ProfileTag from '@/components/ProfileTag.vue'
 import { errorText } from '@/components/text'
-import { formatShare, parseShare } from '@/crypto/links'
+import { formatShare, LINK_PATHS, parseShare } from '@/crypto/links'
 import { profileIdsOf } from '@/domain/saved'
 import { useSaved } from '@/stores/saved'
 
@@ -58,7 +58,7 @@ function mark(next: string[]) {
 watch(
   () => route.hash,
   () => {
-    if (route.path !== '/s') return
+    if (route.path !== LINK_PATHS.share) return
     view.value = lost.value = null
     askPassword.value = false
     open(null)

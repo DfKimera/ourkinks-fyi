@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api, type OwnerResponse } from '@/api/client'
-import { formatOwner, formatShare, type OwnerLink } from '@/crypto/links'
+import { formatOwner, formatShare, LINK_PATHS, type OwnerLink } from '@/crypto/links'
 import {
   accessTokenHash,
   newOwnerLink,
@@ -140,9 +140,9 @@ export const useEditor = defineStore('editor', () => {
     reset()
   }
 
-  const manageUrl = () => `${location.origin}/manage#${formatOwner(link.value!)}`
+  const manageUrl = () => `${location.origin}${LINK_PATHS.owner}#${formatOwner(link.value!)}`
   const shareUrl = async (salt: string) =>
-    `${location.origin}/s#${formatShare(await shareLinkFor(link.value!, salt))}`
+    `${location.origin}${LINK_PATHS.share}#${formatShare(await shareLinkFor(link.value!, salt))}`
 
   async function encryptedFile(): Promise<EncryptedFile> {
     const owner = link.value!

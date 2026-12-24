@@ -39,10 +39,23 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
   await expect(other.locator('#group-conflict')).toContainText('Tickling')
   await expect(other.locator('#group-strong')).toContainText('Blindfolds')
 
-  // The management link opens the profile again.
+  // The management link opens the profile again. The user can drag it to the bookmarks.
+  await expect(other.getByText('Only for you. Do not send it.')).toHaveCount(0)
   const again = await context.newPage()
   await again.goto(manage)
   await expect(again.getByLabel('Alias')).toHaveValue('Fox')
+  await step(again, 'Links and files')
+  const bookmark = again.getByRole('link', { name: 'Manage Fox (private)' })
+  await expect(bookmark).toHaveAttribute('href', manage)
+  // The old paths still work.
+  await again.goto('/contact')
+  await again.goto(manage.replace('/private-manage', '/manage'))
+  await expect(again.getByLabel('Alias')).toHaveValue('Fox')
+  expect(again.url()).toBe(manage)
+  await other.goto('/contact')
+  await other.goto(shareA.replace('/share', '/s'))
+  await expect(other.getByRole('heading', { name: 'Fox' })).toBeVisible()
+  expect(other.url()).toBe(shareA)
 
   // A removed link stops.
   await step(again, 'Links and files')
@@ -635,7 +648,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.goto(share)
     await expect(page.getByRole('region', { name: 'Dominance' })).toBeVisible()
     await check(page, 'profile')
-    for (const path of ['/', '/compare', '/about', '/open']) {
+    for (const path of ['/', '/compare', '/about', '/contact', '/open']) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await check(page, path)

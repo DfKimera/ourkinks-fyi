@@ -78,7 +78,7 @@ export async function rate(
 export async function saveNew(page: Page) {
   await page.getByRole('button', { name: 'Save and get my links' }).click()
   await expect(page.getByRole('heading', { name: 'Your management link' })).toBeVisible()
-  await expect(page).toHaveURL(/\/manage#1\./)
+  await expect(page).toHaveURL(/\/private-manage#1\./)
   return page.getByRole('textbox', { name: 'Management link', exact: true }).inputValue()
 }
 
@@ -87,6 +87,6 @@ export async function makeShare(page: Page, name: string) {
   await page.getByRole('button', { name: 'Make link' }).click()
   const card = page.getByRole('article').filter({ hasText: name })
   const field = card.getByRole('textbox', { name: 'Share link' })
-  await expect(field).toHaveValue(/\/s#1\./)
+  await expect(field).toHaveValue(/\/share#1\./)
   return field.inputValue()
 }
