@@ -1625,6 +1625,9 @@ main > .locked {
   .reader .body-view {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
+  .reader .body-legend {
+    align-content: start;
+  }
   .reader .body-view > .quote {
     grid-column: 1 / -1;
   }

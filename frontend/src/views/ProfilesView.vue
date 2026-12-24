@@ -32,8 +32,8 @@ const saved = useSaved()
         do not need the link again.
       </p>
       <p v-else>
-        This browser does not save what you open. If you let it save, you can find your profiles
-        here without the links.
+        If you let this browser save what you open, you can find your profiles here without the
+        links.
       </p>
     </div>
 
