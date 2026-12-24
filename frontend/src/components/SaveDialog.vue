@@ -58,8 +58,8 @@ function decline() {
         </li>
         <li>The list stays in this browser. We do not get it.</li>
         <li>
-          If you clear your browser data, the list is gone. Always keep another copy of your
-          management link.
+          If you clear your browser data, the list is gone. Always save your management link in a
+          password manager too.
         </li>
       </ul>
       <p v-if="saved.oldItems.length" class="warning">
@@ -83,8 +83,9 @@ function decline() {
           />
         </label>
         <p class="muted small">
-          The password encrypts the list. You enter it each time you open the site. Nobody can
-          recover it. It does not replace the password of a profile.
+          The password encrypts the list. You enter it each time you open the site. Save it in your
+          password manager, because nobody can recover it. It does not replace the password of a
+          profile.
         </p>
       </template>
       <p v-if="message" role="alert" class="warning">{{ message }}</p>

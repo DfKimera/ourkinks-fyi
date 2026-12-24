@@ -20,7 +20,8 @@
     </p>
     <h2>What we cannot do</h2>
     <p>
-      We cannot recover a lost management link or its password. Save the link in a password manager.
+      We cannot recover a lost link or password. We recommend a password manager: save your
+      management link and your passwords there. It can also make strong passwords for you.
     </p>
     <p>
       If you remove a share link, it stops at once. But we cannot take back what a person already

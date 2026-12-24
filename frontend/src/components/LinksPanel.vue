@@ -31,7 +31,7 @@ const template = computed(() => {
   return [
     `OurKinks.fyi profile: ${editor.alias}`,
     '',
-    'Management link. Keep it private. It cannot be recovered:',
+    'Management link. Keep it private, for example in a password manager. It cannot be recovered:',
     manageUrl.value,
     ...(share
       ? [
@@ -99,12 +99,12 @@ const removeProfile = () => {
     <section class="stack">
       <h2>Your management link</h2>
       <p>
-        <strong>Save this link now.</strong> It is the only way to open and change your profile.
-        Nobody can recover it, and anyone who has it has full control.
+        <strong>Save this link in your password manager now.</strong> It is the only way to open and
+        change your profile. Nobody can recover it, and anyone who has it has full control.
       </p>
       <CopyField label="Management link" :value="manageUrl" />
       <details class="panel">
-        <summary>Copy a note with your links</summary>
+        <summary>Copy a note with your links for your password manager</summary>
         <CopyField label="Note" :value="template" multiline />
       </details>
       <p v-if="isSaved">This profile is in the saved list of this browser.</p>
@@ -115,7 +115,10 @@ const removeProfile = () => {
         </button>
       </p>
       <PasswordSetting :active="editor.hasPassword" what="the management link" />
-      <p class="muted small">If you forget this password, nobody can recover it.</p>
+      <p class="muted small">
+        Let your password manager make and save this password, together with the link. If you lose
+        it, nobody can recover it.
+      </p>
     </section>
 
     <section class="stack">

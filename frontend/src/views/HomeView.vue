@@ -76,8 +76,8 @@ const example = [
       <div>
         <h2>No account</h2>
         <p>
-          There is no email and no sign-up. Your link opens your profile. Keep it safe, because we
-          cannot recover it.
+          There is no email and no sign-up. Your link opens your profile. Save it in a password
+          manager, because we cannot recover it.
         </p>
       </div>
       <div>
