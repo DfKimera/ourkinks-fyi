@@ -34,6 +34,7 @@ This document describes schema version 1. The code is in `frontend/src/domain/`.
 | `safety` | `checks` (IDs from `domain/health.ts`), `stiTesting` (text), `text` |
 | `medical` | `checks` (IDs from `domain/health.ts`), `text` |
 | `aftercare`, `triggers` | `text` |
+| `socials` | `fetlife`, `bluesky`, `barq`, `telegram`, `signal`, `discord`, `website` (text). A comparison does not show them. |
 
 Presentation numbers go from 0 (hyper masculine) to 100 (hyper feminine). 50 is androgynous. An empty `appliesTo` list means all presentations.
 

@@ -16,6 +16,7 @@ import LinksPanel from './LinksPanel.vue'
 import PointsInput from './PointsInput.vue'
 import RangesInput from './RangesInput.vue'
 import RoleInput from './RoleInput.vue'
+import SocialsInput from './SocialsInput.vue'
 import { errorText } from './text'
 
 type Step = SectionId | 'links'
@@ -203,6 +204,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
         :label="SECTION_INFO[step as SectionId].label"
         :rows="10"
       />
+      <SocialsInput v-else-if="step === 'socials'" :section="editor.section('socials')" />
       <LinksPanel v-else-if="editor.link" />
       <p v-else>Save your profile first. You then get your management link here.</p>
 

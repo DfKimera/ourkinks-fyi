@@ -8,6 +8,7 @@ import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
 import DetailsView from './DetailsView.vue'
 import GenitalsView from './GenitalsView.vue'
+import SocialsView from './SocialsView.vue'
 import SpectrumScale from './SpectrumScale.vue'
 import { labelsOf } from './text'
 
@@ -87,6 +88,7 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
           </div>
         </details>
       </template>
+      <SocialsView v-else-if="id === 'socials'" :section="s.socials!" />
       <DetailsView v-else :id="id" :section="s[id]!" />
       <p v-if="comments(id) && id !== 'touchMap' && id !== 'painMap'" class="notes">
         {{ comments(id) }}

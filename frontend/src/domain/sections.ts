@@ -53,10 +53,14 @@ export const SECTION_INFO: Record<SectionId, { label: string; hint: string }> = 
     label: 'Triggers',
     hint: 'Words, actions or situations that partners should avoid. You do not need to explain why.',
   },
+  socials: {
+    label: 'Socials',
+    hint: 'Where people can find you or talk to you. Fill in only what you want to share.',
+  },
 }
 
 /** New share links hide these sections until the owner selects them. */
-export const PRIVATE_SECTIONS: SectionId[] = ['genitals', 'medical', 'triggers']
+export const PRIVATE_SECTIONS: SectionId[] = ['genitals', 'medical', 'triggers', 'socials']
 
 /** If one of these sections is hidden or has no answers, other people do not see that it exists. */
 export const DISCREET_SECTIONS: SectionId[] = ['genitals']

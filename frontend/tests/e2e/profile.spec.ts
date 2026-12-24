@@ -276,15 +276,17 @@ test('shows safety and medical answers to other people', async ({ page, context 
   await step(page, 'Medical')
   await page.getByLabel('I have a latex allergy').check()
   await page.getByRole('textbox', { name: 'Other details' }).fill('I have an inhaler')
+  await step(page, 'Socials')
+  await page.getByLabel('Telegram').fill('@fox')
+  await page.getByLabel('Personal website').fill('fox.example')
   await step(page, 'Touch map')
   await page.locator('.figure-front [data-segment=throat]').click()
   await page.locator('.figure-back [data-segment=neck]').click()
   await saveNew(page)
-  await page
-    .getByRole('group', { name: 'Sections in this link' })
-    .last()
-    .getByLabel('Medical')
-    .check()
+  const sections = page.getByRole('group', { name: 'Sections in this link' }).last()
+  await expect(sections.getByLabel('Socials')).not.toBeChecked()
+  await sections.getByLabel('Medical').check()
+  await sections.getByLabel('Socials').check()
   const share = await makeShare(page, 'Sam')
 
   const other = await context.newPage()
@@ -296,6 +298,11 @@ test('shows safety and medical answers to other people', async ({ page, context 
   const medical = other.getByRole('region', { name: 'Medical' })
   await expect(medical).toContainText('Has a latex allergy')
   await expect(medical).toContainText('I have an inhaler')
+  await expect(other.getByRole('region', { name: 'Socials' })).toContainText('Telegram: @fox')
+  await expect(other.getByRole('link', { name: 'fox.example' })).toHaveAttribute(
+    'href',
+    'https://fox.example/',
+  )
   await expect(other.getByText('Throat, Neck', { exact: false }).first()).toBeVisible()
 
   const key = share.split('#')[1]

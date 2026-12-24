@@ -50,6 +50,16 @@ const genital = z
 const genitals = z.looseObject({
   parts: z.looseObject({ penis: genital, vagina: genital, anus: genital }).optional(),
 })
+const handle = z.string().optional()
+const socials = z.looseObject({
+  fetlife: handle,
+  bluesky: handle,
+  barq: handle,
+  telegram: handle,
+  signal: handle,
+  discord: handle,
+  website: handle,
+})
 
 export const sectionSchemas = {
   identity: z.looseObject({
@@ -76,6 +86,7 @@ export const sectionSchemas = {
   aftercare: text,
   medical: health,
   triggers: text,
+  socials,
 } as const
 
 export type SectionId = keyof typeof sectionSchemas
@@ -94,6 +105,7 @@ export type Range = z.infer<typeof range>
 export type Stroke = z.infer<typeof stroke>
 export type BodyMap = z.infer<typeof bodyMap>
 export type RoleSection = z.infer<typeof roles>
+export type Socials = z.infer<typeof socials>
 export type Genitals = z.infer<typeof genitals>
 
 export function emptyProfile(): Profile {
