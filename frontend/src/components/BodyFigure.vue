@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { BODY_SEGMENTS, type BodyLevel, type BodyView, type SegmentId } from '@/domain/body'
 import type { BodyMap, Stroke } from '@/domain/profile'
-import { NECK, SHAPES, VIEW_SIZE } from './bodyShapes'
+import { SHAPES, VIEW_SIZE } from './bodyShapes'
 
 export type BodyTool = 'fill' | 'draw' | 'erase'
 
@@ -107,7 +107,6 @@ function up() {
       @pointerup="up"
       @pointercancel="up"
     >
-      <path v-if="view !== 'soles'" :d="NECK" class="neck" />
       <g
         v-for="shape in SHAPES[view]"
         :key="shape.segment"

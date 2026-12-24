@@ -38,6 +38,7 @@ export const SHAPES: Record<BodyView, Shape[]> = {
     { segment: 'cheeks', mirror: true, path: 'M78 39H92L90 53L83 55C80 51 78 45 78 39Z' },
     { segment: 'nose', path: 'M94 39H106L108 53H92Z' },
     { segment: 'mouth', path: 'M84 57L91 55H109L116 57C111 67 105 70 100 70C95 70 89 67 84 57Z' },
+    { segment: 'throat', path: 'M86 64C91 70 95 72 100 72C105 72 109 70 114 64V80H86Z' },
     { segment: 'chest', path: 'M65 84C80 80 120 80 135 84L134 126H66Z' },
     { segment: 'sides', mirror: true, path: 'M66 128H77V176H67C70 160 69 144 66 128Z' },
     { segment: 'stomach', path: 'M79 128H121V176H79Z' },
@@ -48,6 +49,7 @@ export const SHAPES: Record<BodyView, Shape[]> = {
   ],
   back: [
     { segment: 'hair', path: 'M77 34C74 0 126 0 123 34C123 54 112 68 100 68C88 68 77 54 77 34Z' },
+    { segment: 'neck', path: 'M86 64C91 69 95 70 100 70C105 70 109 69 114 64V80H86Z' },
     { segment: 'upper-back', path: 'M65 84C80 80 120 80 135 84L134 130H66Z' },
     { segment: 'sides', mirror: true, path: 'M66 132H77V176H67C70 160 69 146 66 132Z' },
     { segment: 'lower-back', path: 'M79 132H121V176H79Z' },
@@ -63,4 +65,3 @@ export const SHAPES: Record<BodyView, Shape[]> = {
     },
   ],
 }
-export const NECK = 'M91 68V80H109V68Z'

@@ -10,6 +10,8 @@ export const BODY_SEGMENTS = [
   { id: 'cheeks', label: 'Cheeks', group: 'Head' },
   { id: 'nose', label: 'Nose', group: 'Head' },
   { id: 'mouth', label: 'Mouth', group: 'Head' },
+  { id: 'throat', label: 'Throat', group: 'Head' },
+  { id: 'neck', label: 'Neck', group: 'Head' },
   { id: 'chest', label: 'Chest', group: 'Torso' },
   { id: 'stomach', label: 'Stomach', group: 'Torso' },
   { id: 'sides', label: 'Sides', group: 'Torso' },
