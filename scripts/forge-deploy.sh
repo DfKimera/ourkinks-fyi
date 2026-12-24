@@ -8,6 +8,7 @@ COMPOSER="${FORGE_COMPOSER:-composer}"
 
 # Laravel reads backend/.env. Forge can put the file in a different directory.
 env_files=(backend/.env .env)
+site_root=""
 case "$PWD" in
   */releases/*)
     # With zero-downtime deployments, the shared files are in the site directory.
@@ -40,8 +41,25 @@ if [ ! -f backend/.env ]; then
 fi
 echo "Environment file: $env_file"
 
+# With zero-downtime deployments, all releases use the storage directory of the site.
+# Forge can link it in the root of the release, but Laravel is in backend/.
+if [ -n "$site_root" ] && { [ ! -L backend/storage ] || [ ! -d backend/storage ]; }; then
+  shared_storage="$site_root/storage"
+  if [ -L storage ] && [ -d storage ]; then
+    shared_storage="$(readlink -f storage)"
+  fi
+  mkdir -p "$shared_storage"
+  # Keep the files that a release already has, such as logs.
+  if [ -d backend/storage ]; then
+    cp -Ru backend/storage/. "$shared_storage/"
+  fi
+  rm -rf backend/storage
+  ln -s "$shared_storage" backend/storage
+fi
+
 # A new shared storage directory is empty, but Laravel needs these directories.
-mkdir -p backend/storage/logs backend/storage/framework/{cache/data,sessions,views}
+mkdir -p backend/storage/{app/{private,public},logs} backend/storage/framework/{cache/data,sessions,views}
+echo "Storage directory: $(readlink -f backend/storage)"
 
 # FORGE_COMPOSER can contain a command with arguments.
 (cd backend && $COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader)
@@ -49,6 +67,7 @@ mkdir -p backend/storage/logs backend/storage/framework/{cache/data,sessions,vie
 ./scripts/build.sh
 
 cd backend
+$PHP artisan storage:link --force
 $PHP artisan migrate --force
 $PHP artisan db:seed --force
 $PHP artisan optimize

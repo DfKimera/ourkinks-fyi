@@ -64,7 +64,11 @@ bash scripts/forge-deploy.sh
 ( flock -w 10 9 || exit 1; sudo -S service $FORGE_PHP_FPM reload ) 9>/tmp/fpmlock
 ```
 
-Laravel reads `backend/.env`. The script looks for `.env` in the checkout and, with zero-downtime deployments, in the site directory. It then links the file to `backend/.env`. If it finds no file, it shows the paths that it looked at. Sessions and the cache are in the database, so `storage` does not need to be a shared path. If you want to keep the logs, add `backend/storage/logs` as a shared path.
+Laravel reads `backend/.env`. The script looks for `.env` in the checkout and, with zero-downtime deployments, in the site directory. It then links the file to `backend/.env`. If it finds no file, it shows the paths that it looked at.
+
+With zero-downtime deployments, the script links `backend/storage` to the `storage` directory of the site. All releases then use the same logs and files. Do not add a shared path for `backend/storage` in Forge. The script also links `backend/public/storage` to `storage/app/public`. Files in that directory are public.
+
+The script caches the environment. If you change `.env`, deploy again.
 
 ## First deployment
 
