@@ -15,14 +15,14 @@ export const ORIGIN_LABELS: Record<
   (typeof GENITAL_ORIGINS)[number],
   { form: string; view: string }
 > = {
-  born: { form: 'and I was born with it', view: 'born with it' },
-  surgery: { form: 'and I had surgery to get it', view: 'had surgery to get it' },
+  born: { form: 'I was born with it', view: 'born with it' },
+  surgery: { form: 'I had surgery to get it', view: 'had surgery to get it' },
 }
 export const COMFORT_LABELS: Record<
   (typeof GENITAL_COMFORTS)[number],
   { form: string; view: string }
 > = {
-  comfortable: { form: 'and I’m comfortable using it', view: 'comfortable using it' },
-  uncomfortable: { form: 'and I’m not comfortable using it', view: 'not comfortable using it' },
-  unsure: { form: 'and I’m unsure about it', view: 'unsure about it' },
+  comfortable: { form: 'I’m comfortable using it', view: 'comfortable using it' },
+  uncomfortable: { form: 'I’m not comfortable using it', view: 'not comfortable using it' },
+  unsure: { form: 'I’m unsure about it', view: 'unsure about it' },
 }
