@@ -5,13 +5,16 @@ import { useCatalogue } from '@/stores/catalogue'
 import ChoiceInput from './ChoiceInput.vue'
 import NotesInput from './NotesInput.vue'
 import KinkInfo from './KinkInfo.vue'
+import KinkPreview from './KinkPreview.vue'
 import ScaleInput from './ScaleInput.vue'
+import { SIDE_NAMES } from './sides'
 import { useKinkAnswer } from './useKinkAnswer'
 
 const props = defineProps<{ kink: Kink; category: string }>()
 const store = useCatalogue()
 const answer = useKinkAnswer(() => props.kink)
-const { answered, interestGiving, interestReceiving, experience, willingness } = answer
+const names = computed(() => SIDE_NAMES[props.kink.sides].form)
+const { answered, interest, interestGiving, interestReceiving, experience, willingness } = answer
 const { variants, presentations, notes, clear } = answer
 
 const single = (source: WritableComputedRef<string | undefined>) =>
@@ -39,6 +42,7 @@ const position = single(answer.position as WritableComputedRef<string | undefine
       <button v-if="answered" type="button" class="link" @click="clear">Remove my answer</button>
       <span v-else class="muted small">Not answered</span>
     </header>
+    <KinkPreview :kink="kink" />
     <ChoiceInput
       v-if="kink.variants.length"
       v-model="variants"
@@ -47,14 +51,23 @@ const position = single(answer.position as WritableComputedRef<string | undefine
     />
     <div class="scales">
       <ScaleInput
-        v-model="interestGiving"
-        legend="Interest in giving"
+        v-if="kink.sides === 'one'"
+        v-model="interest"
+        legend="Interest"
         :steps="store.parameters.scales.interest"
         allow-na
       />
       <ScaleInput
+        v-if="kink.sides !== 'one'"
+        v-model="interestGiving"
+        :legend="names.question[0]"
+        :steps="store.parameters.scales.interest"
+        allow-na
+      />
+      <ScaleInput
+        v-if="kink.sides !== 'one'"
         v-model="interestReceiving"
-        legend="Interest in receiving"
+        :legend="names.question[1]"
         :steps="store.parameters.scales.interest"
         allow-na
       />

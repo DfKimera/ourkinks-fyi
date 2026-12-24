@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Range } from '@/domain/profile'
 import SpectrumScale from './SpectrumScale.vue'
-import { describePoint, LAST_STOP, pointOf, stopOf } from '@/domain/spectrum'
+import { describePoint, describeRange, LAST_STOP, pointOf, stopOf } from '@/domain/spectrum'
 
 const props = defineProps<{ legend: string; tone: string }>()
 const model = defineModel<Range[] | undefined>()
@@ -45,9 +45,7 @@ const name = (i: number, side: string) => `${props.legend}, range ${i + 1}, ${si
         :aria-valuetext="describePoint(range.to)"
         @input="set(i, 'to', $event)"
       />
-      <span class="slider-text"
-        >{{ describePoint(range.from) }} to {{ describePoint(range.to).toLowerCase() }}</span
-      >
+      <span class="slider-text">{{ describeRange(range) }}</span>
       <button type="button" class="link" @click="remove(i)">Remove</button>
     </div>
     <button

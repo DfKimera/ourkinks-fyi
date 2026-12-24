@@ -8,6 +8,7 @@ import BookmarkIcon from './BookmarkIcon.vue'
 import KinkAnswerRow from './KinkAnswerRow.vue'
 import KinkSections from './KinkSections.vue'
 import ScaleHelp from './ScaleHelp.vue'
+import ListDensity from './ListDensity.vue'
 import SectionSelect from './SectionSelect.vue'
 
 /** The kinks of a profile that you read. It looks like the full list of the editor. */
@@ -89,6 +90,7 @@ function reset() {
       </label>
       <SectionSelect v-model="place" :sections="all" />
     </div>
+    <ListDensity />
     <p class="mark-hint">
       <BookmarkIcon />
       <span

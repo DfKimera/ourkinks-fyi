@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { BODY_LEVELS } from './body'
 
+export const KINK_SIDES = ['both', 'worn', 'one'] as const
+export type KinkSides = (typeof KINK_SIDES)[number]
+
 const image = z.looseObject({
   /** A path on this site. The application does not load images from other sites. */
   src: z.string().regex(/^\/kinks\/[a-z0-9-]+\.webp$/),
@@ -32,6 +35,8 @@ export const catalogueSchema = z.looseObject({
           group: z.string().nullable().default(null),
           explanation: z.string().nullable().default(null),
           hasPosition: z.boolean().default(true),
+          /** `one`: no sides. `worn`: on the user or on a partner. A later value is `both`. */
+          sides: z.enum(KINK_SIDES).catch('both'),
           variants: z.array(option).default([]),
           image: image.nullable().default(null),
         }),
@@ -113,6 +118,7 @@ export const unknownKink = (id: string, label: string): Kink => ({
   group: null,
   explanation: null,
   hasPosition: true,
+  sides: 'both',
   variants: [],
   image: null,
 })

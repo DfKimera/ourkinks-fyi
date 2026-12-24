@@ -9,8 +9,9 @@ const store = useCatalogue()
     <summary>What do the numbers mean?</summary>
     <p>
       <strong>Giving</strong> means that you do it to or for another person.
-      <strong>Receiving</strong> means that another person does it to you. If a kink has no clear
-      sides, use the same number for both.
+      <strong>Receiving</strong> means that another person does it to you. A kink without sides has
+      one number. For things that a person wears, the two numbers are for you (<strong>On me</strong
+      >) and for a partner.
     </p>
     <div class="scale-help">
       <div

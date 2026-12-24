@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Range } from '@/domain/profile'
-import { describePoint, NAME_BORDERS } from '@/domain/spectrum'
+import { describePoint, describeRange, NAME_BORDERS } from '@/domain/spectrum'
 
 export interface Mark {
   label?: string
@@ -11,10 +11,7 @@ export interface Mark {
 defineProps<{ marks: Mark[] }>()
 const width = (range: Range) => `${Math.max(1, Math.abs(range.to - range.from))}%`
 const describe = ({ points = [], ranges = [] }: Mark) =>
-  [
-    ...points.map(describePoint),
-    ...ranges.map(({ from, to }) => `${describePoint(from)} to ${describePoint(to).toLowerCase()}`),
-  ].join(', ')
+  [...points.map(describePoint), ...ranges.map(describeRange)].join(', ')
 </script>
 
 <template>

@@ -6,6 +6,7 @@ import { useCatalogue } from '@/stores/catalogue'
 import BookmarkIcon from './BookmarkIcon.vue'
 import CopyField from './CopyField.vue'
 import KinkInfo from './KinkInfo.vue'
+import { interestsOf } from './sides'
 import { labelsOf } from './text'
 
 /** The kinks that the reader marked in a profile, to talk about later. */
@@ -16,11 +17,10 @@ const store = useCatalogue()
 function describe(kink: Kink, answer: KinkAnswer) {
   const { limits, kinkPositions, presentations } = store.parameters
   const scales = [
-    ['Giving', answer.interestGiving],
-    ['Receiving', answer.interestReceiving],
-    ['Willing', answer.willingness],
-    ['Experience', answer.experience],
-  ] as const
+    ...interestsOf(kink.sides, answer).map(({ long, value }) => [long, value] as const),
+    ['Willing', answer.willingness] as const,
+    ['Experience', answer.experience] as const,
+  ]
   const partners = labelsOf(presentations, answer.presentations)
   const types = labelsOf(kink.variants, answer.variants)
   return [

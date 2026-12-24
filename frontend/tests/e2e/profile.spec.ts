@@ -377,6 +377,45 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   await expect(points).toContainText('It goes away when you close this page.')
 })
 
+test('uses the correct numbers for each kink, and shows details', async ({ page, context }) => {
+  await enter(page, '/new')
+  await step(page, 'Kinks')
+  const row = (name: string) => page.getByRole('listitem', { name, exact: true })
+  await row('Kissing').getByRole('slider', { name: 'Interest, Kissing' }).press('4')
+  await expect(row('Kissing').getByRole('slider', { name: /^(Giving|Receiving)/ })).toHaveCount(0)
+  await row('Latex').getByRole('slider', { name: 'On me, Latex' }).press('5')
+  await row('Latex').getByRole('slider', { name: 'On a partner, Latex' }).press('2')
+
+  // The detailed list has the explanation and a photo. The browser remembers the choice.
+  const photo = row('Latex').getByRole('img')
+  await expect(photo).toHaveCount(0)
+  await page.getByText('Detailed', { exact: true }).click()
+  await expect(row('Kissing')).toContainText('Kissing on the mouth or body.')
+  await photo.scrollIntoViewIfNeeded()
+  await expect
+    .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0)
+  await page.getByLabel('Category').selectOption('fetish/Clothing and materials')
+  await check(page, 'detailed list')
+  await page.getByText('One by one', { exact: true }).click()
+  await expect(
+    page
+      .getByRole('article', { name: 'Kissing' })
+      .getByRole('group', { name: 'Interest', exact: true }),
+  ).toBeVisible()
+
+  await saveNew(page)
+  const other = await context.newPage()
+  await other.goto(await makeShare(page, 'Sam'))
+  const read = (name: string) => other.getByRole('listitem', { name, exact: true })
+  await expect(read('Kissing')).toContainText('Kissing on the mouth or body.')
+  await expect(read('Kissing').locator('.cell')).toHaveCount(3)
+  await expect(read('Latex').locator('.cell').nth(0)).toContainText('Partner')
+  await expect(read('Latex').locator('.cell').nth(1)).toContainText('On them')
+  await other.getByText('Compact', { exact: true }).click()
+  await expect(read('Kissing')).not.toContainText('Kissing on the mouth or body.')
+})
+
 test('shows the words and names that the user wrote', async ({ page, context }) => {
   await enter(page, '/new')
   await page.getByLabel('Alias').fill('Fox')
@@ -415,7 +454,7 @@ test('shows the words and names that the user wrote', async ({ page, context }) 
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible()
   await other.reload()
-  await expect(about.getByText('Feminine', { exact: true })).toBeVisible()
+  await expect(about.getByRole('listitem').filter({ hasText: /^Feminine$/ })).toBeVisible()
   await expect(about.getByText(/Moon being|Vixen|Reynard/)).toHaveCount(0)
 })
 

@@ -7,12 +7,12 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['slug', 'category_id', 'label', 'description', 'aliases', 'position', 'archived_at', 'group', 'explanation', 'has_position', 'variants', 'image'])]
+#[Fillable(['slug', 'category_id', 'label', 'description', 'aliases', 'position', 'archived_at', 'group', 'explanation', 'has_position', 'sides', 'variants', 'image'])]
 class Kink extends Model
 {
     use Archivable;
 
-    protected $attributes = ['aliases' => '[]', 'variants' => '[]', 'has_position' => true];
+    protected $attributes = ['aliases' => '[]', 'variants' => '[]', 'has_position' => true, 'sides' => 'both'];
 
     /**
      * @return BelongsTo<Category, $this>

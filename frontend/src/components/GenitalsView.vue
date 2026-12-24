@@ -42,7 +42,7 @@ const partners = computed(() =>
       <dd><BadgeList v-if="part.badges.length" :badges="part.badges" /></dd>
     </div>
     <div v-if="partners.length">
-      <dt>Comfortable with a partner’s</dt>
+      <dt>A partner’s</dt>
       <dd><BadgeList :badges="partners" /></dd>
     </div>
   </dl>

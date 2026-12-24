@@ -5,16 +5,20 @@ import type { KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
 import BookmarkIcon from './BookmarkIcon.vue'
 import KinkInfo from './KinkInfo.vue'
+import { useDevice } from '@/stores/device'
+import KinkPreview from './KinkPreview.vue'
+import { interestsOf } from './sides'
 import { labelsOf } from './text'
 
 /** One answer in the list that other people see. The columns are the same as in the editor. */
 const props = defineProps<{ kink: Kink; answer: KinkAnswer; favorite: boolean; marked: boolean }>()
 defineEmits<{ mark: [] }>()
 const { parameters } = useCatalogue()
+const device = useDevice()
 
 const scales = computed(() => {
   const { interest, willingness, experience } = parameters.scales
-  const { answer } = props
+  const { answer, kink } = props
   const cell = (name: string, steps: ScaleStep[], value: number | 'na' | undefined) => {
     const step = steps.find((item) => item.value === value)
     return {
@@ -27,8 +31,7 @@ const scales = computed(() => {
     }
   }
   return [
-    cell('Giving', interest, answer.interestGiving),
-    cell('Receiving', interest, answer.interestReceiving),
+    ...interestsOf(kink.sides, answer).map(({ short, value }) => cell(short, interest, value)),
     cell('Willing', willingness, answer.willingness),
     cell('Experience', experience, answer.experience),
   ]
@@ -59,7 +62,13 @@ const variants = computed(() => labelsOf(props.kink.variants, props.answer.varia
       <small v-if="kink.description" class="muted">{{ kink.description }}</small>
       <small v-if="variants">Types: {{ variants }}</small>
     </div>
-    <span v-for="scale in scales" :key="scale.name" class="cell" :title="scale.title">
+    <span
+      v-for="(scale, i) in scales"
+      :key="scale.name"
+      class="cell"
+      :class="i < scales.length - 2 && kink.sides"
+      :title="scale.title"
+    >
       <small>{{ scale.name }}</small>
       <span
         class="number"
@@ -88,6 +97,7 @@ const variants = computed(() => labelsOf(props.kink.variants, props.answer.varia
       <small aria-hidden="true">Talk</small>
       <BookmarkIcon />
     </button>
+    <KinkPreview v-if="device.detailed" :kink="kink" />
     <p v-if="answer.notes" class="notes">{{ answer.notes }}</p>
   </li>
 </template>

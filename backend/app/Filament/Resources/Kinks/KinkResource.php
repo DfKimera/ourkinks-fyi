@@ -51,6 +51,16 @@ class KinkResource extends Resource
             Toggle::make('has_position')
                 ->label('Ask for a position')
                 ->default(true),
+            Select::make('sides')
+                ->label('Interest')
+                ->options([
+                    'both' => 'Two numbers: giving and receiving',
+                    'worn' => 'Two numbers: on me and on a partner',
+                    'one' => 'One number',
+                ])
+                ->default('both')
+                ->selectablePlaceholder(false)
+                ->required(),
             Repeater::make('variants')
                 ->label('Types')
                 ->helperText('The user can select one or more. Do not change or remove an ID after you publish it.')

@@ -16,6 +16,10 @@ export const pointOf = (stop: number) => Math.round((stop * 100) / LAST_STOP)
 export const stopOf = (point: number) => Math.round((point * LAST_STOP) / 100)
 export const describePoint = (point: number): string =>
   SPECTRUM_NAMES[Math.floor(stopOf(point) / PER_NAME)]!
+export function describeRange({ from, to }: { from: number; to: number }): string {
+  const [first, last] = [describePoint(from), describePoint(to)]
+  return first === last ? first : `${first} to ${last.toLowerCase()}`
+}
 /** The places between two names, as a percentage. */
 export const NAME_BORDERS = SPECTRUM_NAMES.slice(1).map(
   (_, i) => (((i + 1) * PER_NAME - 0.5) * 100) / LAST_STOP,

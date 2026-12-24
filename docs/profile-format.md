@@ -65,6 +65,8 @@ This section is discreet. A share view does not say that it is hidden. A compari
 | `variants`                            | IDs of the types that the user likes, if the kink has types                                                            |
 | `notes`                               | Text                                                                                                                   |
 
+A kink with `sides: "one"` in the catalogue has one interest. The editor writes it in the two fields. If an old answer has two numbers, the highest one counts. With `sides: "worn"`, giving means on a partner and receiving means on the user.
+
 A kink with `hasPosition: false` in the catalogue does not ask for a position. Views and comparisons ignore an old position for it.
 
 ### Body maps

@@ -684,6 +684,29 @@ legend small {
 .cell small {
   display: none;
 }
+/* The names of the columns are not correct for these rows. */
+.cell.one small,
+.cell.worn small {
+  display: block;
+  font-size: 0.72rem;
+  text-align: center;
+}
+.cell.one {
+  grid-column: span 2;
+}
+.kink-preview {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: start;
+  gap: 0.9rem;
+}
+.kink-preview img {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 0.35rem;
+  object-fit: cover;
+}
 .info-button {
   width: 1.5rem;
   height: 1.5rem;
@@ -1119,7 +1142,9 @@ main > .locked {
   background: var(--surface);
   opacity: 0.6;
 }
-.point-name {
+.field.point-name {
+  grid-template-columns: auto minmax(0, 20rem);
+  justify-content: start;
   grid-column: 1 / -1;
 }
 .point {
@@ -1767,6 +1792,9 @@ main > .locked {
   }
   .cell {
     grid-column: span 3;
+  }
+  .cell.one {
+    grid-column: span 6;
   }
   .full-row > .pick,
   .full-row > .dropdown,

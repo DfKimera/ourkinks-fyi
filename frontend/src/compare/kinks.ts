@@ -32,6 +32,13 @@ export function topInterest(answer: KinkAnswer): Level {
   return values.length ? Math.max(...values) : undefined
 }
 
+/** For a kink without sides, an old answer can have two numbers. The highest one counts. */
+export function withoutSides(answer: KinkAnswer): KinkAnswer {
+  if (!hasInterest(answer)) return answer
+  const interest = topInterest(answer) ?? 'na'
+  return { ...answer, interestGiving: interest, interestReceiving: interest }
+}
+
 /** Tells if the user said that the kink does not apply, and gave no number. */
 const doesNotApply = (answer: KinkAnswer) =>
   interests(answer).includes('na') && topInterest(answer) === undefined

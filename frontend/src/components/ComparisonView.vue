@@ -258,7 +258,11 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
               You both have the same position.
             </p>
             <p v-else-if="kink.sameSide" class="warning small">
-              You both like this, but on the same side: both to give, or both to receive.
+              {{
+                kinkOf(kink.id)?.sides === 'worn'
+                  ? 'You both like this, but you both want it on yourself, or both on the other person.'
+                  : 'You both like this, but on the same side: both to give, or both to receive.'
+              }}
             </p>
             <p v-if="kink.presentationFitsA === false" class="warning small">
               <ProfileTag v-bind="people.a" size="small" /> wants this with other gender
@@ -272,13 +276,13 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
               <AnswerView
                 class="side-a"
                 :answer="kink.a"
-                :variants="kinkOf(kink.id)?.variants"
+                :kink="kinkOf(kink.id)"
                 :owner="people.a"
               />
               <AnswerView
                 class="side-b"
                 :answer="kink.b"
-                :variants="kinkOf(kink.id)?.variants"
+                :kink="kinkOf(kink.id)"
                 :owner="people.b"
               />
             </div>
@@ -296,7 +300,7 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
           <AnswerView
             :class="`side-${kink.answeredBy}`"
             :answer="kink.answer"
-            :variants="kinkOf(kink.id)?.variants"
+            :kink="kinkOf(kink.id)"
             :owner="people[kink.answeredBy]"
           />
         </div>

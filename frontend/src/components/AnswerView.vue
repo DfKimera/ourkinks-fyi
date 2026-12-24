@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Option, ScaleStep } from '@/domain/catalogue'
+import type { Kink, ScaleStep } from '@/domain/catalogue'
 import type { KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
 import ProfileTag from './ProfileTag.vue'
+import { interestsOf } from './sides'
 import { labelsOf } from './text'
 
 const props = defineProps<{
   answer: KinkAnswer
-  variants?: Option[]
+  kink?: Kink
   owner?: { name: string; picture?: string; side?: 'a' | 'b' }
 }>()
 const { parameters } = useCatalogue()
@@ -20,15 +21,13 @@ interface ScaleRow {
   steps: ScaleStep[]
 }
 const scales = computed(() =>
-  (
-    [
-      ['Giving', 'interestGiving', 'interest'],
-      ['Receiving', 'interestReceiving', 'interest'],
-      ['Willingness', 'willingness', 'willingness'],
-      ['Experience', 'experience', 'experience'],
-    ] as const
-  ).flatMap(([name, field, scale]): ScaleRow[] => {
-    const value = props.answer[field]
+  [
+    ...interestsOf(props.kink?.sides ?? 'both', props.answer).map(
+      ({ long, value }) => [long, value, 'interest'] as const,
+    ),
+    ['Willingness', props.answer.willingness, 'willingness'] as const,
+    ['Experience', props.answer.experience, 'experience'] as const,
+  ].flatMap(([name, value, scale]): ScaleRow[] => {
     if (value === undefined) return []
     if (value === 'na') return [{ name, value: 'N/A', label: 'Does not apply', steps: [] }]
     const steps = parameters.scales[scale]
@@ -37,7 +36,7 @@ const scales = computed(() =>
 )
 const facts = computed(() => [
   ...(props.answer.variants?.length
-    ? [`Types: ${labelsOf(props.variants ?? [], props.answer.variants).join(', ')}`]
+    ? [`Types: ${labelsOf(props.kink?.variants ?? [], props.answer.variants).join(', ')}`]
     : []),
   ...labelsOf(parameters.kinkPositions, props.answer.position && [props.answer.position]).map(
     (label) => `Position: ${label}`,

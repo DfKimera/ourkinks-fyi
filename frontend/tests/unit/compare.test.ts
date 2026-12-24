@@ -136,6 +136,21 @@ it('ignores an old position if the kink has no position now', () => {
   expect(groups.strong.map((kink) => kink.id)).toEqual(['latex'])
 })
 
+it('uses the highest number for a kink without sides', () => {
+  const compare = (id: string) => {
+    const a = { [id]: { label: id, interestGiving: 4, interestReceiving: 0 } }
+    const b = { [id]: { label: id, interestGiving: 5 } }
+    const { groups } = compareProfiles(
+      view({ kinks: { answers: a } }),
+      view({ kinks: { answers: b } }),
+      catalogue,
+    ).kinks
+    return Object.entries(groups).find(([, kinks]) => kinks.length)![0]
+  }
+  expect(compare('kissing')).toBe('strong')
+  expect(compare('massage')).toBe('discuss')
+})
+
 describe('roles', () => {
   const roles = catalogue.parameters.dominanceRoles
   const pick = (id: string, appliesTo: string[] = []) => ({ roles: { [id]: { appliesTo } } })

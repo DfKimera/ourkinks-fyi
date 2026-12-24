@@ -1,4 +1,5 @@
 import { computed } from 'vue'
+import { withoutSides } from '@/compare'
 import type { Kink } from '@/domain/catalogue'
 import { isBlank, isKinkAnswered, type KinkAnswer } from '@/domain/profile'
 import { useEditor } from '@/stores/editor'
@@ -20,11 +21,23 @@ export function useKinkAnswer(kink: () => Pick<Kink, 'id' | 'label'>) {
     })
   }
 
+  /** One number for a kink without sides. */
+  const interest = computed<KinkAnswer['interestGiving']>({
+    get: () => answer.value && withoutSides(answer.value).interestGiving,
+    set: (value) => {
+      interestGiving.value = value
+      interestReceiving.value = value
+    },
+  })
+  const interestGiving = field('interestGiving')
+  const interestReceiving = field('interestReceiving')
+
   return {
+    interest,
     answered: computed(() => isKinkAnswered(answer.value)),
     hasNotes: computed(() => !isBlank(answer.value?.notes)),
-    interestGiving: field('interestGiving'),
-    interestReceiving: field('interestReceiving'),
+    interestGiving,
+    interestReceiving,
     variants: field('variants'),
     experience: field('experience'),
     willingness: field('willingness'),

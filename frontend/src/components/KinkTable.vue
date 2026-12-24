@@ -13,6 +13,7 @@ import { useEditor } from '@/stores/editor'
 import KinkRow from './KinkRow.vue'
 import KinkSections from './KinkSections.vue'
 import NotesDialog from './NotesDialog.vue'
+import ListDensity from './ListDensity.vue'
 import SectionSelect from './SectionSelect.vue'
 
 type Show = 'all' | 'open' | 'answered' | 'notes'
@@ -74,6 +75,7 @@ const count = (section: KinkSection) => {
         </select>
       </label>
     </div>
+    <ListDensity />
     <p class="muted small">
       Drag a number up or down to change it, or click it to add one. On a touch screen, drag
       sideways. Drag below 0 to remove the answer.

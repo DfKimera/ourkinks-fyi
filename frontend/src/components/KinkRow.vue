@@ -1,15 +1,22 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { Kink } from '@/domain/catalogue'
 import { useCatalogue } from '@/stores/catalogue'
 import DropdownChoices from './DropdownChoices.vue'
 import KinkInfo from './KinkInfo.vue'
+import KinkPreview from './KinkPreview.vue'
 import NumberDrag from './NumberDrag.vue'
+import { SIDE_NAMES } from './sides'
+import { useDevice } from '@/stores/device'
 import { useKinkAnswer } from './useKinkAnswer'
 
 const props = defineProps<{ kink: Kink }>()
 defineEmits<{ notes: [] }>()
 const { parameters } = useCatalogue()
+const device = useDevice()
+const names = computed(() => SIDE_NAMES[props.kink.sides].form)
 const {
+  interest,
   answered,
   hasNotes,
   interestGiving,
@@ -42,20 +49,29 @@ const {
         placeholder="Which types?"
       />
     </div>
-    <span class="cell">
-      <small aria-hidden="true">Giving</small>
+    <span v-if="kink.sides === 'one'" class="cell one">
+      <small aria-hidden="true">Interest</small>
       <NumberDrag
-        v-model="interestGiving"
-        :label="`Giving, ${kink.label}`"
+        v-model="interest"
+        :label="`Interest, ${kink.label}`"
         :steps="parameters.scales.interest"
         allow-na
       />
     </span>
-    <span class="cell">
-      <small aria-hidden="true">Receiving</small>
+    <span v-if="kink.sides !== 'one'" class="cell" :class="kink.sides">
+      <small aria-hidden="true">{{ names.short[0] }}</small>
+      <NumberDrag
+        v-model="interestGiving"
+        :label="`${names.long[0]}, ${kink.label}`"
+        :steps="parameters.scales.interest"
+        allow-na
+      />
+    </span>
+    <span v-if="kink.sides !== 'one'" class="cell" :class="kink.sides">
+      <small aria-hidden="true">{{ names.short[1] }}</small>
       <NumberDrag
         v-model="interestReceiving"
-        :label="`Receiving, ${kink.label}`"
+        :label="`${names.long[1]}, ${kink.label}`"
         :steps="parameters.scales.interest"
         allow-na
       />
@@ -117,5 +133,6 @@ const {
     >
       {{ hasNotes ? 'Edit notes' : 'Add notes' }}
     </button>
+    <KinkPreview v-if="device.detailed" :kink="kink" />
   </li>
 </template>

@@ -8,7 +8,14 @@ import {
   type SectionId,
 } from '../domain/profile'
 import { compareBodyParts } from './bodyParts'
-import { classifyKink, KINK_GROUPS, positionsFit, wantSameSide, type KinkGroup } from './kinks'
+import {
+  classifyKink,
+  KINK_GROUPS,
+  positionsFit,
+  wantSameSide,
+  withoutSides,
+  type KinkGroup,
+} from './kinks'
 import { appliesToPartner, compareRoles, matchPresentation } from './roles'
 
 export * from './bodyParts'
@@ -74,9 +81,11 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
     const answersB = sb.kinks?.answers ?? {}
     const order = new Map<string, { label: string; category: string }>()
     const noPosition = new Set<string>()
+    const noSides = new Set<string>()
     for (const category of catalogue.categories) {
       for (const kink of category.kinks) {
         if (!kink.hasPosition) noPosition.add(kink.id)
+        if (kink.sides === 'one') noSides.add(kink.id)
         order.set(kink.id, { label: kink.label, category: category.label })
       }
     }
@@ -86,8 +95,11 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
     }
     for (const [id, info] of order) {
       // An old answer can have a position that the kink does not use now.
-      const read = (answer: KinkAnswer | undefined) =>
-        answer && noPosition.has(id) ? { ...answer, position: undefined } : answer
+      const read = (answer: KinkAnswer | undefined) => {
+        if (!answer) return answer
+        const known = noPosition.has(id) ? { ...answer, position: undefined } : answer
+        return noSides.has(id) ? withoutSides(known) : known
+      }
       const x = read(answersA[id])
       const y = read(answersB[id])
       const hasX = isKinkAnswered(x)
