@@ -17,6 +17,9 @@ const view = shallowRef<ProfileView | null>(null)
 const message = ref('')
 const askPassword = ref(false)
 const busy = ref(false)
+/** The link without other text, as in the saved list. */
+const link = ref('')
+const marks = ref<string[]>([])
 const alias = computed(
   () => view.value?.profile.sections.identity?.alias?.trim() || 'Shared profile',
 )
@@ -25,15 +28,22 @@ async function open(password: string | null) {
   busy.value = true
   message.value = ''
   try {
-    const link = parseShare(route.hash)
-    view.value = await loadShare(link, password)
-    void saved.record('share', formatShare(link), alias.value)
+    const parts = parseShare(route.hash)
+    const next = await loadShare(parts, password)
+    link.value = formatShare(parts)
+    marks.value = saved.marksOf(link.value)
+    view.value = next
+    void saved.record('share', link.value, alias.value)
   } catch (error) {
     message.value = errorText(error)
     askPassword.value = needsPassword(error)
   } finally {
     busy.value = false
   }
+}
+function mark(next: string[]) {
+  marks.value = next
+  void saved.mark(link.value, next)
 }
 watch(
   () => route.hash,
@@ -61,7 +71,12 @@ watch(
         >
       </div>
     </header>
-    <ProfileSummary :view="view" />
+    <ProfileSummary
+      :view="view"
+      :marks="marks"
+      :marks-saved="saved.active && saved.has(link)"
+      @update:marks="mark"
+    />
   </div>
   <PasswordPrompt v-else-if="askPassword" :message="message" :busy="busy" @submit="open" />
   <div v-else-if="message" class="panel narrow stack" role="alert">

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
-import { enter, expect, makeShare, saveNew, test } from './helpers'
+import { enter, expect, makeShare, rate, saveNew, test } from './helpers'
 
 const home = (page: Page) => page.getByRole('link', { name: 'OurKinks.fyi' }).click()
 const stored = (page: Page) => page.evaluate(() => localStorage.getItem('okf:saved'))
@@ -11,6 +11,7 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   const owl = await person.newPage()
   await enter(owl, '/new')
   await owl.getByLabel('Alias').fill('Owl')
+  await rate(owl, 'Blindfolds', 4)
   await saveNew(owl)
   const owlShare = await makeShare(owl, 'Fox')
   expect(await stored(owl)).toBe('{"v":1,"mode":"off"}')
@@ -23,6 +24,13 @@ test('saves opened profiles and comparisons on the device', async ({ page, conte
   expect(await stored(page)).toBeNull()
   await page.getByRole('button', { name: 'Save on this device' }).click()
   await expect.poll(() => stored(page)).toContain('Owl')
+  // Talking points stay with the saved profile.
+  const mark = page.getByRole('button', { name: 'Talk about Blindfolds' })
+  await mark.click()
+  await expect(page.getByText('It is saved on this device')).toBeVisible()
+  await expect.poll(() => stored(page)).toContain('"marks":["blindfolds"]')
+  await page.reload()
+  await expect(mark).toHaveAttribute('aria-pressed', 'true')
 
   await page.goto('/new')
   await page.getByLabel('Alias').fill('Fox')

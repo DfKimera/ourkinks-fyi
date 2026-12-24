@@ -6,6 +6,8 @@ const item = z.looseObject({
   link: z.string(),
   name: z.string(),
   openedAt: z.string(),
+  /** The IDs of the kinks that the reader wants to talk about. */
+  marks: z.array(z.string()).optional(),
 })
 export type SavedItem = z.infer<typeof item>
 export const savedItemsSchema = z.array(item)
@@ -33,10 +35,22 @@ export const isSameItem = (a: string, b: string) => identity(a) === identity(b)
 export const removeItem = (items: SavedItem[], link: string) =>
   items.filter((other) => !isSameItem(other.link, link))
 
+/** A new item keeps the marks of the old item. */
+function mergeMarks(old: SavedItem | undefined, next: SavedItem): SavedItem {
+  const marks = [...new Set([...(old?.marks ?? []), ...(next.marks ?? [])])]
+  return marks.length ? { ...next, marks } : next
+}
+
+export const setMarks = (items: SavedItem[], link: string, marks: string[]) =>
+  items.map((item) => (isSameItem(item.link, link) ? { ...item, marks } : item))
+
 /** Adds items. A new item replaces the old item with the same link. The latest item is first. */
 export const addItems = (items: SavedItem[], added: SavedItem[]) =>
   added
-    .reduce((list, next) => [...removeItem(list, next.link), next], items)
+    .reduce((list, next) => {
+      const old = list.find((item) => isSameItem(item.link, next.link))
+      return [...removeItem(list, next.link), mergeMarks(old, next)]
+    }, items)
     .sort((a, b) => b.openedAt.localeCompare(a.openedAt))
 
 /** The IDs of the profiles in a link. A comparison has two. */

@@ -49,8 +49,8 @@ function decline() {
       <h3>What this means for your privacy</h3>
       <ul class="bullets">
         <li>
-          The list has names and full links. This includes the management links of your own
-          profiles, which give full control.
+          The list has names, full links and your talking points. This includes the management links
+          of your own profiles, which give full control.
         </li>
         <li>
           Without a password, anyone who uses this browser can open everything in the list. On a

@@ -7,7 +7,8 @@ import KinkInfo from './KinkInfo.vue'
 import { labelsOf } from './text'
 
 /** One answer in the list that other people see. The columns are the same as in the editor. */
-const props = defineProps<{ kink: Kink; answer: KinkAnswer; favorite: boolean }>()
+const props = defineProps<{ kink: Kink; answer: KinkAnswer; favorite: boolean; marked: boolean }>()
+defineEmits<{ mark: [] }>()
 const { parameters } = useCatalogue()
 
 const scales = computed(() => {
@@ -75,6 +76,16 @@ const variants = computed(() => labelsOf(props.kink.variants, props.answer.varia
     <span class="fact" :class="{ none: !partners }"
       ><small v-if="partners">Partners</small>{{ partners }}</span
     >
+    <button
+      type="button"
+      class="mark"
+      :aria-pressed="marked"
+      :aria-label="`Talk about ${kink.label}`"
+      title="Talk about this"
+      @click="$emit('mark')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" /></svg>
+    </button>
     <p v-if="answer.notes" class="notes">{{ answer.notes }}</p>
   </li>
 </template>

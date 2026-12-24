@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { deriveLocalKey, openLocal, sealLocal } from '@/crypto/local'
-import { addItems, removeItem, removeProfileItems, savedPath, type SavedItem } from '@/domain/saved'
+import {
+  addItems,
+  removeItem,
+  removeProfileItems,
+  savedPath,
+  setMarks,
+  type SavedItem,
+} from '@/domain/saved'
 
 const item = (kind: SavedItem['kind'], link: string, day: number, name = 'Fox'): SavedItem => ({
   kind,
@@ -26,6 +33,15 @@ describe('saved list', () => {
 
   it('removes all items of a deleted profile', () => {
     expect(removeProfileItems([owner, share, comparison], 'owl')).toEqual([owner])
+  })
+
+  it('keeps the talking points when a profile opens again', () => {
+    const marked = setMarks([owner, share], share.link, ['gags'])
+    expect(marked).toEqual([owner, { ...share, marks: ['gags'] }])
+    const again = { ...share, openedAt: comparison.openedAt }
+    expect(addItems(marked, [again])).toEqual([{ ...again, marks: ['gags'] }, owner])
+    expect(addItems(marked, [{ ...again, marks: ['rope'] }])[0]!.marks).toEqual(['gags', 'rope'])
+    expect(addItems(setMarks(marked, share.link, []), [again])[0]).toEqual(again)
   })
 
   it('makes the path of each item', () => {

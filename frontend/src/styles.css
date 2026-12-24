@@ -558,15 +558,65 @@ legend small {
 /* Other people read this list. The notes have their own line. */
 .kink-answers .full-head,
 .full-row.read {
-  grid-template-columns: minmax(10rem, 1fr) repeat(4, 4rem) 7rem 6rem 8rem;
+  grid-template-columns: minmax(10rem, 1fr) repeat(4, 3.8rem) 6.6rem 5.6rem 7rem 2.5rem;
 }
 .kink-answers .full-head span:last-child {
-  display: none;
+  visibility: hidden;
 }
 .full-row.read.favorite {
   border-left-color: var(--plum);
 }
 .full-row.read[data-limit] {
+  border-left-color: var(--rose);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  cursor: pointer;
+}
+.mark svg {
+  width: 1.5rem;
+  fill: transparent;
+  stroke: var(--plum);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.mark:hover {
+  background: color-mix(in srgb, var(--plum) 15%, transparent);
+}
+.mark[aria-pressed='true'] svg {
+  fill: var(--plum);
+}
+/* This stays at the bottom of the screen until the reader gets to the talking points. */
+.points-bar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 2;
+  /* The bookmarks are on the right. */
+  justify-self: start;
+}
+.points {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.points li {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-left: 5px solid var(--plum);
+  background: var(--surface);
+}
+.points li[data-limit] {
   border-left-color: var(--rose);
 }
 .full-row.read .number {
@@ -1336,7 +1386,11 @@ main > .locked {
     display: none;
   }
   .full-row.read .full-name {
-    grid-column: 1 / -1;
+    grid-column: 1 / span 10;
+  }
+  .full-row.read .mark {
+    grid-area: 1 / 11 / auto / span 2;
+    justify-self: end;
   }
   .cell small,
   .fact small {

@@ -10,9 +10,12 @@ import GenitalsView from './GenitalsView.vue'
 import KinkAnswers from './KinkAnswers.vue'
 import SocialsView from './SocialsView.vue'
 import SpectrumScale from './SpectrumScale.vue'
+import TalkingPoints from './TalkingPoints.vue'
 import { labelsOf } from './text'
 
-const props = defineProps<{ view: ProfileView }>()
+const props = defineProps<{ view: ProfileView; marksSaved?: boolean }>()
+/** The IDs of the kinks that the reader wants to talk about. */
+const marks = defineModel<string[]>('marks', { default: () => [] })
 const store = useCatalogue()
 const s = computed(() => props.view.profile.sections)
 const p = computed(() => store.parameters)
@@ -71,7 +74,11 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
       </ul>
       <BodyMapView v-else-if="id === 'touchMap'" :map="s.touchMap!" kind="touch" />
       <BodyMapView v-else-if="id === 'painMap'" :map="s.painMap!" kind="pain" />
-      <KinkAnswers v-else-if="id === 'kinks'" :answers="s.kinks?.answers ?? {}" />
+      <KinkAnswers
+        v-else-if="id === 'kinks'"
+        v-model:marks="marks"
+        :answers="s.kinks?.answers ?? {}"
+      />
       <SocialsView v-else-if="id === 'socials'" :section="s.socials!" />
       <DetailsView v-else :id="id" :section="s[id]!" />
       <p v-if="comments(id) && id !== 'touchMap' && id !== 'painMap'" class="notes">
@@ -82,5 +89,11 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
       This link does not show: {{ hidden.map((id) => SECTION_INFO[id].label).join(', ') }}. Ask the
       owner if you need to know more.
     </p>
+    <TalkingPoints
+      v-if="visible.includes('kinks')"
+      v-model="marks"
+      :answers="s.kinks?.answers ?? {}"
+      :saved="marksSaved"
+    />
   </div>
 </template>

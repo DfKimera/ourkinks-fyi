@@ -341,6 +341,25 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   await list.getByRole('searchbox', { name: 'Search' }).fill('gag')
   await list.getByRole('button', { name: 'Show all' }).click()
   await expect(list.locator('.full-row')).toHaveCount(3)
+
+  // The reader marks kinks to talk about. The list is at the bottom, and stays on this device.
+  const points = other.getByRole('region', { name: 'Talking points' })
+  for (const name of ['Restraints', 'Tickling'])
+    await list.getByRole('button', { name: `Talk about ${name}` }).click()
+  await other.getByRole('button', { name: 'Go to your talking points (2)' }).click()
+  await expect(points).toBeFocused()
+  await expect(points).toBeInViewport()
+  await expect(points.getByRole('listitem')).toHaveCount(2)
+  await check(other, 'shared profile')
+  await expect(points.getByLabel('Talking points as text')).toHaveValue(
+    /^- Restraints \(Giving: 0 of 5; Receiving: 5 of 5; Types: Thumb cuffs, Rope\)\n- Tickling/,
+  )
+  await points.getByRole('button', { name: 'Remove Tickling' }).click()
+  await expect(list.getByRole('button', { name: 'Talk about Tickling' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
+  await expect(points).toContainText('It goes away when you close this page.')
 })
 
 test('shows safety and medical answers to other people', async ({ page, context }) => {

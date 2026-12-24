@@ -8,6 +8,7 @@ import {
   removeProfileItems,
   savedItemsSchema,
   savedStateSchema,
+  setMarks,
   type SavedItem,
   type SavedState,
 } from '@/domain/saved'
@@ -120,6 +121,19 @@ export const useSaved = defineStore('saved', () => {
     }
   }
 
+  const marksOf = (link: string) =>
+    [...pending.value, ...items.value].find((item) => isSameItem(item.link, link))?.marks ?? []
+
+  /** Keeps the marks with the saved profile. If the list does not have the profile, it does nothing. */
+  async function mark(link: string, marks: string[]) {
+    pending.value = setMarks(pending.value, link, marks)
+    try {
+      await change((list) => setMarks(list, link, marks))
+    } catch {
+      // The storage can be full or blocked. The page must still work.
+    }
+  }
+
   /** Starts to save, or sets, changes or removes the password. */
   async function enable(password: string | null) {
     const nextKey = password ? await deriveLocalKey(password) : null
@@ -195,6 +209,8 @@ export const useSaved = defineStore('saved', () => {
     active,
     has,
     record,
+    marksOf,
+    mark,
     enable,
     unlock,
     lock,

@@ -11,6 +11,7 @@ import SectionSelect from './SectionSelect.vue'
 
 /** The kinks of a profile that you read. It looks like the full list of the editor. */
 const props = defineProps<{ answers: Record<string, KinkAnswer> }>()
+const marks = defineModel<string[]>('marks', { required: true })
 const store = useCatalogue()
 
 const FILTERS: Record<KinkFilter, { label: string; hint: string }> = {
@@ -60,6 +61,10 @@ const sections = computed(() =>
   ),
 )
 const total = computed(() => sections.value.reduce((sum, section) => sum + section.count, 0))
+const toggle = (id: string) =>
+  (marks.value = marks.value.includes(id)
+    ? marks.value.filter((mark) => mark !== id)
+    : [...marks.value, id])
 function reset() {
   query.value = place.value = ''
   filter.value = 'all'
@@ -83,6 +88,10 @@ function reset() {
       </label>
       <SectionSelect v-model="place" :sections="all" />
     </div>
+    <p class="muted small">
+      Select the bookmark of a kink that you want to talk about. Your talking points are at the
+      bottom of this page. The owner of the profile does not see them.
+    </p>
     <ScaleHelp />
     <p role="status" :class="total ? 'sr' : undefined">
       {{ total ? `${total} kinks` : 'No kinks to show here.' }}
@@ -95,6 +104,8 @@ function reset() {
           :kink="kink"
           :answer="answers[kink.id]!"
           :favorite="passes(kink.id, 'favorites')"
+          :marked="marks.includes(kink.id)"
+          @mark="toggle(kink.id)"
         />
       </template>
     </KinkSections>
