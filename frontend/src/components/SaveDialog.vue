@@ -56,7 +56,10 @@ function decline() {
           Without a password, anyone who uses this browser can open everything in the list. On a
           shared device, do not save.
         </li>
-        <li>The list stays in this browser. We do not get it.</li>
+        <li>
+          The list is stored only in this browser, on this device. We never receive it. Other people
+          can see a profile only if they have a link to it.
+        </li>
         <li>
           If you clear your browser data, the list is gone. Always save your management link in a
           password manager too.

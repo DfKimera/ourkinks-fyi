@@ -3,7 +3,7 @@ import { computed, type WritableComputedRef } from 'vue'
 import type { Kink } from '@/domain/catalogue'
 import { useCatalogue } from '@/stores/catalogue'
 import ChoiceInput from './ChoiceInput.vue'
-import CommentInput from './CommentInput.vue'
+import NotesInput from './NotesInput.vue'
 import KinkInfo from './KinkInfo.vue'
 import ScaleInput from './ScaleInput.vue'
 import { useKinkAnswer } from './useKinkAnswer'
@@ -87,6 +87,6 @@ const position = single(answer.position as WritableComputedRef<string | undefine
       legend="With which partners?"
       :options="store.parameters.presentations"
     />
-    <CommentInput v-model="notes" label="Notes" :rows="2" />
+    <NotesInput v-model="notes" label="Notes" :rows="2" />
   </article>
 </template>

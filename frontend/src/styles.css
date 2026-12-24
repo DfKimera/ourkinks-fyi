@@ -1067,6 +1067,23 @@ main > .locked {
   padding-left: 1.2rem;
 }
 
+.role-help dl {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 0.6rem;
+}
+.role-help dl > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+}
+.role-help dt {
+  font-weight: 700;
+}
+.role-help dd {
+  margin: 0;
+}
+
 /* Spectrum */
 .spectrum {
   display: grid;

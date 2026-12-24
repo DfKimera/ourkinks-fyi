@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import type { Kink } from '@/domain/catalogue'
-import CommentInput from './CommentInput.vue'
+import NotesInput from './NotesInput.vue'
 import { useKinkAnswer } from './useKinkAnswer'
 
 const props = defineProps<{ kink: Kink }>()
@@ -15,7 +15,7 @@ onMounted(() => dialog.value?.showModal())
   <dialog ref="dialog" class="dialog" aria-labelledby="notes-title" @close="emit('close')">
     <form class="stack" @submit.prevent="dialog?.close()">
       <h2 id="notes-title">{{ kink.label }}</h2>
-      <CommentInput v-model="notes" label="Notes" :rows="6" />
+      <NotesInput v-model="notes" label="Notes" :rows="6" />
       <div class="actions">
         <button class="button">Done</button>
         <button v-if="notes" type="button" class="link danger" @click="notes = undefined">

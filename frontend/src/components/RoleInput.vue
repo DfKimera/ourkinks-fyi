@@ -2,9 +2,14 @@
 import type { Option, Role } from '@/domain/catalogue'
 import type { RoleSection } from '@/domain/profile'
 import ChoiceInput from './ChoiceInput.vue'
-import CommentInput from './CommentInput.vue'
+import NotesInput from './NotesInput.vue'
 
-const props = defineProps<{ section: RoleSection; roles: Role[]; presentations: Option[] }>()
+const props = defineProps<{
+  section: RoleSection
+  roles: Role[]
+  presentations: Option[]
+  help: { roles: { name: string; text: string }[]; note: string }
+}>()
 
 function toggle(id: string) {
   // The section is a reactive part of the profile in the store.
@@ -18,6 +23,15 @@ function toggle(id: string) {
 
 <template>
   <div class="stack">
+    <div class="panel role-help">
+      <dl>
+        <div v-for="item in help.roles" :key="item.name">
+          <dt>{{ item.name }}</dt>
+          <dd>{{ item.text }}</dd>
+        </div>
+      </dl>
+      <p class="muted small">{{ help.note }}</p>
+    </div>
     <div
       v-for="role in roles"
       :key="role.id"
@@ -40,6 +54,6 @@ function toggle(id: string) {
       </template>
     </div>
     <!-- eslint-disable-next-line vue/no-mutating-props -->
-    <CommentInput v-model="section.comments" />
+    <NotesInput v-model="section.comments" />
   </div>
 </template>

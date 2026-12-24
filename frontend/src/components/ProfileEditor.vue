@@ -4,12 +4,12 @@ import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import { formatOwner } from '@/crypto/links'
 import { HEALTH_OPTIONS } from '@/domain/health'
 import { pruneProfile, SECTION_IDS, type SectionId } from '@/domain/profile'
-import { SECTION_INFO } from '@/domain/sections'
+import { ROLE_HELP, SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
 import { useEditor } from '@/stores/editor'
 import BodyMapInput from './BodyMapInput.vue'
 import ChoiceInput from './ChoiceInput.vue'
-import CommentInput from './CommentInput.vue'
+import NotesInput from './NotesInput.vue'
 import GenitalsInput from './GenitalsInput.vue'
 import KinksInput from './KinksInput.vue'
 import LinksPanel from './LinksPanel.vue'
@@ -141,7 +141,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
           </p>
           <PointsInput v-model="editor.section('identity').presentations" />
         </fieldset>
-        <CommentInput v-model="editor.section('identity').comments" />
+        <NotesInput v-model="editor.section('identity').comments" label="Bio / Intro" />
       </div>
 
       <div v-else-if="step === 'orientation'" class="stack">
@@ -151,7 +151,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
           hide-legend
           :options="parameters.orientations"
         />
-        <CommentInput v-model="editor.section('orientation').comments" />
+        <NotesInput v-model="editor.section('orientation').comments" />
       </div>
 
       <GenitalsInput v-else-if="step === 'genitals'" :section="editor.section('genitals')" />
@@ -164,12 +164,13 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
           :legend="item.label"
           :tone="item.tone"
         />
-        <CommentInput v-model="editor.section('presentationPreference').comments" />
+        <NotesInput v-model="editor.section('presentationPreference').comments" />
       </div>
 
       <RoleInput
         v-else-if="step === 'dominance'"
         key="dominance"
+        :help="ROLE_HELP.dominance"
         :section="editor.section('dominance')"
         :roles="parameters.dominanceRoles"
         :presentations="parameters.presentations"
@@ -177,6 +178,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
       <RoleInput
         v-else-if="step === 'position'"
         key="position"
+        :help="ROLE_HELP.position"
         :section="editor.section('position')"
         :roles="parameters.positionRoles"
         :presentations="parameters.presentations"
@@ -204,9 +206,9 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
           <span>How often do you test for STIs?</span>
           <input v-model="editor.section('safety').stiTesting" maxlength="200" autocomplete="off" />
         </label>
-        <CommentInput v-model="editor.section(step).text" label="Other details" :rows="6" />
+        <NotesInput v-model="editor.section(step).text" label="Other details" :rows="6" />
       </div>
-      <CommentInput
+      <NotesInput
         v-else-if="TEXT_STEPS.includes(step)"
         :key="step"
         v-model="editor.section(step as 'aftercare').text"

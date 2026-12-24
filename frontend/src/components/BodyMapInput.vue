@@ -4,7 +4,7 @@ import { BODY_SEGMENTS, BODY_VIEWS, type BodyLevel, type SegmentId } from '@/dom
 import type { BodyMap, Stroke } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
 import BodyFigure, { type BodyTool } from './BodyFigure.vue'
-import CommentInput from './CommentInput.vue'
+import NotesInput from './NotesInput.vue'
 import { useBodyLevels } from './useBodyLevels'
 
 const props = defineProps<{ map: BodyMap; kind: 'touch' | 'pain' }>()
@@ -123,6 +123,6 @@ const TOOLS: { id: BodyTool; label: string }[] = [
       </div>
     </details>
     <!-- eslint-disable-next-line vue/no-mutating-props -->
-    <CommentInput v-model="map.comments" />
+    <NotesInput v-model="map.comments" />
   </div>
 </template>

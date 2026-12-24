@@ -73,6 +73,26 @@ export const SECTION_INFO: Record<SectionId, { icon: string; label: string; hint
   },
 }
 
+/** What the three main roles mean in practice. */
+export const ROLE_HELP = {
+  dominance: {
+    roles: [
+      { name: 'Dominant', text: 'You lead and take control.' },
+      { name: 'Submissive', text: 'You follow and give up control.' },
+      { name: 'Switch', text: 'You enjoy both.' },
+    ],
+    note: 'This is about control. The next section is about who does what.',
+  },
+  position: {
+    roles: [
+      { name: 'Top', text: 'You do the act, for example you penetrate or tie the other person.' },
+      { name: 'Bottom', text: 'The act is done to you.' },
+      { name: 'Vers', text: 'You enjoy both.' },
+    ],
+    note: 'Position is not the same as control: a top can be submissive.',
+  },
+}
+
 /** The names of the sections for other people. */
 const VIEW_LABELS: Partial<Record<SectionId, string>> = {
   identity: 'About',

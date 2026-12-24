@@ -1,5 +1,5 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ label?: string; rows?: number }>(), { label: 'Comments', rows: 3 })
+withDefaults(defineProps<{ label?: string; rows?: number }>(), { label: 'Notes', rows: 3 })
 const model = defineModel<string | undefined>()
 </script>
 
