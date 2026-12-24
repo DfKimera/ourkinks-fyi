@@ -1,10 +1,11 @@
+import { splitInterestAndJoinKinks } from './migrateKinks'
 import { profileSchema, SCHEMA_VERSION, type Profile } from './profile'
 
 type Raw = Record<string, unknown>
 export type Migration = (profile: Raw) => Raw
 
 /** `migrations[n]` changes a profile from version n to version n + 1. */
-export const migrations: Record<number, Migration> = {}
+export const migrations: Record<number, Migration> = { 1: splitInterestAndJoinKinks }
 
 export class ProfileFormatError extends Error {}
 

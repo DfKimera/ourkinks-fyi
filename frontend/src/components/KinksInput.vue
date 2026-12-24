@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { findKink, searchKinks } from '@/domain/catalogue'
+import { activeCategories, findKink, searchKinks, unknownKink } from '@/domain/catalogue'
 import { isKinkAnswered } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
 import { useEditor } from '@/stores/editor'
 import KinkCard from './KinkCard.vue'
 import KinkTable from './KinkTable.vue'
+import ScaleHelp from './ScaleHelp.vue'
 
 type Mode = 'browse' | 'full' | 'search' | 'answers'
 const MODES: { id: Mode; label: string }[] = [
@@ -51,7 +52,7 @@ const list = computed(() => {
     .map(
       ([id, answer]) =>
         findKink(store.catalogue, id) ?? {
-          kink: { id, label: answer.label, description: null },
+          kink: unknownKink(id, answer.label),
           category: { label: 'Other' },
         },
     )
@@ -87,24 +88,7 @@ function shortcut(event: KeyboardEvent) {
       </label>
     </fieldset>
 
-    <details class="panel">
-      <summary>What do the numbers mean?</summary>
-      <div class="scale-help">
-        <div
-          v-for="(steps, id) in {
-            Interest: store.parameters.scales.interest,
-            Willingness: store.parameters.scales.willingness,
-            Experience: store.parameters.scales.experience,
-          }"
-          :key="id"
-        >
-          <h2>{{ id }}</h2>
-          <p v-for="step in steps" :key="step.value">
-            <i :style="{ background: step.color }" />{{ step.value }}: {{ step.label }}
-          </p>
-        </div>
-      </div>
-    </details>
+    <ScaleHelp />
 
     <div v-if="mode === 'browse' && current" class="stack" @keydown="shortcut">
       <div class="browse-bar">
@@ -112,7 +96,7 @@ function shortcut(event: KeyboardEvent) {
           <span>Category</span>
           <select v-model="categoryId">
             <option value="">All categories</option>
-            <option v-for="c in store.catalogue.categories" :key="c.id" :value="c.id">
+            <option v-for="c in activeCategories(store.catalogue)" :key="c.id" :value="c.id">
               {{ c.label }}
             </option>
           </select>

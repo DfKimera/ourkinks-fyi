@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ProfileView } from '@/compare'
-import { isKinkAnswered, SECTION_IDS, type SectionId } from '@/domain/profile'
+import { SECTION_IDS, type SectionId } from '@/domain/profile'
 import { DISCREET_SECTIONS, SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
-import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
 import DetailsView from './DetailsView.vue'
 import GenitalsView from './GenitalsView.vue'
+import KinkAnswers from './KinkAnswers.vue'
 import SocialsView from './SocialsView.vue'
 import SpectrumScale from './SpectrumScale.vue'
 import { labelsOf } from './text'
@@ -40,18 +40,6 @@ const preferenceMarks = computed(() => {
     { label: 'Not accepted', tone: 'not', ranges: x?.notAccepted },
   ].filter((mark) => mark.ranges?.length)
 })
-const kinkGroups = computed(() => {
-  const answers = s.value.kinks?.answers ?? {}
-  const left = new Set(Object.keys(answers).filter((id) => isKinkAnswered(answers[id])))
-  const groups = store.catalogue.categories.map((category) => ({
-    label: category.label,
-    kinks: category.kinks
-      .filter((kink) => left.delete(kink.id))
-      .map(({ id, label }) => ({ id, label })),
-  }))
-  groups.push({ label: 'Other', kinks: [...left].map((id) => ({ id, label: answers[id]!.label })) })
-  return groups.filter((group) => group.kinks.length)
-})
 const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comments
 </script>
 
@@ -60,8 +48,9 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
     <p v-if="!visible.length">This profile has no answers yet.</p>
     <section v-for="id in visible" :key="id" class="summary" :aria-label="SECTION_INFO[id].label">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span
-        >{{ SECTION_INFO[id].label }}
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span>{{
+          SECTION_INFO[id].label
+        }}
       </h2>
       <template v-if="id === 'identity'">
         <p v-if="s.identity?.genders?.length">
@@ -82,15 +71,7 @@ const comments = (id: SectionId) => (s.value[id] as { comments?: string }).comme
       </ul>
       <BodyMapView v-else-if="id === 'touchMap'" :map="s.touchMap!" kind="touch" />
       <BodyMapView v-else-if="id === 'painMap'" :map="s.painMap!" kind="pain" />
-      <template v-else-if="id === 'kinks'">
-        <details v-for="group in kinkGroups" :key="group.label" class="panel" open>
-          <summary>{{ group.label }} ({{ group.kinks.length }})</summary>
-          <div v-for="kink in group.kinks" :key="kink.id" class="answer-row">
-            <h3>{{ kink.label }}</h3>
-            <AnswerView :answer="s.kinks!.answers![kink.id]!" />
-          </div>
-        </details>
-      </template>
+      <KinkAnswers v-else-if="id === 'kinks'" :answers="s.kinks?.answers ?? {}" />
       <SocialsView v-else-if="id === 'socials'" :section="s.socials!" />
       <DetailsView v-else :id="id" :section="s[id]!" />
       <p v-if="comments(id) && id !== 'touchMap' && id !== 'painMap'" class="notes">

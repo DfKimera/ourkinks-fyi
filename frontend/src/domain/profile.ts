@@ -5,7 +5,7 @@ import { GENITAL_COMFORTS, GENITAL_ORIGINS } from './genitals'
 // Zod must not compile code at run time, because the CSP does not permit it.
 z.config({ jitless: true })
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 export const PROFILE_FORMAT = 'ourkinks-profile'
 
 // Loose objects keep fields that this version does not know.
@@ -19,14 +19,20 @@ const roles = z.looseObject({
   roles: z.record(z.string(), z.looseObject({ appliesTo: z.array(z.string()) })).optional(),
   comments,
 })
+const interest = z.union([z.number().int().min(0).max(5), z.literal('na')]).optional()
 const kinkAnswer = z.looseObject({
   label: z.string(),
-  interest: z.union([z.number().int().min(0).max(5), z.literal('na')]).optional(),
+  /** To do it to, or for, another person. */
+  interestGiving: interest,
+  /** To have it done to you. */
+  interestReceiving: interest,
   experience: score,
   willingness: score,
   limit: z.enum(['soft', 'hard']).optional(),
   position: z.enum(['top', 'bottom', 'both', 'unsure', 'neither', 'na']).optional(),
   presentations: z.array(z.string()).optional(),
+  /** The types that the user likes, if the kink has types. */
+  variants: z.array(z.string()).optional(),
   notes: z.string().optional(),
 })
 const fraction = z.number().min(0).max(1)

@@ -504,16 +504,45 @@ legend small {
 .full-group {
   display: grid;
   gap: 0.5rem;
+  /* The column names stay at the top. */
+  scroll-margin-top: 2rem;
+}
+.full-group > summary {
+  padding: 0.5rem 0;
+}
+.full-group > summary h2,
+.full-group > summary small {
+  display: inline;
+  margin-right: 0.6rem;
+}
+.full-sub {
+  margin: 0.9rem 0 0.4rem;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.jump button {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 2rem;
+  background: var(--surface);
+  color: var(--plum);
+  font: 600 0.9rem var(--text);
+  cursor: pointer;
+}
+.jump button:hover {
+  border-color: var(--plum);
 }
 .full-head,
 .full-row {
   display: grid;
-  grid-template-columns:
-    minmax(9rem, 1fr) repeat(3, 4rem) 6.75rem 6rem minmax(6.5rem, 7.5rem)
-    5.75rem;
-  gap: 0.5rem;
+  grid-template-columns: minmax(8.5rem, 1fr) repeat(4, 3.3rem) 6.4rem 5.6rem 6.4rem 5.4rem;
+  gap: 0.4rem;
   align-items: center;
-  padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.6rem;
   border-left: 5px solid transparent;
 }
 .full-head {
@@ -521,11 +550,48 @@ legend small {
   top: 0;
   z-index: 1;
   background: var(--base);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 650;
 }
-.full-head span:nth-child(n + 2):nth-child(-n + 4) {
+.full-head span:nth-child(n + 2):nth-child(-n + 5) {
   text-align: center;
+}
+/* Other people read this list. The notes have their own line. */
+.kink-answers .full-head,
+.full-row.read {
+  grid-template-columns: minmax(10rem, 1fr) repeat(4, 4rem) 7rem 6rem 8rem;
+}
+.kink-answers .full-head span:last-child {
+  display: none;
+}
+.full-row.read.favorite {
+  border-left-color: var(--plum);
+}
+.full-row.read[data-limit] {
+  border-left-color: var(--rose);
+}
+.full-row.read .number {
+  cursor: default;
+}
+.full-row .notes {
+  grid-column: 1 / -1;
+}
+.fact {
+  font-size: 0.95rem;
+}
+.fact small {
+  display: none;
+}
+.full-name small {
+  display: block;
+  font-weight: 400;
+}
+.full-name .types {
+  margin-top: 0.35rem;
+}
+.full-name .types .dropdown-list {
+  right: auto;
+  left: 0;
 }
 .full-list {
   list-style: none;
@@ -547,6 +613,94 @@ legend small {
 }
 .cell small {
   display: none;
+}
+.info-button {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1.5px solid var(--plum);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--plum);
+  font: 700 0.9rem/1 var(--display);
+  vertical-align: 0.05em;
+  cursor: pointer;
+}
+.info-button:hover {
+  background: var(--plum);
+  color: var(--on-plum);
+}
+.info .dialog {
+  font: 1.0625rem/1.5 var(--text);
+}
+.info-image img {
+  display: block;
+  max-width: 100%;
+  max-height: min(24rem, 50dvh);
+  margin: 0 auto 0.4rem;
+  border-radius: 0.5rem;
+}
+.named {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.named > p {
+  flex: 1 1 14rem;
+}
+.avatar {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 28%;
+}
+.avatar.small {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+.avatar.large {
+  width: 5rem;
+  height: 5rem;
+}
+.avatars {
+  display: flex;
+  flex: none;
+  gap: 0.35rem;
+}
+.picker {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+.picker button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 650 1rem var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.picker button:hover {
+  border-color: var(--plum);
+}
+.picker small {
+  display: block;
+  font-weight: 400;
+}
+.picker [data-kind='owner'] {
+  background: color-mix(in srgb, var(--plum) 16%, var(--surface));
 }
 .number {
   display: grid;
@@ -664,6 +818,7 @@ select.pick,
   overflow-wrap: anywhere;
 }
 .saved > div {
+  flex: 1;
   min-width: 0;
 }
 .saved a {
@@ -1154,23 +1309,41 @@ main > .locked {
   .full-head {
     display: none;
   }
-  .full-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .full-row,
+  .full-row.read {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     padding: 0.75rem;
   }
   .full-name {
-    grid-column: span 4;
+    grid-column: span 8;
   }
   .full-row .note-button {
-    grid-area: 1 / 5 / auto / span 2;
+    grid-area: 1 / 9 / auto / span 4;
   }
-  .cell,
+  .cell {
+    grid-column: span 3;
+  }
   .full-row > .pick,
-  .full-row > .dropdown {
-    grid-column: span 2;
+  .full-row > .dropdown,
+  .full-row > .fact {
+    grid-column: span 4;
+  }
+  .full-row.short > .pick,
+  .full-row.short > .dropdown {
+    grid-column: span 6;
+  }
+  .full-row > .gap,
+  .full-row > .fact.none {
+    display: none;
+  }
+  .full-row.read .full-name {
+    grid-column: 1 / -1;
+  }
+  .cell small,
+  .fact small {
+    display: block;
   }
   .cell small {
-    display: block;
     text-align: center;
   }
 }

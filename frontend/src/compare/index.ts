@@ -7,14 +7,17 @@ import {
   type Profile,
   type SectionId,
 } from '../domain/profile'
-import { classifyKink, KINK_GROUPS, positionsFit, type KinkGroup } from './kinks'
+import { classifyKink, KINK_GROUPS, positionsFit, wantSameSide, type KinkGroup } from './kinks'
 import { appliesToPartner, compareRoles, matchPresentation } from './roles'
 
+export * from './filters'
 export * from './kinks'
 export * from './roles'
 
 export interface ProfileView {
   profile: Profile
+  /** The profile ID, if there is one. A readable file has no ID. */
+  id?: string
   /** Sections that the share does not show. */
   hidden: string[]
 }
@@ -26,6 +29,7 @@ export interface KinkComparison {
   a: KinkAnswer
   b: KinkAnswer
   positionsFit: boolean | null
+  sameSide: boolean
   /** False if the user wants this kink only with other gender presentations. */
   presentationFitsA: boolean | null
   presentationFitsB: boolean | null
@@ -62,8 +66,10 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
     const answersA = sa.kinks?.answers ?? {}
     const answersB = sb.kinks?.answers ?? {}
     const order = new Map<string, { label: string; category: string }>()
+    const noPosition = new Set<string>()
     for (const category of catalogue.categories) {
       for (const kink of category.kinks) {
+        if (!kink.hasPosition) noPosition.add(kink.id)
         order.set(kink.id, { label: kink.label, category: category.label })
       }
     }
@@ -72,8 +78,11 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
       if (!order.has(id)) order.set(id, { label: answer.label, category: 'Other' })
     }
     for (const [id, info] of order) {
-      const x = answersA[id]
-      const y = answersB[id]
+      // An old answer can have a position that the kink does not use now.
+      const read = (answer: KinkAnswer | undefined) =>
+        answer && noPosition.has(id) ? { ...answer, position: undefined } : answer
+      const x = read(answersA[id])
+      const y = read(answersB[id])
       const hasX = isKinkAnswered(x)
       const hasY = isKinkAnswered(y)
       if (hasX && hasY) {
@@ -83,6 +92,7 @@ export function compareProfiles(a: ProfileView, b: ProfileView, catalogue: Catal
           a: x!,
           b: y!,
           positionsFit: positionsFit(x!.position, y!.position),
+          sameSide: wantSameSide(x!, y!, parameters.comparison),
           presentationFitsA: appliesToPartner(x!.presentations, sb.identity?.presentations),
           presentationFitsB: appliesToPartner(y!.presentations, sa.identity?.presentations),
         })

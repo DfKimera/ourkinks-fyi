@@ -3,7 +3,9 @@ import {
   classifyKink,
   compareProfiles,
   compareRoles,
+  KINK_FILTERS,
   matchPresentation,
+  passesFilter,
   positionsFit,
   type KinkGroup,
 } from '@/compare'
@@ -18,51 +20,79 @@ const view = (sections: Sections, hidden: string[] = []) => ({
   hidden,
 })
 type Answer = Omit<KinkAnswer, 'label'>
+const both = (interest: number | 'na') =>
+  ({ interestGiving: interest, interestReceiving: interest }) as Answer
 
 describe('classifyKink', () => {
   const cases: [string, Answer, Answer, KinkGroup][] = [
-    ['hard limit and high interest', { limit: 'hard' }, { interest: 3 }, 'conflict'],
+    ['hard limit and high interest', { limit: 'hard' }, { ...both(3) }, 'conflict'],
     [
       'hard limit and high willingness',
       { limit: 'hard' },
-      { interest: 0, willingness: 4 },
+      { ...both(0), willingness: 4 },
       'conflict',
     ],
-    ['hard limit and low interest', { limit: 'hard' }, { interest: 2 }, 'discuss'],
-    ['soft limit and high interest', { limit: 'soft' }, { interest: 5 }, 'discuss'],
-    ['a limit wins over high scores', { limit: 'hard', interest: 5 }, { interest: 5 }, 'conflict'],
-    ['two limits', { limit: 'hard' }, { limit: 'soft', interest: 4 }, 'sharedLimit'],
-    ['two tops', { interest: 5, position: 'top' }, { interest: 5, position: 'top' }, 'discuss'],
+    ['hard limit and low interest', { limit: 'hard' }, { ...both(2) }, 'discuss'],
+    ['soft limit and high interest', { limit: 'soft' }, { ...both(5) }, 'discuss'],
+    ['a limit wins over high scores', { limit: 'hard', ...both(5) }, { ...both(5) }, 'conflict'],
+    ['two limits', { limit: 'hard' }, { limit: 'soft', ...both(4) }, 'sharedLimit'],
+    ['two tops', { ...both(5), position: 'top' }, { ...both(5), position: 'top' }, 'discuss'],
     [
       'top and bottom',
-      { interest: 5, position: 'top' },
-      { interest: 5, position: 'bottom' },
+      { ...both(5), position: 'top' },
+      { ...both(5), position: 'bottom' },
       'strong',
     ],
     [
       'two tops without interest',
-      { interest: 0, position: 'top' },
-      { interest: 0, position: 'top' },
+      { ...both(0), position: 'top' },
+      { ...both(0), position: 'top' },
       'neutral',
     ],
-    ['high scores', { interest: 4, willingness: 5 }, { interest: 5, willingness: 4 }, 'strong'],
-    ['the lowest score counts', { interest: 5, willingness: 3 }, { interest: 5 }, 'match'],
-    [
-      'new for one user',
-      { interest: 2, willingness: 2, experience: 0 },
-      { interest: 4 },
-      'explore',
-    ],
+    ['high scores', { ...both(4), willingness: 5 }, { ...both(5), willingness: 4 }, 'strong'],
+    ['the lowest score counts', { ...both(5), willingness: 3 }, { ...both(5) }, 'match'],
+    ['new for one user', { ...both(2), willingness: 2, experience: 0 }, { ...both(4) }, 'explore'],
     [
       'both have experience',
-      { interest: 2, experience: 4 },
-      { interest: 2, experience: 4 },
+      { ...both(2), experience: 4 },
+      { ...both(2), experience: 4 },
       'neutral',
     ],
-    ['large difference', { interest: 0 }, { interest: 5 }, 'mismatch'],
-    ['small difference', { interest: 1 }, { interest: 3 }, 'neutral'],
-    ['not applicable', { interest: 'na' }, { interest: 5 }, 'neutral'],
-    ['only notes', { notes: 'x' }, { interest: 5 }, 'neutral'],
+    ['large difference', { ...both(0) }, { ...both(5) }, 'mismatch'],
+    ['small difference', { ...both(1) }, { ...both(3) }, 'neutral'],
+    ['not applicable', { ...both('na') }, { ...both(5) }, 'neutral'],
+    [
+      'one gives and one receives',
+      { interestGiving: 5, interestReceiving: 0 },
+      { interestGiving: 1, interestReceiving: 4 },
+      'strong',
+    ],
+    [
+      'both only want to receive',
+      { interestGiving: 0, interestReceiving: 5 },
+      { interestGiving: 1, interestReceiving: 5 },
+      'discuss',
+    ],
+    [
+      'both only want to give, and willingness is high',
+      { interestGiving: 5, willingness: 5 },
+      { interestGiving: 5, willingness: 5 },
+      'discuss',
+    ],
+    [
+      'the second person does not want the side that is left',
+      { interestReceiving: 5 },
+      { interestGiving: 0, interestReceiving: 0 },
+      'mismatch',
+    ],
+    [
+      'one side does not apply',
+      { interestGiving: 5, interestReceiving: 'na' },
+      { interestReceiving: 5 },
+      'strong',
+    ],
+    ['only willingness', { willingness: 4 }, { willingness: 5 }, 'strong'],
+    ['only notes', { notes: 'x' }, { ...both(5) }, 'neutral'],
   ]
   it.each(cases)('%s', (_, a, b, group) => {
     const x = { label: 'x', ...a }
@@ -78,6 +108,31 @@ it('compares positions', () => {
   expect(positionsFit('bottom', 'bottom')).toBe(false)
   expect(positionsFit('unsure', 'top')).toBeNull()
   expect(positionsFit(undefined, 'top')).toBeNull()
+})
+
+it('filters answers', () => {
+  const filters = (answer: Answer) =>
+    KINK_FILTERS.filter((filter) => passesFilter({ label: 'x', ...answer }, filter, rules))
+  expect(filters({ interestGiving: 0, interestReceiving: 5 })).toEqual(['favorites', 'likes'])
+  expect(filters(both(2))).toEqual(['likes'])
+  expect(filters(both(1))).toEqual([])
+  expect(filters(both(0))).toEqual(['dislikes'])
+  expect(filters({ interestGiving: 0, willingness: 2 })).toEqual([])
+  expect(filters({ willingness: 4, experience: 0 })).toEqual(['try'])
+  expect(filters({ willingness: 4, experience: 5 })).toEqual([])
+  expect(filters({ ...both(5), limit: 'soft' })).toEqual(['favorites', 'likes', 'dislikes'])
+  expect(filters({ ...both(5), willingness: 5, limit: 'hard' })).toEqual(['dislikes'])
+  expect(filters({ notes: 'x' })).toEqual([])
+})
+
+it('ignores an old position if the kink has no position now', () => {
+  const answers = { latex: { label: 'Latex', ...both(5), position: 'top' as const } }
+  const { groups } = compareProfiles(
+    view({ kinks: { answers } }),
+    view({ kinks: { answers } }),
+    catalogue,
+  ).kinks
+  expect(groups.strong.map((kink) => kink.id)).toEqual(['latex'])
 })
 
 describe('roles', () => {
@@ -114,12 +169,12 @@ it('matches presentation preferences, and "not accepted" wins', () => {
 })
 
 describe('compareProfiles', () => {
-  const massage = { label: 'Massage', interest: 5 }
+  const massage = { label: 'Massage', ...both(5) }
 
   it('puts kinks in groups and lists one-sided answers', () => {
     const result = compareProfiles(
-      view({ kinks: { answers: { massage, toys: { label: 'Toys', interest: 1 } } } }),
-      view({ kinks: { answers: { massage, future: { label: 'Future kink', interest: 2 } } } }),
+      view({ kinks: { answers: { massage, toys: { label: 'Toys', ...both(1) } } } }),
+      view({ kinks: { answers: { massage, future: { label: 'Future kink', ...both(2) } } } }),
       catalogue,
     )
     expect(result.kinks.groups.strong.map((k) => k.id)).toEqual(['massage'])

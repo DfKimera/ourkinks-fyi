@@ -5,6 +5,7 @@ import { needsPassword } from '@/api/client'
 import { loadShare } from '@/api/sources'
 import type { ProfileView } from '@/compare'
 import PasswordPrompt from '@/components/PasswordPrompt.vue'
+import ProfileAvatar from '@/components/ProfileAvatar.vue'
 import ProfileSummary from '@/components/ProfileSummary.vue'
 import { errorText } from '@/components/text'
 import { formatShare, parseShare } from '@/crypto/links'
@@ -49,7 +50,10 @@ watch(
 <template>
   <div v-if="view" class="page stack wide">
     <header class="stack">
-      <h1>{{ alias }}</h1>
+      <div class="named">
+        <ProfileAvatar :id="view.id!" size="large" />
+        <h1>{{ alias }}</h1>
+      </div>
       <p class="muted">These answers are private. Do not share them without permission.</p>
       <div>
         <RouterLink class="button" :to="{ path: '/compare', hash: route.hash }"

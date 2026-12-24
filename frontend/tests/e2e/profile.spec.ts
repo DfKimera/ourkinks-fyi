@@ -22,7 +22,7 @@ test('makes, shares, compares and revokes', async ({ page, context }) => {
   const other = await context.newPage()
   await other.goto(shareA)
   await expect(other.getByRole('heading', { name: 'Fox' })).toBeVisible()
-  await expect(other.getByRole('heading', { name: 'Blindfolds' })).toBeVisible()
+  await expect(other.getByRole('listitem', { name: 'Blindfolds' })).toBeVisible()
   await expect(other.getByText(/This link does not show: Medical, Triggers/)).toBeVisible()
   await expect(other.getByText('Allergic to latex')).toHaveCount(0)
 
@@ -208,7 +208,7 @@ test('answers kinks in the full list', async ({ page }) => {
   await step(page, 'Kinks')
   await page.getByText('Full list', { exact: true }).click()
   const row = page.getByRole('listitem', { name: 'Blindfolds' })
-  const interest = row.getByRole('slider', { name: /^Interest/ })
+  const interest = row.getByRole('slider', { name: /^Giving/ })
   const drag = async (up: number, right = 0) => {
     const box = (await interest.boundingBox())!
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
@@ -247,7 +247,10 @@ test('answers kinks in the full list', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Notes' }).fill('Silk only')
   await page.keyboard.press('Escape')
   await expect(row).toHaveClass(/noted/)
-  await page.locator('.full-filters').getByLabel('Show').selectOption('With notes')
+  await page
+    .locator('.full-filters')
+    .getByRole('combobox', { name: /^Show/ })
+    .selectOption('With notes')
   await expect(page.locator('.full-row')).toHaveCount(1)
 
   const manage = await saveNew(page)
@@ -265,6 +268,78 @@ test('answers kinks in the full list', async ({ page }) => {
   await expect(card.getByRole('checkbox', { name: 'Masculine' })).toBeChecked()
   await card.getByRole('group', { name: /limit/ }).getByLabel('No answer').check()
   await expect(card.getByLabel('Soft limit')).not.toBeChecked()
+})
+
+test('finds kinks in the list, explains them and filters a shared profile', async ({
+  page,
+  context,
+}) => {
+  await enter(page, '/new')
+  await step(page, 'Kinks')
+  await page.getByText('Full list', { exact: true }).click()
+  const row = (name: string) => page.getByRole('listitem', { name, exact: true })
+  const search = page.getByRole('searchbox', { name: 'Search' })
+  const set = async (name: string, values: Record<string, string>) => {
+    for (const [column, value] of Object.entries(values))
+      await row(name)
+        .getByRole('slider', { name: new RegExp(`^${column}`) })
+        .press(value)
+  }
+
+  // The category menu has groups, and the search also knows types and other names.
+  await page.getByLabel('Category').selectOption('bondage/Restraints and gear')
+  await expect(row('Restraints')).toBeVisible()
+  await expect(row('Blindfolds')).toHaveCount(0)
+  await row('Restraints')
+    .getByRole('button', { name: /^Types/ })
+    .click()
+  await row('Restraints').getByLabel('Thumb cuffs').check()
+  await row('Restraints').getByLabel('Rope', { exact: true }).check()
+  await set('Restraints', { Giving: '0', Receiving: '5' })
+  await page.getByLabel('Category').selectOption('')
+  await search.fill('shibari')
+  await expect(page.locator('.full-row')).toHaveCount(1)
+  await set('Bondage - Rope', { Willingness: '4', Experience: '0' })
+  await search.fill('')
+  await set('Tickling', { Giving: '0', Receiving: '0' })
+  // This kink has no position.
+  await expect(row('Tickling').getByLabel(/^Position/)).toHaveCount(0)
+
+  await row('Gags').getByRole('button', { name: 'About Gags' }).click()
+  const info = page.getByRole('dialog', { name: 'Gags' })
+  await expect(info).toContainText('Agree on a signal')
+  // The photo comes from this site, because the content security policy blocks other sites.
+  await expect
+    .poll(() => info.getByRole('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0)
+  await expect(info.locator('figcaption')).toContainText('CC BY-SA')
+  await info.getByRole('button', { name: 'Close' }).click()
+  await expect(info).toHaveCount(0)
+
+  await page
+    .getByRole('navigation', { name: 'Jump to' })
+    .getByRole('button', { name: 'Fetish' })
+    .click()
+  await expect(page.locator('[data-category=fetish] summary')).toBeInViewport()
+
+  await saveNew(page)
+  const other = await context.newPage()
+  await other.goto(await makeShare(page, 'Sam'))
+  const list = other.getByRole('region', { name: 'Kinks' })
+  await expect(list.locator('.full-row')).toHaveCount(3)
+  await expect(list.getByText('Types: Thumb cuffs, Rope')).toBeVisible()
+  for (const [filter, name] of [
+    ['Favorites (1)', 'Restraints'],
+    ['Wants to try (1)', 'Bondage - Rope'],
+    ['Dislikes and limits (1)', 'Tickling'],
+  ] as const) {
+    await list.getByText(filter, { exact: true }).click()
+    await expect(list.locator('.full-row')).toHaveCount(1)
+    await expect(list.getByRole('listitem', { name, exact: true })).toBeVisible()
+  }
+  await list.getByRole('searchbox', { name: 'Search' }).fill('gag')
+  await list.getByRole('button', { name: 'Show all' }).click()
+  await expect(list.locator('.full-row')).toHaveCount(3)
 })
 
 test('shows safety and medical answers to other people', async ({ page, context }) => {
@@ -375,9 +450,9 @@ for (const scheme of ['light', 'dark'] as const) {
     await step(page, 'Kinks')
     await page.getByText('Full list', { exact: true }).click()
     // All rows are the same, and a check of the full list is slow.
-    await page.getByLabel('Category').selectOption('Role play')
+    await page.getByLabel('Category').selectOption('role-play')
     await page
-      .getByRole('slider', { name: /^Interest/ })
+      .getByRole('slider', { name: /^Giving/ })
       .first()
       .press('4')
     await page

@@ -7,6 +7,7 @@ import {
   type ProfileView,
   type RolePair,
 } from '@/compare'
+import { findKink } from '@/domain/catalogue'
 import type { SectionId } from '@/domain/profile'
 import { SECTION_INFO } from '@/domain/sections'
 import { useCatalogue } from '@/stores/catalogue'
@@ -14,6 +15,8 @@ import AnswerView from './AnswerView.vue'
 import BodyMapView from './BodyMapView.vue'
 import DetailsView from './DetailsView.vue'
 import GenitalsView from './GenitalsView.vue'
+import KinkInfo from './KinkInfo.vue'
+import ProfileAvatar from './ProfileAvatar.vue'
 import { describePoint } from './text'
 
 const props = defineProps<{ a: ProfileView; b: ProfileView }>()
@@ -35,7 +38,7 @@ const GROUPS: { id: KinkGroup; label: string; hint: string }[] = [
   {
     id: 'discuss',
     label: 'Talk about these',
-    hint: 'There is a limit, or your positions do not fit.',
+    hint: 'There is a limit, or you both want the same side.',
   },
   { id: 'strong', label: 'Strong matches', hint: 'You both really want these.' },
   { id: 'match', label: 'Matches', hint: 'You both like these.' },
@@ -53,6 +56,8 @@ const GROUPS: { id: KinkGroup; label: string; hint: string }[] = [
   { id: 'neutral', label: 'Everything else', hint: 'No clear match and no clear problem.' },
 ]
 const count = (id: KinkGroup) => result.value.kinks.groups[id].length
+
+const kinkOf = (id: string) => findKink(store.catalogue, id)?.kink
 
 const missingText = (id: SectionId) => {
   const who = (['a', 'b'] as const)
@@ -103,6 +108,10 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 <template>
   <div class="stack wide comparison">
     <header class="pair">
+      <div v-if="a.id || b.id" class="avatars">
+        <ProfileAvatar v-if="a.id" :id="a.id" size="large" />
+        <ProfileAvatar v-if="b.id" :id="b.id" size="large" />
+      </div>
       <h1>
         <span class="person-a">{{ names.a }}</span>{{ ' ' }}<span class="and">and</span>{{ ' '
         }}<span class="person-b">{{ names.b }}</span>
@@ -132,8 +141,9 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 
     <section class="summary">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO.presentationPreference.icon }}</span
-        >Presentation
+        <span class="icon" aria-hidden="true">{{
+          SECTION_INFO.presentationPreference.icon
+        }}</span>Presentation
       </h2>
       <ul v-if="presentation.length" class="plain">
         <li v-for="line in presentation" :key="line.text" :class="{ warning: line.bad }">
@@ -146,12 +156,17 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
     <!-- If one person did not answer or share this section, the page does not mention it. -->
     <section v-if="result.availability.genitals === 'both'" class="summary">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO.genitals.icon }}</span
-        >{{ SECTION_INFO.genitals.label }}
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO.genitals.icon }}</span>{{
+          SECTION_INFO.genitals.label
+        }}
       </h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
-          <strong class="owner">{{ names[side] }}</strong>
+          <strong class="owner"
+            ><ProfileAvatar v-if="props[side].id" :id="props[side].id!" size="small" />{{
+              names[side]
+            }}</strong
+          >
           <GenitalsView :section="props[side].profile.sections.genitals!" />
         </div>
       </div>
@@ -159,8 +174,9 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 
     <section v-for="id in ROLES" :key="id" class="summary">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span
-        >{{ SECTION_INFO[id].label }}
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span>{{
+          SECTION_INFO[id].label
+        }}
       </h2>
       <p v-if="result.availability[id] !== 'both'" class="muted">{{ missingText(id) }}</p>
       <p v-else-if="!result[id].length">
@@ -189,8 +205,7 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 
     <section class="summary">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO.kinks.icon }}</span
-        >Kinks
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO.kinks.icon }}</span>Kinks
       </h2>
       <p v-if="result.availability.kinks !== 'both'" class="muted">{{ missingText('kinks') }}</p>
       <template v-for="group in GROUPS" :key="group.id">
@@ -206,9 +221,13 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
           <div v-for="kink in result.kinks.groups[group.id]" :key="kink.id" class="answer-row">
             <h3>
               {{ kink.label }} <small class="muted">{{ kink.category }}</small>
+              {{ ' ' }}<KinkInfo v-if="kinkOf(kink.id)" :kink="kinkOf(kink.id)!" />
             </h3>
             <p v-if="kink.positionsFit === false" class="warning small">
               You both have the same position.
+            </p>
+            <p v-else-if="kink.sameSide" class="warning small">
+              You both like this, but on the same side: both to give, or both to receive.
             </p>
             <p v-if="kink.presentationFitsA === false" class="warning small">
               {{ names.a }} wants this with other gender presentations.
@@ -217,8 +236,20 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
               {{ names.b }} wants this with other gender presentations.
             </p>
             <div class="answers">
-              <AnswerView class="side-a" :answer="kink.a" :owner="names.a" />
-              <AnswerView class="side-b" :answer="kink.b" :owner="names.b" />
+              <AnswerView
+                class="side-a"
+                :answer="kink.a"
+                :variants="kinkOf(kink.id)?.variants"
+                :owner="names.a"
+                :profile-id="props.a.id"
+              />
+              <AnswerView
+                class="side-b"
+                :answer="kink.b"
+                :variants="kinkOf(kink.id)?.variants"
+                :owner="names.b"
+                :profile-id="props.b.id"
+              />
             </div>
           </div>
         </details>
@@ -229,11 +260,14 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
         <div v-for="kink in result.kinks.oneSided" :key="kink.id" class="answer-row">
           <h3>
             {{ kink.label }} <small class="muted">{{ kink.category }}</small>
+            {{ ' ' }}<KinkInfo v-if="kinkOf(kink.id)" :kink="kinkOf(kink.id)!" />
           </h3>
           <AnswerView
             :class="`side-${kink.answeredBy}`"
             :answer="kink.answer"
+            :variants="kinkOf(kink.id)?.variants"
             :owner="names[kink.answeredBy]"
+            :profile-id="props[kink.answeredBy].id"
           />
         </div>
       </details>
@@ -241,12 +275,17 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 
     <section v-for="map in MAPS.filter((item) => inUse(item.id))" :key="map.id" class="summary">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO[map.id].icon }}</span
-        >{{ SECTION_INFO[map.id].label }}
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[map.id].icon }}</span>{{
+          SECTION_INFO[map.id].label
+        }}
       </h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`" class="stack">
-          <strong class="owner">{{ names[side] }}</strong>
+          <strong class="owner"
+            ><ProfileAvatar v-if="props[side].id" :id="props[side].id!" size="small" />{{
+              names[side]
+            }}</strong
+          >
           <BodyMapView
             v-if="props[side].profile.sections[map.id]"
             :map="props[side].profile.sections[map.id]!"
@@ -261,12 +300,17 @@ const unused = computed(() => [...MAPS.map((map) => map.id), ...TEXTS].filter((i
 
     <section v-for="id in TEXTS.filter(inUse)" :key="id" class="summary">
       <h2>
-        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span
-        >{{ SECTION_INFO[id].label }}
+        <span class="icon" aria-hidden="true">{{ SECTION_INFO[id].icon }}</span>{{
+          SECTION_INFO[id].label
+        }}
       </h2>
       <div class="answers">
         <div v-for="side in ['a', 'b'] as const" :key="side" :class="`side-${side}`">
-          <strong class="owner">{{ names[side] }}</strong>
+          <strong class="owner"
+            ><ProfileAvatar v-if="props[side].id" :id="props[side].id!" size="small" />{{
+              names[side]
+            }}</strong
+          >
           <DetailsView
             v-if="props[side].profile.sections[id]"
             :id="id"

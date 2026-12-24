@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ScaleStep } from '@/domain/catalogue'
+import type { Option, ScaleStep } from '@/domain/catalogue'
 import type { KinkAnswer } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
+import ProfileAvatar from './ProfileAvatar.vue'
 import { labelsOf } from './text'
 
-const props = defineProps<{ answer: KinkAnswer; owner?: string }>()
+const props = defineProps<{
+  answer: KinkAnswer
+  variants?: Option[]
+  owner?: string
+  profileId?: string
+}>()
 const { parameters } = useCatalogue()
 
 interface ScaleRow {
@@ -15,16 +21,25 @@ interface ScaleRow {
   steps: ScaleStep[]
 }
 const scales = computed(() =>
-  (['interest', 'willingness', 'experience'] as const).flatMap((id): ScaleRow[] => {
-    const value = props.answer[id]
+  (
+    [
+      ['Giving', 'interestGiving', 'interest'],
+      ['Receiving', 'interestReceiving', 'interest'],
+      ['Willingness', 'willingness', 'willingness'],
+      ['Experience', 'experience', 'experience'],
+    ] as const
+  ).flatMap(([name, field, scale]): ScaleRow[] => {
+    const value = props.answer[field]
     if (value === undefined) return []
-    const name = id[0]!.toUpperCase() + id.slice(1)
     if (value === 'na') return [{ name, value: 'N/A', label: 'Does not apply', steps: [] }]
-    const steps = parameters.scales[id]
+    const steps = parameters.scales[scale]
     return [{ name, value, label: steps.find((step) => step.value === value)?.label ?? '', steps }]
   }),
 )
 const facts = computed(() => [
+  ...(props.answer.variants?.length
+    ? [`Types: ${labelsOf(props.variants ?? [], props.answer.variants).join(', ')}`]
+    : []),
   ...labelsOf(parameters.kinkPositions, props.answer.position && [props.answer.position]).map(
     (label) => `Position: ${label}`,
   ),
@@ -36,7 +51,9 @@ const facts = computed(() => [
 
 <template>
   <div class="answer">
-    <strong v-if="owner" class="owner">{{ owner }}</strong>
+    <strong v-if="owner" class="owner"
+      ><ProfileAvatar v-if="profileId" :id="profileId" size="small" />{{ owner }}</strong
+    >
     <span v-if="answer.limit" class="limit" :data-limit="answer.limit">
       {{ labelsOf(parameters.limits, [answer.limit])[0] }}
     </span>

@@ -1,16 +1,25 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { Kink } from '@/domain/catalogue'
+import {
+  groupKinks,
+  isInSection,
+  matchesSearch,
+  type Kink,
+  type KinkSection,
+} from '@/domain/catalogue'
 import { isBlank, isKinkAnswered } from '@/domain/profile'
 import { useCatalogue } from '@/stores/catalogue'
 import { useEditor } from '@/stores/editor'
 import KinkRow from './KinkRow.vue'
+import KinkSections from './KinkSections.vue'
 import NotesDialog from './NotesDialog.vue'
+import SectionSelect from './SectionSelect.vue'
 
 type Show = 'all' | 'open' | 'answered' | 'notes'
 const store = useCatalogue()
 const editor = useEditor()
-const categoryId = ref('')
+const query = ref('')
+const place = ref('')
 const show = ref<Show>('all')
 const noteFor = ref<Kink | null>(null)
 
@@ -28,20 +37,21 @@ function filter() {
   shown.value = show.value === 'all' ? null : new Set(ids.filter(TESTS[show.value]))
 }
 
-const groups = computed(() =>
-  store.catalogue.categories
-    .filter((category) => !categoryId.value || category.id === categoryId.value)
-    .map((category) => ({
-      id: category.id,
-      label: category.label,
-      kinks: category.kinks.filter(
-        (kink) => !kink.archived && (!shown.value || shown.value.has(kink.id)),
-      ),
-    }))
-    .filter((group) => group.kinks.length),
+const isOpen = (kink: Kink) => !kink.archived
+const all = computed(() => groupKinks(store.catalogue, isOpen))
+const sections = computed(() =>
+  groupKinks(
+    store.catalogue,
+    (kink, category) =>
+      isOpen(kink) &&
+      (!shown.value || shown.value.has(kink.id)) &&
+      isInSection(kink, category, place.value) &&
+      matchesSearch(kink, category, query.value),
+  ),
 )
-const count = (kinks: Kink[]) => {
+const count = (section: KinkSection) => {
   const current = answers()
+  const kinks = section.groups.flatMap((group) => group.kinks)
   return kinks.filter((kink) => isKinkAnswered(current[kink.id])).length
 }
 </script>
@@ -50,14 +60,10 @@ const count = (kinks: Kink[]) => {
   <div class="stack">
     <div class="browse-bar full-filters">
       <label class="field inline">
-        <span>Category</span>
-        <select v-model="categoryId">
-          <option value="">All categories</option>
-          <option v-for="c in store.catalogue.categories" :key="c.id" :value="c.id">
-            {{ c.label }}
-          </option>
-        </select>
+        <span>Search</span>
+        <input v-model="query" type="search" autocomplete="off" />
       </label>
+      <SectionSelect v-model="place" :sections="all" />
       <label class="field inline">
         <span>Show</span>
         <select v-model="show" @change="filter">
@@ -77,20 +83,13 @@ const count = (kinks: Kink[]) => {
       <span><i class="answered" />Answered</span>
       <span><i class="noted" />Has notes</span>
     </p>
-    <p v-if="!groups.length">No kinks to show here.</p>
-    <section v-for="group in groups" :key="group.id" class="full-group">
-      <h2>
-        {{ group.label }}
-        <small class="muted">{{ count(group.kinks) }} of {{ group.kinks.length }} answered</small>
-      </h2>
-      <div class="full-head" aria-hidden="true">
-        <span>Kink</span><span>Interest</span><span>Willing</span><span>Experience</span
-        ><span>Limit</span><span>Position</span><span>Partners</span><span>Notes</span>
-      </div>
-      <ul class="full-list">
-        <KinkRow v-for="kink in group.kinks" :key="kink.id" :kink="kink" @notes="noteFor = kink" />
-      </ul>
-    </section>
+    <p v-if="!sections.length">No kinks to show here.</p>
+    <KinkSections :sections="sections">
+      <template #count="{ section }">
+        {{ count(section) }} of {{ section.count }} answered
+      </template>
+      <template #row="{ kink }"><KinkRow :kink="kink" @notes="noteFor = kink" /></template>
+    </KinkSections>
     <NotesDialog v-if="noteFor" :key="noteFor.id" :kink="noteFor" @close="noteFor = null" />
   </div>
 </template>

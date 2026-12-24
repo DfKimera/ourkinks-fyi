@@ -1,6 +1,14 @@
 import { z } from 'zod'
 import { BODY_LEVELS } from './body'
 
+const image = z.looseObject({
+  /** A path on this site. The application does not load images from other sites. */
+  src: z.string().regex(/^\/kinks\/[a-z0-9-]+\.webp$/),
+  alt: z.string(),
+  credit: z.string(),
+  license: z.string(),
+  source: z.string().regex(/^https:\/\//),
+})
 const option = z.looseObject({ id: z.string(), label: z.string() })
 const role = option.extend({ value: z.number() })
 const scale = z.array(z.looseObject({ value: z.number(), label: z.string(), color: z.string() }))
@@ -20,6 +28,12 @@ export const catalogueSchema = z.looseObject({
           description: z.string().nullable(),
           aliases: z.array(z.string()),
           archived: z.boolean(),
+          // A catalogue from before version 2 does not have these fields.
+          group: z.string().nullable().default(null),
+          explanation: z.string().nullable().default(null),
+          hasPosition: z.boolean().default(true),
+          variants: z.array(option).default([]),
+          image: image.nullable().default(null),
         }),
       ),
     }),
@@ -64,22 +78,74 @@ const simplify = (text: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 
-/** Finds kinks where the label, aliases or category contain all the words. */
+/** Tells if the label, aliases, types or category contain all the words. A blank text is always true. */
+export function matchesSearch(kink: Kink, category: Category, query: string): boolean {
+  const words = simplify(query).split(' ').filter(Boolean)
+  if (!words.length) return true
+  const names = [kink.label, ...kink.aliases, ...kink.variants.map((variant) => variant.label)]
+  const haystack = simplify([...names, category.label].join(' '))
+  return words.every((word) => haystack.includes(word))
+}
+
 export function searchKinks(
   catalogue: Catalogue,
   query: string,
 ): { kink: Kink; category: Category }[] {
-  const words = simplify(query).split(' ').filter(Boolean)
-  if (words.length === 0) return []
+  if (!simplify(query)) return []
   return catalogue.categories.flatMap((category) =>
     category.kinks
-      .filter((kink) => {
-        const haystack = simplify([kink.label, ...kink.aliases, category.label].join(' '))
-        return !kink.archived && words.every((word) => haystack.includes(word))
-      })
+      .filter((kink) => !kink.archived && matchesSearch(kink, category, query))
       .map((kink) => ({ kink, category })),
   )
 }
+
+/** A place is a category ID, or a category ID and a group: `id/group`. Blank is all. */
+export const isInSection = (kink: Kink, category: Category, place: string) =>
+  !place || place === category.id || place === `${category.id}/${kink.group ?? ''}`
+
+/** A kink that is in a profile but not in the catalogue, because the catalogue is older. */
+export const unknownKink = (id: string, label: string): Kink => ({
+  id,
+  label,
+  description: null,
+  aliases: [],
+  archived: false,
+  group: null,
+  explanation: null,
+  hasPosition: true,
+  variants: [],
+  image: null,
+})
+
+export interface KinkSection {
+  id: string
+  label: string
+  groups: { label: string | null; kinks: Kink[] }[]
+  count: number
+}
+
+/** Puts the kinks that pass the test in categories and groups. Blank ones are not in the result. */
+export function groupKinks(
+  catalogue: Catalogue,
+  test: (kink: Kink, category: Category) => boolean,
+) {
+  return catalogue.categories.flatMap((category): KinkSection[] => {
+    const groups: KinkSection['groups'] = []
+    let count = 0
+    for (const kink of category.kinks) {
+      if (!test(kink, category)) continue
+      let group = groups.find((item) => item.label === kink.group)
+      if (!group) groups.push((group = { label: kink.group, kinks: [] }))
+      group.kinks.push(kink)
+      count++
+    }
+    return count ? [{ id: category.id, label: category.label, groups, count }] : []
+  })
+}
+
+/** Categories that have kinks to answer. */
+export const activeCategories = (catalogue: Catalogue) =>
+  catalogue.categories.filter((category) => category.kinks.some((kink) => !kink.archived))
 
 export function findKink(catalogue: Catalogue, id: string) {
   for (const category of catalogue.categories) {

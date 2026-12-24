@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
+import ProfileAvatar from '@/components/ProfileAvatar.vue'
 import ProfileSummary from '@/components/ProfileSummary.vue'
 import SourcePicker, { type Source } from '@/components/SourcePicker.vue'
 import { SCHEMA_VERSION } from '@/domain/profile'
@@ -20,7 +21,10 @@ function edit() {
   <div class="page stack wide">
     <template v-if="source">
       <header class="stack">
-        <h1>{{ source.view.profile.sections.identity?.alias || 'Profile file' }}</h1>
+        <div class="named">
+          <ProfileAvatar v-if="source.view.id" :id="source.view.id" size="large" />
+          <h1>{{ source.view.profile.sections.identity?.alias || 'Profile file' }}</h1>
+        </div>
         <div class="actions">
           <button
             v-if="!source.view.hidden.length && source.view.profile.schemaVersion <= SCHEMA_VERSION"

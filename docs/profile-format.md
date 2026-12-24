@@ -1,11 +1,11 @@
 # Profile format
 
-This document describes schema version 1. The code is in `frontend/src/domain/`.
+This document describes schema version 2. The code is in `frontend/src/domain/`.
 
 ```json
 {
   "format": "ourkinks-profile",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "sections": { "identity": { "alias": "Fox" } }
 }
 ```
@@ -49,15 +49,34 @@ This section is discreet. A share view does not say that it is hidden. A compari
 | Field | Values |
 |---|---|
 | `label` | A copy of the kink name at the time of the answer |
-| `interest`, `experience`, `willingness` | 0 to 5. `interest` can also be `"na"`. |
+| `interestGiving`, `interestReceiving` | 0 to 5, or `"na"`. Giving: the user does it to, or for, another person. Receiving: another person does it to the user. |
+| `experience`, `willingness` | 0 to 5 |
 | `limit` | `"soft"` or `"hard"` |
 | `position` | `top`, `bottom`, `both`, `unsure`, `neither`, `na` |
 | `presentations` | `masculine`, `feminine`, `androgynous` |
+| `variants` | IDs of the types that the user likes, if the kink has types |
 | `notes` | Text |
+
+A kink with `hasPosition: false` in the catalogue does not ask for a position. Views and comparisons ignore an old position for it.
 
 ### Body maps
 
 Levels are `avoid`, `ask`, `ok` and `please`. A stroke is `{ view, level, width, points }`. `view` is `front`, `back` or `soles`. `points` is a flat list `[x1, y1, x2, y2, ...]`. Coordinates and width are fractions of the view width and height, from 0 to 1.
+
+## Versions
+
+### Version 2
+
+- `interest` is now `interestGiving` and `interestReceiving`. If the position was `top`, the old value goes to giving. If it was `bottom`, it goes to receiving. For all other answers, it goes to both.
+- Some kinks are now one kink with types. `domain/joinedKinks.ts` has the list. The new answer has:
+  - the highest scores of the old answers, but not the interest or willingness of a hard limit,
+  - the types that had an interest or a willingness of 1 or more and no limit,
+  - the old notes, each with the old name.
+- A limit does not get lost. If all old answers were limits, the new answer is a limit too, and a hard limit wins. If only some were limits, the new answer is a soft limit and the notes tell which types had the limit.
+
+## Avatar
+
+Each profile has an animal picture. `domain/avatar.ts` makes it from the profile ID, not from a key. The ID is in each link, so all links of a profile show the same animal. Two profiles can have the same picture by chance. Do not use it as proof of who made a profile. Do not change the order of the lists in that file.
 
 ## Files
 

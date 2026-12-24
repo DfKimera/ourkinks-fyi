@@ -11,6 +11,7 @@ import ChoiceInput from './ChoiceInput.vue'
 import { formatOwner } from '@/crypto/links'
 import CopyField from './CopyField.vue'
 import PasswordSetting from './PasswordSetting.vue'
+import ProfileAvatar from './ProfileAvatar.vue'
 import { errorText } from './text'
 
 const editor = useEditor()
@@ -96,6 +97,13 @@ const removeProfile = () => {
 
 <template>
   <div class="stack wide">
+    <div class="named">
+      <ProfileAvatar :id="editor.link!.profileId" size="large" />
+      <p>
+        This animal is the picture of this profile. Everyone with a link sees the same one, so you
+        can tell profiles with similar names apart.
+      </p>
+    </div>
     <section class="stack">
       <h2>Your management link</h2>
       <p>

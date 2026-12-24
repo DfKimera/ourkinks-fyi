@@ -1,143 +1,103 @@
 {
-  "version": 1,
-  "publishedAt": "2026-12-23T00:00:00Z",
+  "version": 2,
+  "publishedAt": "2026-12-24T00:00:00Z",
   "categories": [
+    {
+      "id": "intimacy",
+      "label": "Intimacy and touch",
+      "description": null,
+      "kinks": [
+        {
+          "id": "kissing",
+          "label": "Kissing",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Touch",
+          "explanation": "Kissing on the mouth or body. Some people keep it for certain partners, so it is good to ask.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "caressing",
+          "label": "Caressing",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Touch",
+          "explanation": "Slow, gentle touch with the hands or fingertips. It can be sexual or only comforting.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "massage",
+          "label": "Massage",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Touch",
+          "explanation": "Firm or gentle work on the muscles, to relax or to lead into something more.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "tickling",
+          "label": "Tickling",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Touch",
+          "explanation": "Light touch that causes laughter or squirming. It can be playful or, with bondage, very intense.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "nipple-play-sexual-only",
+          "label": "Nipple Play",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Touch",
+          "explanation": "Touch, licking or gentle pinching of the nipples for pleasure. For pain, see “Nipple Torture”.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "talking-dirty",
+          "label": "Talking Dirty",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Mood",
+          "explanation": "Sexual words before or during play: descriptions, orders, praise or insults. Agree on words that are not welcome.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "teasing",
+          "label": "Teasing",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Mood",
+          "explanation": "Building arousal slowly and holding back on purpose, with touch, words or clothing.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
     {
       "id": "sex",
       "label": "Sex",
       "description": null,
       "kinks": [
-        {
-          "id": "anal-sex",
-          "label": "Anal Sex",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "analingus-rimming",
-          "label": "Analingus/rimming",
-          "description": null,
-          "aliases": [
-            "Rimming",
-            "Anilingus"
-          ],
-          "archived": false
-        },
-        {
-          "id": "anal-beads",
-          "label": "Anal Beads",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "breast-sex-titty-fuck",
-          "label": "Breast Sex (titty fuck)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "butt-plugs-small",
-          "label": "Butt Plugs - Small",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "butt-plugs-medium",
-          "label": "Butt Plugs - Medium",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "butt-plugs-large",
-          "label": "Butt Plugs - Large",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "camming-performing-in-front-of-webcam",
-          "label": "Camming (performing in front of webcam)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cock-rings",
-          "label": "Cock Rings",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "creampies",
-          "label": "Creampies",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cunnilingus",
-          "label": "Cunnilingus",
-          "description": null,
-          "aliases": [
-            "Oral"
-          ],
-          "archived": false
-        },
-        {
-          "id": "deep-throating-includes-strap-on",
-          "label": "Deep Throating (includes strap-on)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "dildo-anal",
-          "label": "Dildo - Anal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "dildo-oral",
-          "label": "Dildo - Oral",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "dildo-vaginal",
-          "label": "Dildo - Vaginal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "double-penetration-dildo",
-          "label": "Double Penetration - Dildo",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "double-penetration-multiple-partners",
-          "label": "Double Penetration - Multiple Partners",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "face-riding",
-          "label": "Face Riding",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
         {
           "id": "fellatio",
           "label": "Fellatio",
@@ -146,797 +106,712 @@
             "Blow job",
             "Oral"
           ],
-          "archived": false
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Oral sex on a penis.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "finger-sex",
-          "label": "Finger Sex",
+          "id": "cunnilingus",
+          "label": "Cunnilingus",
+          "description": null,
+          "aliases": [
+            "Oral"
+          ],
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Oral sex on a vulva.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "analingus-rimming",
+          "label": "Analingus / Rimming",
+          "description": null,
+          "aliases": [
+            "Rimming",
+            "Anilingus"
+          ],
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Oral sex on the anus. It can spread infections, so clean first or use a dental dam.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "deep-throating-includes-strap-on",
+          "label": "Deep Throating",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Taking a penis or toy deep into the throat. The person who receives must be able to stop at any time.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "fisting-anal",
-          "label": "Fisting (anal)",
+          "id": "face-riding",
+          "label": "Face Riding",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "One person moves their genitals against the face of the other person, who usually lies down.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "fisting-vaginal",
-          "label": "Fisting (vaginal)",
+          "id": "queening-receiving",
+          "label": "Face Sitting",
           "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "food-used-during-sex-penetration",
-          "label": "Food (used during sex/penetration)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "forced-bisexuality",
-          "label": "Forced Bisexuality",
-          "description": "Sexual acts with people of a gender that you do not usually choose.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "forced-to-watch",
-          "label": "Forced to Watch",
-          "description": "Other people have sex and you do not take part.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "gang-bang",
-          "label": "Gang Bang",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "gates-of-hell",
-          "label": "Gates of Hell",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "glory-hole",
-          "label": "Glory Hole",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "aliases": [
+            "Queening"
+          ],
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "One person sits on the face of the other, often for oral sex. Agree on a tap signal, because the person below cannot speak.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "hand-job",
           "label": "Hand Job",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Stimulating a penis with the hand.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "massage",
-          "label": "Massage",
+          "id": "finger-sex",
+          "label": "Finger Sex",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Stimulating or penetrating a vagina or anus with the fingers.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "menstruation-sex",
-          "label": "Sex during menstruation",
-          "description": "Includes oral sex (\"red wings\").",
+          "id": "breast-sex-titty-fuck",
+          "label": "Breast Sex",
+          "description": "Also called “titty fuck”",
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Oral and hands",
+          "explanation": "Rubbing a penis or toy between the breasts.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "nipple-play-sexual-only",
-          "label": "Nipple Play (sexual only)",
+          "id": "cock-worship",
+          "label": "Cock Worship",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Worship",
+          "explanation": "Giving a penis or strap-on slow, devoted attention with the mouth, hands or words. It often has a power element.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "orgy-group-sex",
-          "label": "Orgy/Group Sex",
+          "id": "pussy-worship",
+          "label": "Pussy Worship",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Worship",
+          "explanation": "Giving a vulva slow, devoted attention with the mouth, hands or words. It often has a power element.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "outside-outdoor-sex",
-          "label": "Outside/Outdoor Sex",
+          "id": "anal-sex",
+          "label": "Anal Sex",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "Penetration of the anus with a penis or toy. Go slowly and use a lot of lubricant.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "pegging",
           "label": "Pegging",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "Anal penetration with a strap-on, usually by a woman with a man.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "public-discreet",
-          "label": "Public (discreet)",
+          "id": "strap-ons",
+          "label": "Strap-Ons",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "A dildo that is held in a harness, so that a person of any gender can penetrate a partner.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/strap-ons.webp",
+            "alt": "A clear strap-on harness with a purple dildo",
+            "credit": "Bushytails",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Clear_harness_with_purple_dildo_01.jpg"
+          }
         },
         {
-          "id": "public-overt",
-          "label": "Public (overt)",
+          "id": "fisting-anal",
+          "label": "Fisting - Anal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "Slowly putting a full hand into the anus. It needs time, trust, gloves and a lot of lubricant.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "queening-receiving",
-          "label": "Queening (receiving)",
+          "id": "fisting-vaginal",
+          "label": "Fisting - Vaginal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "Slowly putting a full hand into the vagina. It needs time, trust and a lot of lubricant.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "talking-dirty",
-          "label": "Talking dirty",
+          "id": "double-penetration-dildo",
+          "label": "Double Penetration - Dildo",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "teasing",
-          "label": "Teasing",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "threesome",
-          "label": "Threesome",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "toys",
-          "label": "Toys",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "Two penetrations at the same time, where at least one is a toy.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "triple-penetration-dildo",
           "label": "Triple Penetration - Dildo",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Penetration",
+          "explanation": "Three penetrations at the same time, where at least one is a toy.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "triple-penetration-multiple-partners",
-          "label": "Triple Penetration - Multiple Partners",
+          "id": "toys",
+          "label": "Toys",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Toys",
+          "explanation": "Any toys used for sex. The items below are for specific types.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "vibrators",
           "label": "Vibrators",
           "description": null,
           "aliases": [],
-          "archived": false
-        }
-      ]
-    },
-    {
-      "id": "bondage",
-      "label": "Bondage",
-      "description": null,
-      "kinks": [
-        {
-          "id": "bondage-full-body",
-          "label": "Bondage - Full body",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Toys",
+          "explanation": "Toys that vibrate, for use on the outside or inside of the body.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/vibrators.webp",
+            "alt": "A pink vibrator next to its box",
+            "credit": "Morderska",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Designers_Vibrator_by_Fun_Factory.jpg"
+          }
         },
         {
-          "id": "bondage-basic-rope",
-          "label": "Bondage - Basic rope",
+          "id": "dildos",
+          "label": "Dildos",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "bondage-intricate-rope",
-          "label": "Bondage - Intricate Rope",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "bondage-mental",
-          "label": "Bondage - Mental",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "bondage-outdoors",
-          "label": "Bondage - Outdoors",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "bondage-private",
-          "label": "Bondage - Private",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "bondage-public",
-          "label": "Bondage - Public",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "boxing-closeting",
-          "label": "Boxing / Closeting",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "breast-bondage",
-          "label": "Breast Bondage",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "caging",
-          "label": "Caging",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "chains",
-          "label": "Chains",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "crucifixion",
-          "label": "Crucifixion",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cuffs",
-          "label": "Cuffs",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "genital-bondage",
-          "label": "Genital bondage",
-          "description": "Bondage that focuses on the genitals.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "manacles",
-          "label": "Manacles",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "mummification",
-          "label": "Mummification",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "restraint-duration-up-to-1-hour",
-          "label": "Restraint duration - Up to 1 hour",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "restraint-duration-minutes",
-          "label": "Restraint duration - Only minutes",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "restraint-duration-several-hours",
-          "label": "Restraint duration - Several hours",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "restraint-duration-multiple-days",
-          "label": "Restraint duration - Multiple days",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "restraint-duration-overnight",
-          "label": "Restraint duration - Overnight or full day",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "restraint-in-public-under-clothes",
-          "label": "Restraint in public - under clothes",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "saran-wrap",
-          "label": "Saran Wrap",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "shackles",
-          "label": "Shackles",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "spreader-bars",
-          "label": "Spreader Bars",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "strait-jacket",
-          "label": "Strait Jacket",
-          "description": null,
-          "aliases": [
-            "Straight jacket"
+          "archived": false,
+          "group": "Toys",
+          "explanation": "Toys for penetration that do not vibrate.",
+          "hasPosition": false,
+          "variants": [
+            {
+              "id": "anal",
+              "label": "Anal"
+            },
+            {
+              "id": "oral",
+              "label": "Oral"
+            },
+            {
+              "id": "vaginal",
+              "label": "Vaginal"
+            }
           ],
-          "archived": false
+          "image": {
+            "src": "/kinks/dildos.webp",
+            "alt": "A glass dildo with a red pattern",
+            "credit": "JennyD",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Glass_Dildo.JPG"
+          }
         },
         {
-          "id": "stocks",
-          "label": "Stocks",
+          "id": "butt-plugs",
+          "label": "Butt Plugs",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "suspension",
-          "label": "Suspension",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "suspension-horizontal",
-          "label": "Suspension - Horizontal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "suspension-inverted",
-          "label": "Suspension - Inverted",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "vacu-seal",
-          "label": "Vacu-seal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "whipping-post",
-          "label": "Whipping Post",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        }
-      ]
-    },
-    {
-      "id": "sm",
-      "label": "S&M",
-      "description": null,
-      "kinks": [
-        {
-          "id": "abrasion",
-          "label": "Abrasion",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "asphyxiation",
-          "label": "Asphyxiation",
-          "description": null,
-          "aliases": [
-            "Breath play"
+          "archived": false,
+          "group": "Toys",
+          "explanation": "Toys that stay in the anus. They have a wide base, so that they cannot slip inside.",
+          "hasPosition": false,
+          "variants": [
+            {
+              "id": "small",
+              "label": "Small"
+            },
+            {
+              "id": "medium",
+              "label": "Medium"
+            },
+            {
+              "id": "large",
+              "label": "Large"
+            }
           ],
-          "archived": false
+          "image": {
+            "src": "/kinks/butt-plugs.webp",
+            "alt": "Two purple butt plugs, with the sizes next to them",
+            "credit": "Sciencia58",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Butt-Plug_2.jpg"
+          }
         },
         {
-          "id": "ball-stretching",
-          "label": "Ball Stretching",
+          "id": "anal-beads",
+          "label": "Anal Beads",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Toys",
+          "explanation": "A string or rod of beads that goes into the anus and is pulled out slowly. It must have a ring or wide base.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/anal-beads.webp",
+            "alt": "A purple string of anal beads with a ring at the end",
+            "credit": "Marc66",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:01_AK.jpg"
+          }
         },
         {
-          "id": "bastinado",
-          "label": "Bastinado",
-          "description": "Beating the soles of the feet.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "beating-hard",
-          "label": "Beating - hard",
+          "id": "cock-rings",
+          "label": "Cock Rings",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Toys",
+          "explanation": "Rings around the base of the penis, sometimes with the testicles, for a longer or firmer erection. Do not wear one for more than 30 minutes.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/cock-rings.webp",
+            "alt": "A plain aluminium cock ring",
+            "credit": "Marc66",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Alu-Cock-Ring.jpg"
+          }
         },
         {
-          "id": "beating-soft",
-          "label": "Beating - soft",
+          "id": "outside-outdoor-sex",
+          "label": "Outside/Outdoor Sex",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "Sex in the open air, for example in nature or a garden.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "biting",
-          "label": "Biting",
+          "id": "public-discreet",
+          "label": "Public Sex - Discreet",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "Sexual acts in a public place in a way that other people do not notice. Other people did not consent to see it, and it can be illegal.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "breast-chest-torture",
-          "label": "Breast/Chest torture",
+          "id": "public-overt",
+          "label": "Public Sex - Overt",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "Sexual acts where other people can see them. Keep it to places where everyone agreed, such as a club.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "breath-control",
-          "label": "Breath Control",
-          "description": null,
-          "aliases": [
-            "Breath play"
-          ],
-          "archived": false
-        },
-        {
-          "id": "catheterization",
-          "label": "Catheterization",
+          "id": "glory-hole",
+          "label": "Glory Hole",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "Sex through a hole in a wall or screen, where the partners do not see each other.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "choking",
-          "label": "Choking",
-          "description": null,
+          "id": "food-used-during-sex-penetration",
+          "label": "Food Play",
+          "description": "Food used during sex or penetration",
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cock-and-ball-torture",
-          "label": "Cock and Ball Torture",
-          "description": null,
-          "aliases": [
-            "CBT"
-          ],
-          "archived": false
-        },
-        {
-          "id": "dilation-anal",
-          "label": "Dilation - Anal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "dilation-vaginal",
-          "label": "Dilation - Vaginal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "dilation-testicle",
-          "label": "Dilation - Testicle",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "face-slapping-light",
-          "label": "Face Slapping - Light",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "face-slapping-hard",
-          "label": "Face Slapping - Hard",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "fireplay",
-          "label": "Fireplay",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "hair-pulling",
-          "label": "Hair pulling",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "led-by-hair",
-          "label": "Led by Hair",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "kicking",
-          "label": "Kicking",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "nipple-torture",
-          "label": "Nipple Torture",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "pinching",
-          "label": "Pinching",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "punching-light",
-          "label": "Punching - Light",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "punching-hard",
-          "label": "Punching - Hard",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "pussy-torture",
-          "label": "Pussy torture",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "scratching",
-          "label": "Scratching",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "spanking-on-all-fours",
-          "label": "Spanking - on all fours",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "spanking-over-knee",
-          "label": "Spanking - over knee",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "spanking-hard",
-          "label": "Spanking hard",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "spanking-soft",
-          "label": "Spanking soft",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "trampling",
-          "label": "Trampling",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        }
-      ]
-    },
-    {
-      "id": "fetish",
-      "label": "Fetish",
-      "description": null,
-      "kinks": [
-        {
-          "id": "barosmia",
-          "label": "Barosmia",
-          "description": "Arousal from a scent or smell.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "boot-worship-boot-blacking",
-          "label": "Boot Worship/Boot Blacking",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "branding",
-          "label": "Branding",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "brown-showers",
-          "label": "Brown Showers",
-          "description": null,
-          "aliases": [
-            "Scat"
-          ],
-          "archived": false
-        },
-        {
-          "id": "chamber-pots",
-          "label": "Chamber Pots",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "corsets",
-          "label": "Corsets",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cross-dressing",
-          "label": "Cross-Dressing",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "diapers",
-          "label": "Diapers",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "Food on or in the body during sex. Keep sugar and oil away from the vagina and condoms.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "dirty-sex",
           "label": "Dirty Sex",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "Messy sex, for example without washing first or with a lot of sweat and fluids.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "douching",
-          "label": "Douching",
-          "description": null,
+          "id": "forced-bisexuality",
+          "label": "Forced Bisexuality",
+          "description": "Sexual acts with people of a gender that you do not usually choose",
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places and situations",
+          "explanation": "A consensual scene where one person is “made” to do sexual acts with a gender that they do not usually choose.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "enemas-for-cleansing-purposes",
-          "label": "Enemas - for cleansing purposes",
+          "id": "butt-plugs-small",
+          "label": "Butt Plugs - Small",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "enemas-for-punishment-retention-purposes",
-          "label": "Enemas - for punishment/retention purposes",
+          "id": "butt-plugs-medium",
+          "label": "Butt Plugs - Medium",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "erotic-dancing-private-includes-belly-dancing-and-stripping",
-          "label": "Erotic Dancing - Private (Includes Belly Dancing & stripping)",
+          "id": "butt-plugs-large",
+          "label": "Butt Plugs - Large",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "erotic-dancing-public-audience-includes-belly-dancing-and-stripping",
-          "label": "Erotic Dancing - Public/audience (Includes Belly Dancing & stripping)",
+          "id": "camming-performing-in-front-of-webcam",
+          "label": "Camming (performing in front of webcam)",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "exhibitionism",
-          "label": "Exhibitionism",
+          "id": "dildo-anal",
+          "label": "Dildo - Anal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "feathers-fur-wearing",
-          "label": "Feathers/Fur (wearing)",
+          "id": "dildo-oral",
+          "label": "Dildo - Oral",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "foot-play-and-worship",
-          "label": "Foot Play & Worship",
+          "id": "dildo-vaginal",
+          "label": "Dildo - Vaginal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "gates-of-hell",
+          "label": "Gates of Hell",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "group-sex",
+      "label": "Group Sex",
+      "description": null,
+      "kinks": [
+        {
+          "id": "threesome",
+          "label": "Threesome",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Together",
+          "explanation": "Sex between three people.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "orgy-group-sex",
+          "label": "Orgy / Group Sex",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Together",
+          "explanation": "Sex between many people in the same space, with changing partners.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "gang-bang",
+          "label": "Gang Bang",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Together",
+          "explanation": "One person has sex with several people, one after the other or at the same time.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "double-penetration-multiple-partners",
+          "label": "Double Penetration - Multiple partners",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Together",
+          "explanation": "Two partners penetrate one person at the same time.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "triple-penetration-multiple-partners",
+          "label": "Triple Penetration - Multiple partners",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Together",
+          "explanation": "Three partners penetrate one person at the same time.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-to-watch",
+          "label": "Forced to Watch",
+          "description": "Other people have sex and you do not take part",
+          "aliases": [],
+          "archived": false,
+          "group": "Watching",
+          "explanation": "A consensual scene where one person must watch others and cannot join.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "sexual-fluids",
+      "label": "Sexual fluids",
+      "description": null,
+      "kinks": [
+        {
+          "id": "creampies",
+          "label": "Creampies",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Cum",
+          "explanation": "Ejaculation inside the vagina or anus without a condom. Talk about STIs and pregnancy first.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "swallowing-semen",
+          "label": "Swallowing Semen",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Cum",
+          "explanation": "Swallowing semen after oral sex.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "cum-drinking",
+          "label": "Cum Drinking",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Cum",
+          "explanation": "Drinking semen that was collected, for example from a glass, a condom or the body.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "squirting",
+          "label": "Squirting",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Other fluids",
+          "explanation": "The release of fluid from the vulva during arousal or orgasm. Not everyone can do this.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "spitting",
+          "label": "Spitting / Saliva Play",
+          "description": null,
+          "aliases": [
+            "Drool"
+          ],
+          "archived": false,
+          "group": "Other fluids",
+          "explanation": "Spitting on a partner or into their mouth, or play with saliva.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "menstruation-sex",
+          "label": "Sex During Menstruation",
+          "description": "Includes oral sex (“red wings”)",
+          "aliases": [],
+          "archived": false,
+          "group": "Other fluids",
+          "explanation": "Sex while a partner has their period. Blood can carry infections, so talk about protection.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "golden-showers-external",
-          "label": "Golden Showers - External",
-          "description": "To be peed on, but not to drink.",
+          "label": "Golden Showers - On the body",
+          "description": "To be peed on, but not to drink",
           "aliases": [
             "Watersports",
             "Piss"
           ],
-          "archived": false
+          "archived": false,
+          "group": "Toilet play",
+          "explanation": "Peeing on a partner’s body.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "golden-showers-drinking",
@@ -946,252 +821,1827 @@
             "Watersports",
             "Piss"
           ],
-          "archived": false
+          "archived": false,
+          "group": "Toilet play",
+          "explanation": "Drinking urine. It can carry infections and some medications.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "gun-play",
-          "label": "Gun Play",
+          "id": "brown-showers",
+          "label": "Brown Showers",
           "description": null,
-          "aliases": [],
-          "archived": false
+          "aliases": [
+            "Scat"
+          ],
+          "archived": false,
+          "group": "Toilet play",
+          "explanation": "Play with feces. The risk of infection is high.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "high-heel-worship",
-          "label": "High Heel Worship",
+          "id": "chamber-pots",
+          "label": "Chamber Pots",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
+          "archived": false,
+          "group": "Toilet play",
+          "explanation": "Using a pot in place of a toilet, usually in front of a dominant partner or with their help.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "scent-play",
+      "label": "Scent play",
+      "description": null,
+      "kinks": [
         {
-          "id": "swallowing-semen",
-          "label": "Swallowing Semen",
+          "id": "barosmia",
+          "label": "Scent / Smell / Musk Play",
           "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "uniforms",
-          "label": "Uniforms",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "aliases": [
+            "Barosmia"
+          ],
+          "archived": false,
+          "group": "Body",
+          "explanation": "Arousal from the natural smell of a person.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "sweat-body-musk",
-          "label": "Sweat/Body Musk",
+          "label": "Sweat / Body Musk",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Body",
+          "explanation": "Arousal from fresh sweat or the smell of an unwashed body, such as the armpits or chest.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "feet-musk",
+          "label": "Feet Musk / Smelly Feet",
+          "description": null,
+          "aliases": [
+            "Foot"
+          ],
+          "archived": false,
+          "group": "Body",
+          "explanation": "Arousal from the smell of feet.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "ass-musk",
           "label": "Ass Musk",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Body",
+          "explanation": "Arousal from the smell between the buttocks.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "used-smelly-socks",
-          "label": "Used/Smelly Socks",
+          "label": "Used / Smelly Socks",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Worn clothes",
+          "explanation": "Smelling or wearing the worn socks of another person.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "used-smelly-underwear",
-          "label": "Used/Smelly Underwear",
+          "label": "Used / Smelly Underwear",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Worn clothes",
+          "explanation": "Smelling or wearing the worn underwear of another person.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "used-smelly-clothes",
-          "label": "Used/Smelly Clothes",
+          "label": "Used / Smelly Clothes",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Worn clothes",
+          "explanation": "Smelling or wearing other worn clothes, such as shirts or sports clothes.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "bondage",
+      "label": "Bondage",
+      "description": null,
+      "kinks": [
+        {
+          "id": "rope-bondage",
+          "label": "Bondage - Rope",
+          "description": null,
+          "aliases": [
+            "Shibari",
+            "Kinbaku"
+          ],
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Tying a person with rope, for restraint, for feeling or for beauty. Keep safety scissors near, and check for numbness.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "basic",
+              "label": "Basic"
+            },
+            {
+              "id": "intricate",
+              "label": "Intricate"
+            }
+          ],
+          "image": {
+            "src": "/kinks/rope-bondage.webp",
+            "alt": "A close view of rope around a leg",
+            "credit": "Daisy Romwall",
+            "license": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Bondage_Leg.jpg"
+          }
         },
         {
-          "id": "infantilism",
-          "label": "Infantilism",
+          "id": "bondage-full-body",
+          "label": "Bondage - Full body",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Bondage that limits the movement of the entire body.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "fear",
-          "label": "Fear",
+          "id": "breast-bondage",
+          "label": "Breast Bondage",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Rope or straps around the breasts or chest. Loosen it if the skin becomes cold or dark.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "latex",
-          "label": "Latex",
+          "id": "genital-bondage",
+          "label": "Genital Bondage",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Rope, straps or rings around the genitals. Loosen it if the skin becomes cold or dark.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "leather",
-          "label": "Leather",
+          "id": "mummification",
+          "label": "Mummification",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Wrapping the entire body so that the person cannot move. The person gets hot quickly, so keep the nose and mouth free and stay with them.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "lingerie",
-          "label": "Lingerie",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "id": "saran-wrap",
+          "label": "Saran Wrap",
+          "description": "Cling film",
+          "aliases": [
+            "Cling film"
+          ],
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Wrapping a person in cling film. It traps heat, so keep it short and give water.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "needles",
-          "label": "Needles",
+          "id": "duct-tape",
+          "label": "Duct Tape",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "Bondage with tape. Put cling film or clothes below it, or use bondage tape that does not stick to skin.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "pain-mild",
-          "label": "Pain - Mild",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "id": "vacu-seal",
+          "label": "Vacu-seal",
+          "description": "Vacuum bed",
+          "aliases": [
+            "Vacuum bed"
+          ],
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "A person lies between two latex sheets and the air is pumped out. Never leave them alone, and keep the breathing tube clear.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/vacu-seal.webp",
+            "alt": "A person between two black latex sheets with the air removed",
+            "credit": "Stewartpalmer",
+            "license": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Vacuum_bed_17.jpg"
+          }
         },
         {
-          "id": "pain-severe",
-          "label": "Pain - Severe",
+          "id": "body-bags",
+          "label": "Body Bags",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Types of bondage",
+          "explanation": "A full-body bag that closes around a person and holds them still.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/body-bags.webp",
+            "alt": "A figure in a black body bag with laces and chains",
+            "credit": "Heavybondage",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sleepsack_Bondage.png"
+          }
         },
         {
-          "id": "piercing-permanent",
-          "label": "Piercing (Permanent)",
+          "id": "bondage-private",
+          "label": "Bondage - Private",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places",
+          "explanation": "Bondage at home or in another private place.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "posing-for-erotic-photos",
-          "label": "Posing for Erotic Photos",
+          "id": "bondage-outdoors",
+          "label": "Bondage - Outdoors",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places",
+          "explanation": "Bondage in the open air. Think about cold, sun, insects and people who pass.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "prostitution-real",
-          "label": "Prostitution (real)",
+          "id": "bondage-public",
+          "label": "Bondage - Public",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places",
+          "explanation": "Bondage where other people can see it. Keep it to events where everyone agreed.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "protocols",
-          "label": "Protocols",
+          "id": "restraint-in-public-under-clothes",
+          "label": "Restraint Under Clothes in Public",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Places",
+          "explanation": "Rope or a harness that you wear below your clothes, so that nobody else notices.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "pvc",
-          "label": "PVC",
+          "id": "restraints",
+          "label": "Restraints",
           "description": null,
-          "aliases": [],
-          "archived": false
+          "aliases": [
+            "Handcuffs"
+          ],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "Gear that holds the body or a part of it in place. Select the types that you like.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "wrist",
+              "label": "Wrist"
+            },
+            {
+              "id": "ankle",
+              "label": "Ankle"
+            },
+            {
+              "id": "wrist-to-body",
+              "label": "Wrist to ankle, neck or waist"
+            },
+            {
+              "id": "sleeves",
+              "label": "Arm and leg sleeves"
+            },
+            {
+              "id": "hand-cuffs",
+              "label": "Handcuffs"
+            },
+            {
+              "id": "thumb-cuffs",
+              "label": "Thumb cuffs"
+            },
+            {
+              "id": "leather",
+              "label": "Leather"
+            },
+            {
+              "id": "metal",
+              "label": "Metal"
+            },
+            {
+              "id": "rope",
+              "label": "Rope"
+            }
+          ],
+          "image": null
         },
         {
-          "id": "rituals",
-          "label": "Rituals",
+          "id": "cuffs",
+          "label": "Cuffs",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "Bands around the wrists or ankles that can be connected. Soft, wide cuffs are safer than narrow metal ones.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/cuffs.webp",
+            "alt": "Two pairs of leather cuffs with buckles",
+            "credit": "Balzac",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Bondage_cuffs_01.JPG"
+          }
+        },
+        {
+          "id": "manacles",
+          "label": "Manacles",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "Heavy metal cuffs, often connected with a chain.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/manacles.webp",
+            "alt": "A pair of old metal handcuffs with a short chain",
+            "credit": "Nighthiker",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Handcuffs_(Darby).jpg"
+          }
+        },
+        {
+          "id": "shackles",
+          "label": "Shackles",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "Metal bands for the ankles or wrists, often fixed to a wall or a weight.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/shackles.webp",
+            "alt": "Old leg shackles on a wooden beam in a museum",
+            "credit": "Radsypoiesis",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Grilletes_Antiguos.jpg"
+          }
+        },
+        {
+          "id": "chains",
+          "label": "Chains",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "Metal chains used to connect, hold or decorate a person.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/chains.webp",
+            "alt": "A close view of a metal chain",
+            "credit": "Toni Lozano",
+            "license": "CC BY 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Broad_chain_closeup.jpg"
+          }
+        },
+        {
+          "id": "spreader-bars",
+          "label": "Spreader Bars",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "A bar with cuffs at the ends that keeps the legs or arms apart.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "strait-jacket",
+          "label": "Strait Jacket",
+          "description": null,
+          "aliases": [
+            "Straight jacket"
+          ],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "A jacket with long sleeves that hold the arms around the body.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/strait-jacket.webp",
+            "alt": "The back of a strait jacket with five straps",
+            "credit": "VJL3",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sleeveless_straitjacket.jpg"
+          }
+        },
+        {
+          "id": "harnesses",
+          "label": "Harnesses",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "Straps or rope around the body, to wear, to hold on to or to fix other gear to.",
+          "hasPosition": false,
+          "variants": [
+            {
+              "id": "leather",
+              "label": "Leather"
+            },
+            {
+              "id": "rope",
+              "label": "Rope"
+            }
+          ],
+          "image": null
+        },
+        {
+          "id": "slings-swings",
+          "label": "Slings / Swings",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Restraints and gear",
+          "explanation": "A hanging seat that holds a person during sex or play. Check the weight limit and the fixing point.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/slings-swings.webp",
+            "alt": "Black leather slings that hang from chains",
+            "credit": "G.dallorto",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sling.jpg"
+          }
+        },
+        {
+          "id": "boxing-closeting",
+          "label": "Boxing / Closeting",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Furniture and confinement",
+          "explanation": "Closing a person in a small space, such as a box or closet. Make sure that there is air, and stay near.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "caging",
+          "label": "Caging",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Furniture and confinement",
+          "explanation": "Locking a person in a cage for play.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "crucifixion",
+          "label": "Crucifixion",
+          "description": null,
+          "aliases": [
+            "Saint Andrew cross"
+          ],
+          "archived": false,
+          "group": "Furniture and confinement",
+          "explanation": "Fixing a standing person to a cross with the arms and legs apart.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/crucifixion.webp",
+            "alt": "A black X-shaped cross in a metal frame",
+            "credit": "Toglenn",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:St_Andrews_Cross_2010.jpg"
+          }
+        },
+        {
+          "id": "stocks",
+          "label": "Stocks",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Furniture and confinement",
+          "explanation": "A wooden or metal frame that holds the neck, wrists or ankles.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/stocks.webp",
+            "alt": "Two wooden pillories with holes for the neck and hands",
+            "credit": "PvOberstein",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Salisbury_pillories.jpg"
+          }
+        },
+        {
+          "id": "whipping-post",
+          "label": "Whipping Post",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Furniture and confinement",
+          "explanation": "A post that a person is tied to, usually for impact play.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/whipping-post.webp",
+            "alt": "An old wooden whipping post in a town",
+            "credit": "Bene Riobó",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sp%C3%B6p%C3%A5len_Visby.jpg"
+          }
+        },
+        {
+          "id": "suspension",
+          "label": "Suspension",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Suspension",
+          "explanation": "Hanging a person fully or partly from ropes or cuffs. Falls and nerve damage are real risks, so learn from an experienced person.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "suspension-horizontal",
+          "label": "Suspension - Horizontal",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Suspension",
+          "explanation": "Suspension with the body parallel to the floor.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "suspension-inverted",
+          "label": "Suspension - Inverted",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Suspension",
+          "explanation": "Suspension with the head down. Keep it very short, because of the pressure in the head.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "blindfolds",
+          "label": "Blindfolds",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "Covering the eyes, so that the other senses become stronger.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/blindfolds.webp",
+            "alt": "Two black blindfolds with straps",
+            "credit": "Henna",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Blindfolds.jpg"
+          }
+        },
+        {
+          "id": "gags",
+          "label": "Gags",
+          "description": null,
+          "aliases": [
+            "Ball gag"
+          ],
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "Something in or over the mouth that limits speech. Agree on a signal in place of a safeword.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "ball",
+              "label": "Ball"
+            },
+            {
+              "id": "bit",
+              "label": "Bit"
+            },
+            {
+              "id": "cloth",
+              "label": "Cloth"
+            },
+            {
+              "id": "inflatable",
+              "label": "Inflatable"
+            },
+            {
+              "id": "phallic",
+              "label": "Phallic"
+            },
+            {
+              "id": "tape",
+              "label": "Tape"
+            }
+          ],
+          "image": {
+            "src": "/kinks/gags.webp",
+            "alt": "A ball gag with a black leather strap",
+            "credit": "VilHaMer",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Ball_gag_black.png"
+          }
+        },
+        {
+          "id": "muzzles",
+          "label": "Muzzles",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "A cover over the mouth and jaw, often used in animal play.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "full-head-hoods",
+          "label": "Full Head Hoods",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "A hood that covers the full head. Make sure that the person can breathe easily.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/full-head-hoods.webp",
+            "alt": "Shelves with leather and rubber hoods on display heads",
+            "credit": "Kevin Collins",
+            "license": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:BDSM_Masks.jpg"
+          }
+        },
+        {
+          "id": "gas-masks",
+          "label": "Gas Masks",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "Wearing a gas mask for the look, the smell or the feeling of control. Never block the air.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "drone-masks-hoods",
+          "label": "Drone Masks / Hoods",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "Masks that hide the face, so that the person becomes an anonymous “drone”.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         },
         {
           "id": "sensory-deprivation",
           "label": "Sensory Deprivation",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Head, mouth and senses",
+          "explanation": "Taking away sight, sound or touch for some time. It can feel calm or very intense.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "shaving",
-          "label": "Shaving",
+          "id": "bondage-basic-rope",
+          "label": "Bondage - Basic rope",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "spandex",
-          "label": "Spandex",
+          "id": "bondage-intricate-rope",
+          "label": "Bondage - Intricate Rope",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "bondage-mental",
+          "label": "Bondage - Mental",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "restraint-duration-up-to-1-hour",
+          "label": "Restraint duration - Up to 1 hour",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "restraint-duration-minutes",
+          "label": "Restraint duration - Only minutes",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "restraint-duration-several-hours",
+          "label": "Restraint duration - Several hours",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "restraint-duration-multiple-days",
+          "label": "Restraint duration - Multiple days",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "restraint-duration-overnight",
+          "label": "Restraint duration - Overnight or full day",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "sm",
+      "label": "S&M",
+      "description": null,
+      "kinks": [
+        {
+          "id": "spanking",
+          "label": "Spanking",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Hitting the buttocks with an open hand.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "soft",
+              "label": "Soft"
+            },
+            {
+              "id": "hard",
+              "label": "Hard"
+            },
+            {
+              "id": "over-knee",
+              "label": "Over the knee"
+            },
+            {
+              "id": "all-fours",
+              "label": "On all fours"
+            }
+          ],
+          "image": {
+            "src": "/kinks/spanking.webp",
+            "alt": "Small paddles, a whip, a cane and a carpet beater on a table",
+            "credit": "Stan Spanker",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Implements_for_spanking.jpg"
+          }
+        },
+        {
+          "id": "beating-soft",
+          "label": "Beating - Soft",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Light blows on fleshy parts of the body, with the hands or a toy.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "beating-hard",
+          "label": "Beating - Hard",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Heavy blows on fleshy parts of the body. Keep away from the kidneys, spine and neck.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "face-slapping-light",
+          "label": "Face Slapping - Light",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "A light slap on the cheek with the fingers. Hold the head still, and keep away from the ear and eye.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "face-slapping-hard",
+          "label": "Face Slapping - Hard",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "A strong slap on the cheek. It can hurt the jaw, ear or neck.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "punching-light",
+          "label": "Punching - Light",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Light punches on muscles, such as the chest, thighs or buttocks.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "punching-hard",
+          "label": "Punching - Hard",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Strong punches on large muscles. Keep away from the head, spine and organs.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "kicking",
+          "label": "Kicking",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Kicks to fleshy parts of the body, such as the buttocks or thighs.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "trampling",
+          "label": "Trampling",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "By hand and foot",
+          "explanation": "Standing or walking on a person who lies down. Keep the weight off the neck, spine and belly.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "belt-strap",
+          "label": "Belt / Strap",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting with a belt or leather strap. Do not hit with the buckle.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/belt-strap.webp",
+            "alt": "A rolled black leather belt",
+            "credit": "LeatherGuy9855",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Black_bison_leather_belt.jpg"
+          }
+        },
+        {
+          "id": "caning",
+          "label": "Caning",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting with a thin, flexible cane. The pain is sharp, and it leaves marks easily.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "flogging",
+          "label": "Flogging",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting with a flogger, a handle with many soft or heavy tails.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/flogging.webp",
+            "alt": "Three floggers with leather tails, next to a banknote for size",
+            "credit": "OwenX",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Floggers.JPG"
+          }
+        },
+        {
+          "id": "paddling",
+          "label": "Paddling",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting with a flat paddle of wood, leather or plastic.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/paddling.webp",
+            "alt": "Small paddles, a whip, a cane and a carpet beater on a table",
+            "credit": "Stan Spanker",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Implements_for_spanking.jpg"
+          }
+        },
+        {
+          "id": "hairbrushes",
+          "label": "Hairbrushes",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Spanking with the flat back of a hairbrush.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "riding-crops",
+          "label": "Riding Crops",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting with a short, flexible stick with a small leather tip.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/riding-crops.webp",
+            "alt": "A black riding crop with a flat leather tip",
+            "credit": "OwenX",
+            "license": "CC BY 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Riding_crop_1.jpeg"
+          }
+        },
+        {
+          "id": "whipping",
+          "label": "Whipping",
+          "description": null,
+          "aliases": [
+            "Bullwhip",
+            "Cat o nine tails"
+          ],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting with a whip. Whips can cut the skin, so practice on a pillow first.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "cat",
+              "label": "Cat o’ nine tails"
+            },
+            {
+              "id": "singletail",
+              "label": "Singletail"
+            },
+            {
+              "id": "bullwhip",
+              "label": "Bullwhip"
+            },
+            {
+              "id": "knotted",
+              "label": "Knotted whip"
+            },
+            {
+              "id": "switch",
+              "label": "Switch"
+            },
+            {
+              "id": "taws",
+              "label": "Tawse"
+            },
+            {
+              "id": "genitals",
+              "label": "On the genitals"
+            }
+          ],
+          "image": {
+            "src": "/kinks/whipping.webp",
+            "alt": "A rolled brown bullwhip",
+            "credit": "Cgoodwin",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Bullwhip.jpg"
+          }
+        },
+        {
+          "id": "bastinado",
+          "label": "Bastinado",
+          "description": "Beating the soles of the feet",
+          "aliases": [],
+          "archived": false,
+          "group": "Impact toys",
+          "explanation": "Hitting the soles of the feet with a cane or strap. The feet have many small bones, so stay light.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "biting",
+          "label": "Biting",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Biting that ranges from playful to painful. It can leave marks or break the skin.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "scratching",
+          "label": "Scratching",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Scratching the skin with the nails.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "pinching",
+          "label": "Pinching",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Pinching the skin with the fingers.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "abrasion",
+          "label": "Abrasion",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Rubbing the skin with something rough, such as sandpaper or a brush.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "hair-pulling",
+          "label": "Hair Pulling",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Pulling the hair close to the roots, for control or feeling.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "led-by-hair",
+          "label": "Led by Hair",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Guiding a person by holding their hair.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "clothespins",
+          "label": "Clothespins",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Clothespins on the skin. The pain is strongest when they come off.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "nipple-clamps",
+          "label": "Nipple Clamps",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Clamps that pinch the nipples. Take them off after 15 minutes or less.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/nipple-clamps.webp",
+            "alt": "Two metal nipple clamps with a chain between them",
+            "credit": "Unknown author",
+            "license": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Nippleclamps.jpg"
+          }
+        },
+        {
+          "id": "nipple-weights",
+          "label": "Nipple Weights",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Weights that hang from clamps or piercings on the nipples.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "nipple-torture",
+          "label": "Nipple Torture",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Strong pain on the nipples, by hand or with toys.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "breast-chest-torture",
+          "label": "Breast / Chest Torture",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Pain play on the breasts or chest, by hand or with toys.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "cupping-suction",
+          "label": "Cupping / Suction",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pinch, pull and bite",
+          "explanation": "Cups that pull the skin up with a vacuum. They leave round marks for days.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/cupping-suction.webp",
+            "alt": "An old set of cupping glasses with a hand pump",
+            "credit": "Wellcome Collection",
+            "license": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Cupping_set,_London,_England_Wellcome_L0057733.jpg"
+          }
+        },
+        {
+          "id": "cock-and-ball-torture",
+          "label": "Cock and Ball Torture",
+          "description": "Also called CBT",
+          "aliases": [
+            "CBT"
+          ],
+          "archived": false,
+          "group": "Genital pain",
+          "explanation": "Pain play on the penis and testicles. The testicles are easily damaged, so build up slowly.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "ball-stretching",
+          "label": "Ball Stretching",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Genital pain",
+          "explanation": "Pulling the testicles away from the body with a ring, weight or the hand.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "pussy-torture",
+          "label": "Pussy Torture",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Genital pain",
+          "explanation": "Pain play on the vulva, by hand or with toys.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "labial-clip",
+          "label": "Labial Clip",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Genital pain",
+          "explanation": "Clips or clamps on the labia.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "riding-the-horse",
+          "label": "Horse - “Riding the Horse”",
+          "description": "Crotch torture",
+          "aliases": [],
+          "archived": false,
+          "group": "Genital pain",
+          "explanation": "Sitting on a narrow beam, so that the body weight presses on the crotch. Keep it short and support the feet.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "hot-waxing",
+          "label": "Hot Waxing",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Temperature and electricity",
+          "explanation": "Dripping warm wax on the skin. Use candles for wax play, because other candles can burn the skin.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "hot-oils",
+          "label": "Hot Oils",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Temperature and electricity",
+          "explanation": "Warm oil on the skin. Test the temperature first.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "ice-cubes-run-over-body-exterior-only",
+          "label": "Ice Cubes - On the body",
+          "description": "Only on the outside of the body",
+          "aliases": [],
+          "archived": false,
+          "group": "Temperature and electricity",
+          "explanation": "Moving ice over the skin.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "ice-cubes-being-inserted",
+          "label": "Ice Cubes - Inserted",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Temperature and electricity",
+          "explanation": "Putting ice into the vagina or anus. Melt the sharp edges first, and use only small pieces.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "fireplay",
+          "label": "Fireplay",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Temperature and electricity",
+          "explanation": "Short flames on or near the skin. Burns are a real risk, so learn from an experienced person and keep a wet towel near.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "electricity",
+          "label": "Electricity / TENS Unit",
+          "description": null,
+          "aliases": [
+            "E-stim",
+            "Electro",
+            "Cattle prod"
+          ],
+          "archived": false,
+          "group": "Temperature and electricity",
+          "explanation": "Mild electric pulses on the skin. Do not use it with a heart condition, and never use a TENS unit above the waist.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "tens",
+              "label": "TENS unit"
+            },
+            {
+              "id": "violet-wand",
+              "label": "Violet wand"
+            }
+          ],
+          "image": {
+            "src": "/kinks/electricity.webp",
+            "alt": "A small black TENS unit",
+            "credit": "Guilty",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Tens_unit.jpg"
+          }
+        },
+        {
+          "id": "needles",
+          "label": "Needles",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Needles and blades",
+          "explanation": "Sterile needles that go through the top of the skin for a short time. Blood is present, so use gloves.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/needles.webp",
+            "alt": "Hypodermic needles of different sizes",
+            "credit": "Intropin",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Hypodermic_needle_(1).JPG"
+          }
+        },
+        {
+          "id": "injections",
+          "label": "Injections",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Needles and blades",
+          "explanation": "Injecting sterile fluid, usually saline. Learn from a medical professional.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "knifeplay",
+          "label": "Knifeplay",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Needles and blades",
+          "explanation": "A knife on the skin for fear or feeling, usually without cutting.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "cutting",
+          "label": "Cutting",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Needles and blades",
+          "explanation": "Making shallow cuts in the skin. There is a risk of infection and scars. This is not a way to cope with difficult feelings.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "scarification",
+          "label": "Scarification",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Needles and blades",
+          "explanation": "Making a permanent scar as a design on the skin. Go to a professional.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "branding",
+          "label": "Branding",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Needles and blades",
+          "explanation": "Burning a permanent mark into the skin. Go to a professional.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "pain-mild",
+          "label": "Pain - Mild",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pain level",
+          "explanation": "How you feel about light pain in general.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "pain-severe",
+          "label": "Pain - Severe",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Pain level",
+          "explanation": "How you feel about strong pain in general.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "spanking-on-all-fours",
+          "label": "Spanking - on all fours",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "spanking-over-knee",
+          "label": "Spanking - over knee",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "spanking-hard",
+          "label": "Spanking hard",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "spanking-soft",
+          "label": "Spanking soft",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "breath-play",
+      "label": "Breath play",
+      "description": null,
+      "kinks": [
+        {
+          "id": "breath-control",
+          "label": "Breath Control",
+          "description": null,
+          "aliases": [
+            "Breath play"
+          ],
+          "archived": false,
+          "group": "Breath",
+          "explanation": "One person decides when the other can breathe, for example with a hand over the mouth. There is no fully safe way to do this, and it can kill.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "choking",
+          "label": "Choking",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Breath",
+          "explanation": "Pressure on the neck. It can cause brain damage or death, also some time after the scene. There is no fully safe way to do this.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "asphyxiation",
+          "label": "Asphyxiation",
+          "description": null,
+          "aliases": [
+            "Breath play"
+          ],
+          "archived": false,
+          "group": "Breath",
+          "explanation": "Taking away air until a person is dizzy or faints. It can kill. There is no safe way to do this, and never do it alone.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "medical-play",
+      "label": "Medical play",
+      "description": null,
+      "kinks": [
+        {
+          "id": "medical-scenes",
+          "label": "Medical Scenes",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "Role play with a doctor, nurse and patient, often with real or toy instruments.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "physical-examinations",
+          "label": "Physical Examinations",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A pretend examination of the body, from gentle to humiliating.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "speculums-anal",
-          "label": "Speculums (anal)",
+          "label": "Speculums - Anal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "An instrument that holds the anus open. Use a clean one with lubricant.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "speculums-vaginal",
-          "label": "Speculums (vaginal)",
+          "label": "Speculums - Vaginal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "An instrument that holds the vagina open. Use a clean one with lubricant.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "spitting",
-          "label": "Spitting",
+          "id": "dilation-anal",
+          "label": "Dilation - Anal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "Slowly stretching the anus with larger and larger toys.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "tattoos",
-          "label": "Tattoos",
+          "id": "dilation-vaginal",
+          "label": "Dilation - Vaginal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "Slowly stretching the vagina with larger and larger toys.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "tickling",
-          "label": "Tickling",
+          "id": "dilation-testicle",
+          "label": "Dilation - Testicle",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "Stretching or filling the scrotum. This has a high medical risk, so learn from an experienced person.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "video-watching-general",
-          "label": "Video (watching/general)",
+          "id": "urethral-sounds",
+          "label": "Urethral Sounds",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "Smooth metal or silicone rods that go into the urethra. They must be sterile and must go in without force.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/urethral-sounds.webp",
+            "alt": "A case with a set of metal dilators in different sizes",
+            "credit": "Citizen",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Dilatatoren-Hegar.jpg"
+          }
         },
         {
-          "id": "video-being-recorded",
-          "label": "Video (being recorded)",
+          "id": "catheterization",
+          "label": "Catheterization",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Instruments",
+          "explanation": "A tube that goes through the urethra into the bladder. It must be sterile, and it needs training.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/catheterization.webp",
+            "alt": "A thin urinary catheter next to a ruler",
+            "credit": "Bengt Oberger",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Urinary_catheter.JPG"
+          }
         },
         {
-          "id": "voyeurism",
-          "label": "Voyeurism",
+          "id": "enemas",
+          "label": "Enemas",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Cleansing",
+          "explanation": "Putting liquid into the rectum and letting it out again. Use body-warm water and small amounts.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "cleansing",
+              "label": "For cleansing"
+            },
+            {
+              "id": "retention",
+              "label": "For punishment or retention"
+            }
+          ],
+          "image": null
         },
         {
-          "id": "wrestling",
-          "label": "Wrestling",
+          "id": "douching",
+          "label": "Douching",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Cleansing",
+          "explanation": "Rinsing the anus before sex. Doctors advise against rinsing the vagina.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
         }
       ]
     },
@@ -1202,362 +2652,812 @@
       "kinks": [
         {
           "id": "24-7-365-tpe",
-          "label": "24/7/365 TPE",
+          "label": "24/7 Total Power Exchange",
           "description": null,
           "aliases": [
+            "TPE",
             "Total power exchange"
           ],
-          "archived": false
-        },
-        {
-          "id": "bathroom-use-control",
-          "label": "Bathroom use control",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "begging",
-          "label": "Begging",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "behavior-restrictive-rules",
-          "label": "Behavior Restrictive Rules",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "behavior-modification",
-          "label": "Behavior Modification",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "butt-plugs-public",
-          "label": "Butt Plugs - public",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "chastity-belts",
-          "label": "Chastity Belts",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "clothing-choice-being-told-what-to-wear",
-          "label": "Clothing choice (being told what to wear)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "collars-public",
-          "label": "Collars - Public",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "collars-private",
-          "label": "Collars - Private",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "crawling",
-          "label": "Crawling",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cyber-domination",
-          "label": "Cyber Domination",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "eye-contact-restriction",
-          "label": "Eye Contact Restriction",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "A relationship where one person has authority all the time, not only in scenes. It needs regular talks and a way out.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "following-orders",
           "label": "Following Orders",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "One person gives orders and the other follows them.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "food-choice-directed-eating",
-          "label": "Food Choice/Directed Eating",
+          "id": "behavior-restrictive-rules",
+          "label": "Behavior Restrictive Rules",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Fixed rules about what a person can and cannot do.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "forced-dressing",
-          "label": "Forced Dressing",
+          "id": "behavior-modification",
+          "label": "Behavior Modification",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Using rewards and punishments to change habits that both people agreed on.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "forced-exercise",
-          "label": "Forced Exercise",
+          "id": "protocols",
+          "label": "Protocols",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Fixed forms of behavior, such as how to greet, speak or stand.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "forced-masturbation",
-          "label": "Forced Masturbation",
+          "id": "rituals",
+          "label": "Rituals",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Repeated acts with a meaning for the relationship, for example a ceremony each morning.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "forced-nudity-private",
-          "label": "Forced Nudity - private",
+          "id": "begging",
+          "label": "Begging",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "forced-nudity-around-others",
-          "label": "Forced Nudity - around others",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "forced-nudity-public",
-          "label": "Forced Nudity - public",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "forced-servitude",
-          "label": "Forced Servitude",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "given-away-known",
-          "label": "Given Away - To someone you know",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "given-away-stranger",
-          "label": "Given Away - To someone you do not know",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "grooming-choices",
-          "label": "Hair/grooming/body choices",
-          "description": "The dominant partner decides how you look.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "harem-multi-slave-household-serving-in",
-          "label": "Harem/Multi-slave household (serving in)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "hot-waxing",
-          "label": "Hot Waxing",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "housework",
-          "label": "Housework",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "humiliation-private",
-          "label": "Humiliation - Private",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "humiliation-public",
-          "label": "Humiliation - Public",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "humiliation-verbal",
-          "label": "Humiliation - Verbal",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Asking for something in a submissive way.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "kneeling",
           "label": "Kneeling",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Kneeling to show respect or submission.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "leash-lead-private",
-          "label": "Leash/Lead - Private",
+          "id": "crawling",
+          "label": "Crawling",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Moving on hands and knees as a sign of submission.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "leash-lead-public",
-          "label": "Leash/Lead - Public",
+          "id": "eye-contact-restriction",
+          "label": "Eye Contact Restriction",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "lecturing",
-          "label": "Lecturing",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "legal-documents-relinquishing-power-authority-to-another",
-          "label": "Legal Documents relinquishing power/authority to another",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "manicures-pedicures",
-          "label": "Manicures/Pedicures",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "name-change-perm-legal",
-          "label": "Name Change - perm/legal",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "orgasm-control",
-          "label": "Orgasm Control",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "orgasm-denial",
-          "label": "Orgasm Denial",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "serving-orally",
-          "label": "Serving Orally",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "serving-other-dom-mes-temp",
-          "label": "Serving other Dom/mes - temp",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "serving-other-doms-full-time",
-          "label": "Serving other Dom/mes - Full-time",
-          "description": "A household with more than one Dom/me.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "sexual-deprivation-short-term",
-          "label": "Sexual Deprivation - Short term",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "sexual-deprivation-long-term",
-          "label": "Sexual Deprivation - Long term",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "sleep-deprivation",
-          "label": "Sleep Deprivation",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "speech-restrictions",
-          "label": "Speech Restrictions",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Rules about when a person can look at the dominant partner.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "standing-in-corner",
           "label": "Standing in Corner",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "A quiet punishment where a person stands facing a corner.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "struggling",
           "label": "Struggling",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Fighting back in play, with the wish to be overpowered. Agree on a safeword, because “no” can be part of the scene.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "name-change-perm-legal",
+          "label": "Name Change",
+          "description": "Permanent or legal",
+          "aliases": [],
+          "archived": false,
+          "group": "Dynamics",
+          "explanation": "Taking a new name that a dominant partner chose. A legal change is hard to undo.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "orgasm-denial-control",
+          "label": "Orgasm Denial / Control",
+          "description": null,
+          "aliases": [
+            "Edging"
+          ],
+          "archived": false,
+          "group": "Control",
+          "explanation": "One person decides if and when the other can have an orgasm.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "control",
+              "label": "Control"
+            },
+            {
+              "id": "denial",
+              "label": "Denial"
+            }
+          ],
+          "image": null
+        },
+        {
+          "id": "chastity-belts",
+          "label": "Chastity Belts",
+          "description": null,
+          "aliases": [
+            "Cock cage"
+          ],
+          "archived": false,
+          "group": "Control",
+          "explanation": "A device that locks the genitals, so that a partner controls sex and masturbation. Take it off if there is pain or swelling.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/chastity-belts.webp",
+            "alt": "A metal chastity cage with a small padlock and keys",
+            "credit": "Gentle07",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Cock_cage.jpg"
+          }
+        },
+        {
+          "id": "sexual-deprivation-short-term",
+          "label": "Sexual Deprivation - Short term",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "No sex or masturbation for hours or days.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "sexual-deprivation-long-term",
+          "label": "Sexual Deprivation - Long term",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "No sex or masturbation for weeks or longer.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-masturbation",
+          "label": "Forced Masturbation",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "A consensual scene where one person must masturbate on command.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "bathroom-use-control",
+          "label": "Bathroom use control",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "One person decides when the other can use the toilet. Do not hold for a long time, because it can cause infections.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "clothing-choice-being-told-what-to-wear",
+          "label": "Clothing Choice",
+          "description": "One person tells the other what to wear",
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "One person chooses the clothes of the other.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-dressing",
+          "label": "Forced Dressing",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "A consensual scene where one person must wear certain clothes.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "food-choice-directed-eating",
+          "label": "Food Choice / Directed Eating",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "One person decides what or when the other eats. Do not do this if either person had an eating disorder.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-exercise",
+          "label": "Forced Exercise",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "Exercise as an order or punishment.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "grooming-choices",
+          "label": "Hair / Grooming / Body Choices",
+          "description": "The dominant partner decides how you look",
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "One person decides how the other looks, such as hair, nails or beard.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "butt-plugs-public",
+          "label": "Butt Plugs - public",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Control",
+          "explanation": "Wearing a butt plug below the clothes outside, usually on the order of a partner.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "collars-private",
+          "label": "Collars - Private",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Collars and leashes",
+          "explanation": "Wearing a collar at home or in scenes. For some people, it is a sign of commitment.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/collars-private.webp",
+            "alt": "A black and red leather collar with a metal ring",
+            "credit": "VilHaMer",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:BDSM_leather_collar.png"
+          }
+        },
+        {
+          "id": "collars-public",
+          "label": "Collars - Public",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Collars and leashes",
+          "explanation": "Wearing a collar outside. It can be a discreet necklace or an obvious collar.",
+          "hasPosition": true,
+          "variants": [],
+          "image": {
+            "src": "/kinks/collars-public.webp",
+            "alt": "A plain metal collar that looks like jewelry",
+            "credit": "VilHaMer",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:BDSM_steel_collar.png"
+          }
+        },
+        {
+          "id": "leash-lead-private",
+          "label": "Leash/Lead - Private",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Collars and leashes",
+          "explanation": "Being led on a leash at home or in scenes. Do not pull at the neck.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "leash-lead-public",
+          "label": "Leash/Lead - Public",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Collars and leashes",
+          "explanation": "Being led on a leash where other people can see it. Keep it to events where everyone agreed.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-servitude",
+          "label": "Forced Servitude",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "A scene or relationship where one person must serve the other.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "housework",
+          "label": "Housework",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Cleaning, cooking or other work as an act of service.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "manicures-pedicures",
+          "label": "Manicures / Pedicures",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Caring for a partner’s hands or feet as an act of service.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "serving-orally",
+          "label": "Serving Orally",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Giving oral sex as an act of service, when the other person asks.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "butler",
+          "label": "Butler",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Service in the role of a butler.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "valet",
+          "label": "Valet",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Service in the role of a valet, who helps with clothes and personal care.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "chauffeuring",
+          "label": "Chauffeuring",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Service as a driver.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "harem-multi-slave-household-serving-in",
+          "label": "Harem / Multi-slave Household",
+          "description": "Serving in one",
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "A household where several people serve one or more dominants.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "serving-other-doms",
+          "label": "Serving Other Doms",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Service",
+          "explanation": "Serving another dominant person with the agreement of your own.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "temporary",
+              "label": "Temporary"
+            },
+            {
+              "id": "full-time",
+              "label": "Full-time"
+            }
+          ],
+          "image": null
+        },
+        {
+          "id": "partner-sharing",
+          "label": "Partner Sharing",
+          "description": null,
+          "aliases": [
+            "Hotwife",
+            "Swinging"
+          ],
+          "archived": false,
+          "group": "Sharing",
+          "explanation": "Agreeing that a partner has sex or plays with other people.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "cuckold",
+          "label": "Cuckold",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Sharing",
+          "explanation": "Arousal because your partner has sex with another person, often with some humiliation.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "free-use",
+          "label": "Free Use",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Sharing",
+          "explanation": "An agreement that a partner can start sex at any time without asking first. The agreement needs clear limits, and it can stop at any time.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "given-away-known",
+          "label": "Given Away - To someone you know",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Sharing",
+          "explanation": "A dominant partner lends you to a person that you know. You agree on the limits before.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "given-away-stranger",
+          "label": "Given Away - To someone you do not know",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Sharing",
+          "explanation": "A dominant partner lends you to a person that you do not know. You agree on the limits before.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "humiliation-private",
+          "label": "Humiliation - Private",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Being embarrassed on purpose, with only the partner present.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "humiliation-public",
+          "label": "Humiliation - Public",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Being embarrassed on purpose where other people can see it. Keep it to places where everyone agreed.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "humiliation-verbal",
+          "label": "Humiliation - Verbal",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Insults or embarrassing words. Agree on topics that are not welcome.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "bullying",
+          "label": "Bullying",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Role play where one person teases, mocks or pushes the other around. Agree on limits and on aftercare.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "objectification",
+          "label": "Objectification",
+          "description": null,
+          "aliases": [
+            "Human furniture"
+          ],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Being used as an object and not as a person, for a limited time.",
+          "hasPosition": true,
+          "variants": [
+            {
+              "id": "furniture",
+              "label": "Furniture"
+            },
+            {
+              "id": "art",
+              "label": "Art"
+            },
+            {
+              "id": "ashtray",
+              "label": "Ashtray"
+            },
+            {
+              "id": "maid",
+              "label": "Maid"
+            }
+          ],
+          "image": null
+        },
+        {
+          "id": "forced-nudity-private",
+          "label": "Forced Nudity - private",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Being told to be naked with only the partner present.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-nudity-around-others",
+          "label": "Forced Nudity - Around others",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Being told to be naked near people who agreed to this.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "forced-nudity-public",
+          "label": "Forced Nudity - public",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Humiliation and exposure",
+          "explanation": "Being told to be naked in a public place. Other people did not consent to see it, and it can be illegal.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "cyber-domination",
+          "label": "Cyber Domination",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "lecturing",
+          "label": "Lecturing",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "legal-documents-relinquishing-power-authority-to-another",
+          "label": "Legal Documents relinquishing power/authority to another",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "orgasm-control",
+          "label": "Orgasm Control",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "orgasm-denial",
+          "label": "Orgasm Denial",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "serving-other-dom-mes-temp",
+          "label": "Serving other Dom/mes - temp",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "serving-other-doms-full-time",
+          "label": "Serving other Dom/mes - Full-time",
+          "description": "A household with more than one Dom/me.",
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "sleep-deprivation",
+          "label": "Sleep Deprivation",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "speech-restrictions",
+          "label": "Speech Restrictions",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "symbolic-jewelry-wearing",
           "label": "Symbolic Jewelry (Wearing)",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "weight-gain-loss",
           "label": "Weight Gain/Loss",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         }
       ]
     },
@@ -1567,171 +3467,745 @@
       "description": null,
       "kinks": [
         {
-          "id": "age-regression-play",
-          "label": "Age Regression Play",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "butler",
-          "label": "Butler",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "chauffeuring",
-          "label": "Chauffeuring",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cuckold",
-          "label": "Cuckold",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "fantasy-rape",
-          "label": "Fantasy Rape",
-          "description": null,
-          "aliases": [
-            "CNC",
-            "Consensual non-consent"
-          ],
-          "archived": false
-        },
-        {
-          "id": "initiation-rites",
-          "label": "Initiation Rites",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
           "id": "interrogations",
           "label": "Interrogations",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A scene where one person questions the other, who tries not to give in.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "kidnapping",
           "label": "Kidnapping",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "medical-scenes",
-          "label": "Medical Scenes",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "other-animal-play",
-          "label": "Other Animal Play",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "packing-long-term-wearing-of-strap-on",
-          "label": "Packing (long-term wearing of strap-on)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "physical-examinations",
-          "label": "Physical Examinations",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "pony-play",
-          "label": "Pony Play",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A planned scene that pretends to be an abduction. Agree on all details, and make sure that no bystander calls the police.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "prison-scenes",
           "label": "Prison Scenes",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "prostitution-pretend",
-          "label": "Prostitution (pretend)",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A scene with a guard and a prisoner.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "punishment-scene",
           "label": "Punishment Scene",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A scene where one person is punished for a real or invented mistake.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "puppy-kitten-play",
-          "label": "Puppy/kitten Play",
+          "id": "initiation-rites",
+          "label": "Initiation Rites",
           "description": null,
-          "aliases": [
-            "Pet play",
-            "Pup play"
-          ],
-          "archived": false
+          "aliases": [],
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A scene with tests or a ceremony, to join a group or relationship.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "religious-scenes",
           "label": "Religious Scenes",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A scene with religious roles, clothes or symbols, such as a nun or priest.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "prostitution-pretend",
+          "label": "Prostitution - Pretend",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Scenes",
+          "explanation": "A scene where one person pretends to pay the other for sex.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "age-regression-play",
+          "label": "Age Regression Play",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Age play",
+          "explanation": "Adults who take on the mindset of a younger age, to relax or to be cared for. Everyone who takes part is an adult.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "infantilism",
+          "label": "Infantilism",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Age play",
+          "explanation": "Adults who take the role of a baby, for comfort or care. Everyone who takes part is an adult.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "diapers",
+          "label": "Diapers",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Age play",
+          "explanation": "Adults who wear diapers for comfort, humiliation or as a fetish.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "fantasy-rape",
+          "label": "Consensual Non-Consent",
+          "description": "Also called CNC",
+          "aliases": [
+            "CNC",
+            "Rape play"
+          ],
+          "archived": false,
+          "group": "Fear and force",
+          "explanation": "A planned scene that pretends to be forced sex. It needs a long talk before, a safeword, and care after.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "fear",
+          "label": "Fear",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Fear and force",
+          "explanation": "Play with real fear, for example threats, darkness or surprises.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "gun-play",
+          "label": "Gun Play",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Fear and force",
+          "explanation": "A scene with a gun as a threat. Use only a fake gun. Never use a real one, also when you think it is empty.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "packing-long-term-wearing-of-strap-on",
+          "label": "Packing (long-term wearing of strap-on)",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "serving-as-art",
           "label": "Serving as Art",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "serving-as-ashtray",
           "label": "Serving as Ashtray",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "serving-as-furniture",
           "label": "Serving as Furniture",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "serving-as-maid",
           "label": "Serving as Maid",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "animal-play",
+      "label": "Furry / Animal play",
+      "description": null,
+      "kinks": [
+        {
+          "id": "puppy-kitten-play",
+          "label": "Puppy / Kitten Play",
+          "description": null,
+          "aliases": [
+            "Pet play",
+            "Pup play"
+          ],
+          "archived": false,
+          "group": "Animal roles",
+          "explanation": "Taking the role of a puppy or kitten, often with a handler. It can be playful, submissive or not sexual at all.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
-          "id": "valet",
-          "label": "Valet",
+          "id": "pony-play",
+          "label": "Pony Play",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": false,
+          "group": "Animal roles",
+          "explanation": "Taking the role of a horse, with gear such as a bridle, or as the rider or trainer.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "other-animal-play",
+          "label": "Other Animal Play",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Animal roles",
+          "explanation": "Taking the role of a different animal.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "primal-play",
+          "label": "Primal Play",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Primal",
+          "explanation": "Following your instincts, with growling, wrestling, biting and chasing, and with few words.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "pred-prey",
+          "label": "Pred / Prey",
+          "description": null,
+          "aliases": [
+            "Predator",
+            "Hunt"
+          ],
+          "archived": false,
+          "group": "Primal",
+          "explanation": "One person hunts and the other runs or hides. Agree on what happens after the catch.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "wrestling",
+          "label": "Wrestling",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Primal",
+          "explanation": "Fighting for control with the body, as a game or as a start to sex.",
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "pup-hood",
+          "label": "Pup Hood",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Gear",
+          "explanation": "A hood in the shape of a dog’s head, often of neoprene or leather.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/pup-hood.webp",
+            "alt": "A person in a black and blue neoprene pup hood",
+            "credit": "Gpupalpha",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Human_Pup_In_Neoprene_Mask.jpg"
+          }
+        },
+        {
+          "id": "fursuit-heads",
+          "label": "Fursuit Heads",
+          "description": null,
+          "aliases": [
+            "Furry"
+          ],
+          "archived": false,
+          "group": "Gear",
+          "explanation": "Wearing the head of an animal costume, or playing with someone who does.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/fursuit-heads.webp",
+            "alt": "The head of a brown animal costume with large eyes",
+            "credit": "Wesha",
+            "license": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Furry_head_2002.jpg"
+          }
+        },
+        {
+          "id": "fursuit-body",
+          "label": "Fursuit Body",
+          "description": null,
+          "aliases": [
+            "Furry"
+          ],
+          "archived": false,
+          "group": "Gear",
+          "explanation": "Wearing a full or partial animal costume, or playing with someone who does. It gets hot, so drink water.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/fursuit-body.webp",
+            "alt": "A person in a full orange mouse costume",
+            "credit": "Yoshyoshyoshyosh",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Megaplex_2026_Dedenne_fursuit_full_body.jpg"
+          }
+        },
+        {
+          "id": "paw-gloves",
+          "label": "Paw Gloves",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Gear",
+          "explanation": "Gloves or mitts in the shape of paws. Some of them also stop the use of the fingers.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "tail-plugs",
+          "label": "Tail Plugs",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Gear",
+          "explanation": "A butt plug with a tail.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/tail-plugs.webp",
+            "alt": "A butt plug with a long black and white tail",
+            "credit": "LunaEatsTuna",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Tail_plug.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fetish",
+      "label": "Fetish",
+      "description": null,
+      "kinks": [
+        {
+          "id": "foot-play-and-worship",
+          "label": "Foot Play and Worship",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Worship",
+          "explanation": "Touching, kissing or massaging feet, or sex with the feet.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "boot-worship-boot-blacking",
+          "label": "Boot Worship",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Worship",
+          "explanation": "Kissing, licking or admiring boots.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/boot-worship-boot-blacking.webp",
+            "alt": "A pair of dark lace-up boots",
+            "credit": "Zuckini-Man",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Doc_Martens_Navy.jpg"
+          }
+        },
+        {
+          "id": "high-heel-worship",
+          "label": "High Heel Worship",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Worship",
+          "explanation": "Kissing, licking or admiring high heels.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/high-heel-worship.webp",
+            "alt": "Black shiny shoes with very high heels",
+            "credit": "Danÿa",
+            "license": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Black_stiletto_high_heel_shoes.jpg"
+          }
+        },
+        {
+          "id": "latex",
+          "label": "Latex",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Tight clothes of latex rubber. Avoid it if you have a latex allergy.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/latex.webp",
+            "alt": "Legs in shiny black latex stockings and high heels",
+            "credit": "AG Nahtstrumpf",
+            "license": "CC BY-SA 3.0 de",
+            "source": "https://commons.wikimedia.org/wiki/File:Black_latex_stockings.jpg"
+          }
+        },
+        {
+          "id": "leather",
+          "label": "Leather",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Clothes or gear of leather, for the look, smell or feeling.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/leather.webp",
+            "alt": "Leather jackets on racks in a shop",
+            "credit": "Sekmous",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Leather_jackets.jpg"
+          }
+        },
+        {
+          "id": "pvc",
+          "label": "PVC",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Shiny plastic clothes that look like patent leather.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "spandex",
+          "label": "Spandex",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Tight, stretchy clothes, such as sportswear or full bodysuits.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/spandex.webp",
+            "alt": "A person in a silver full-body suit that also covers the face",
+            "credit": "agentu89",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Catsuitzentaileather.jpg"
+          }
+        },
+        {
+          "id": "corsets",
+          "label": "Corsets",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "A stiff garment that makes the waist narrow. Do not lace it so tight that you cannot breathe.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/corsets.webp",
+            "alt": "An old patterned corset on a stand",
+            "credit": "Maison Léoty (corset)",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Corset_MET_DT200606.jpg"
+          }
+        },
+        {
+          "id": "lingerie",
+          "label": "Lingerie",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Decorative underwear, for yourself or on a partner.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "feathers-fur-wearing",
+          "label": "Feathers / Fur",
+          "description": "Wearing",
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Wearing feathers or fur, for the look or the feeling.",
+          "hasPosition": false,
+          "variants": [],
+          "image": {
+            "src": "/kinks/feathers-fur-wearing.webp",
+            "alt": "Colorful feather boas at a market",
+            "credit": "Hortensja Bukietowa",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Colorful_feather_boas.jpg"
+          }
+        },
+        {
+          "id": "uniforms",
+          "label": "Uniforms",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Uniforms such as military, police, school staff or sports clothes.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "cross-dressing",
+          "label": "Cross-Dressing",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Clothing and materials",
+          "explanation": "Wearing clothes that people connect with a different gender. It says nothing about a person’s gender.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "exhibitionism",
+          "label": "Exhibitionism",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "Arousal from being seen naked or during sex by people who agreed to watch.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "voyeurism",
+          "label": "Voyeurism",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "Arousal from watching other people who agreed to be watched.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "erotic-dancing-private-includes-belly-dancing-and-stripping",
+          "label": "Erotic Dancing - In private",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "A sensual dance or strip for a partner.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "erotic-dancing-public-audience-includes-belly-dancing-and-stripping",
+          "label": "Erotic Dancing - For an audience",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "A sensual dance or strip for a group.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "posing-for-erotic-photos",
+          "label": "Posing for Erotic Photos",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "Being photographed in an erotic way. Agree on who keeps the photos and who can see them.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "video-being-recorded",
+          "label": "Video - Being recorded",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "Being filmed during sex or play. Agree on who keeps the video and who can see it.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "video-watching-general",
+          "label": "Video - Watching",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "Watching porn or other erotic videos, alone or together.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "prostitution-real",
+          "label": "Prostitution - Real",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Watching and showing",
+          "explanation": "Real sex for payment. The law is different in each country.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "shaving",
+          "label": "Shaving",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Body",
+          "explanation": "Shaving a partner’s body hair, or being shaved.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "tattoos",
+          "label": "Tattoos",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Body",
+          "explanation": "Arousal from tattoos, or getting one as part of a relationship.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "piercing-permanent",
+          "label": "Piercings - Permanent",
+          "description": null,
+          "aliases": [],
+          "archived": false,
+          "group": "Body",
+          "explanation": "Arousal from piercings, or getting one as part of a relationship.",
+          "hasPosition": false,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "enemas-for-cleansing-purposes",
+          "label": "Enemas - for cleansing purposes",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
+        },
+        {
+          "id": "enemas-for-punishment-retention-purposes",
+          "label": "Enemas - for punishment/retention purposes",
+          "description": null,
+          "aliases": [],
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         }
       ]
     },
@@ -1741,207 +4215,256 @@
       "description": null,
       "kinks": [
         {
-          "id": "blindfolds",
-          "label": "Blindfolds",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "body-bags",
-          "label": "Body Bags",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "duct-tape",
-          "label": "Duct Tape",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "full-head-hoods",
-          "label": "Full Head Hoods",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
           "id": "gags-ball-type",
           "label": "Gags - ball type",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "gags-bits",
           "label": "Gags - bits",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "gags-cloth",
           "label": "Gags - cloth",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "gags-inflatable",
           "label": "Gags - inflatable",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "gags-phallic",
           "label": "Gags - phallic",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "gags-tape",
           "label": "Gags - tape",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "drone-masks-hoods",
-          "label": "Drone Masks/Hoods",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "gas-masks",
-          "label": "Gas Masks",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "harnessing-leather",
           "label": "Harnessing - leather",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "harnessing-rope",
           "label": "Harnessing - rope",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "headphone-earplugs",
           "label": "Headphone/Earplugs",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "padlocks",
           "label": "Padlocks",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-ankle",
           "label": "Restraints - Ankle",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-arm-and-leg-sleeves",
           "label": "Restraints - Arm & leg sleeves",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-hand-cuffs",
           "label": "Restraints - Hand Cuffs",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-leather",
           "label": "Restraints - Leather",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-metal",
           "label": "Restraints - Metal",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-rope",
           "label": "Restraints - Rope",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-thumb-cuffs",
           "label": "Restraints - Thumb Cuffs",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-wrist",
           "label": "Restraints - Wrist",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "restraints-wrist-to-ankle-neck-waist",
           "label": "Restraints - Wrist to ankle/neck/waist",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "silk-scarves",
           "label": "Silk Scarves",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "sleepsacks",
           "label": "Sleepsacks",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "slings-swings",
-          "label": "Slings/Swings",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "muzzles",
-          "label": "Muzzles",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         }
       ]
     },
@@ -1951,165 +4474,52 @@
       "description": null,
       "kinks": [
         {
-          "id": "belt-strap",
-          "label": "Belt/Strap",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "caning",
-          "label": "Caning",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "clothespins",
-          "label": "Clothespins",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cupping-suction",
-          "label": "Cupping/Suction",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "cutting",
-          "label": "Cutting",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
           "id": "electricity-tens-unit",
           "label": "Electricity - Tens Unit",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "electricity-violet-wand",
           "label": "Electricity - Violet Wand",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "flogging",
-          "label": "Flogging",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "hairbrushes",
-          "label": "Hairbrushes",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "hot-oils",
-          "label": "Hot Oils",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "riding-the-horse",
-          "label": "Horse - \"Riding the Horse\"",
-          "description": "Crotch torture.",
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "ice-cubes-run-over-body-exterior-only",
-          "label": "Ice Cubes (run over body/exterior only)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "ice-cubes-being-inserted",
-          "label": "Ice Cubes (being inserted)",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "injections",
-          "label": "Injections",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "knifeplay",
-          "label": "Knifeplay",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "labial-clip",
-          "label": "Labial Clip",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "nipple-clamps",
-          "label": "Nipple Clamps",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "nipple-weights",
-          "label": "Nipple Weights",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "paddling",
-          "label": "Paddling",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "piercing-temp",
           "label": "Piercing - temp",
           "description": null,
           "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "riding-crops",
-          "label": "Riding Crops",
-          "description": null,
-          "aliases": [],
-          "archived": false
-        },
-        {
-          "id": "scarification",
-          "label": "Scarification",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "strapping-full-body",
           "label": "Strapping - Full Body",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "taser-cattle-prod",
@@ -2118,63 +4528,96 @@
           "aliases": [
             "Cattle prod"
           ],
-          "archived": false
-        },
-        {
-          "id": "urethral-sounds",
-          "label": "Urethral Sounds",
-          "description": null,
-          "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-bullwhip",
           "label": "Whipping - bullwhip",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-cat",
           "label": "Whipping - Cat",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-singletail",
           "label": "Whipping - Singletail",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-genitals",
           "label": "Whipping - genitals",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-knotted-whip",
           "label": "Whipping - knotted whip",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-switch",
           "label": "Whipping - switch",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         },
         {
           "id": "whipping-taws",
           "label": "Whipping - Taws",
           "description": null,
           "aliases": [],
-          "archived": false
+          "archived": true,
+          "group": null,
+          "explanation": null,
+          "hasPosition": true,
+          "variants": [],
+          "image": null
         }
       ]
     }

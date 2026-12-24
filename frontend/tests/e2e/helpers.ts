@@ -67,10 +67,11 @@ export async function rate(
   await page.getByLabel('Search kinks').fill(kink)
   await page.getByRole('button', { name: new RegExp(`^${kink}`) }).click()
   const card = page.getByRole('article', { name: kink })
-  await card
-    .getByRole('group', { name: 'Interest' })
-    .getByText(String(interest), { exact: true })
-    .click()
+  for (const side of ['Interest in giving', 'Interest in receiving'])
+    await card
+      .getByRole('group', { name: side })
+      .getByText(String(interest), { exact: true })
+      .click()
   await extra?.(card)
 }
 

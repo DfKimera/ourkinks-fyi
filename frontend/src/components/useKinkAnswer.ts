@@ -23,7 +23,9 @@ export function useKinkAnswer(kink: () => Pick<Kink, 'id' | 'label'>) {
   return {
     answered: computed(() => isKinkAnswered(answer.value)),
     hasNotes: computed(() => !isBlank(answer.value?.notes)),
-    interest: field('interest'),
+    interestGiving: field('interestGiving'),
+    interestReceiving: field('interestReceiving'),
+    variants: field('variants'),
     experience: field('experience'),
     willingness: field('willingness'),
     presentations: field('presentations'),

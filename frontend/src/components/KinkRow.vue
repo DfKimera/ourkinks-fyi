@@ -2,32 +2,66 @@
 import type { Kink } from '@/domain/catalogue'
 import { useCatalogue } from '@/stores/catalogue'
 import DropdownChoices from './DropdownChoices.vue'
+import KinkInfo from './KinkInfo.vue'
 import NumberDrag from './NumberDrag.vue'
 import { useKinkAnswer } from './useKinkAnswer'
 
 const props = defineProps<{ kink: Kink }>()
 defineEmits<{ notes: [] }>()
 const { parameters } = useCatalogue()
-const { answered, hasNotes, interest, willingness, experience, limit, position, presentations } =
-  useKinkAnswer(() => props.kink)
+const {
+  answered,
+  hasNotes,
+  interestGiving,
+  interestReceiving,
+  willingness,
+  experience,
+  variants,
+  limit,
+  position,
+  presentations,
+} = useKinkAnswer(() => props.kink)
 </script>
 
 <template>
-  <li class="full-row" :class="{ answered, noted: hasNotes }" :aria-label="kink.label">
-    <span class="full-name" :title="kink.description ?? undefined"
-      >{{ kink.label }}<span class="sr">, {{ answered ? 'answered' : 'not answered' }}</span></span
-    >
+  <li
+    class="full-row"
+    :class="{ answered, noted: hasNotes, short: !kink.hasPosition }"
+    :aria-label="kink.label"
+  >
+    <div class="full-name">
+      {{ kink.label }}<span class="sr">, {{ answered ? 'answered' : 'not answered' }}</span> {{ ' '
+      }}<KinkInfo :kink="kink" />
+      <small v-if="kink.description" class="muted">{{ kink.description }}</small>
+      <DropdownChoices
+        v-if="kink.variants.length"
+        v-model="variants"
+        class="types"
+        :label="`Types, ${kink.label}`"
+        :options="kink.variants"
+        placeholder="Which types?"
+      />
+    </div>
     <span class="cell">
-      <small aria-hidden="true">Interest</small>
+      <small aria-hidden="true">Giving</small>
       <NumberDrag
-        v-model="interest"
-        :label="`Interest, ${kink.label}`"
+        v-model="interestGiving"
+        :label="`Giving, ${kink.label}`"
         :steps="parameters.scales.interest"
         allow-na
       />
     </span>
     <span class="cell">
-      <small aria-hidden="true">Willingness</small>
+      <small aria-hidden="true">Receiving</small>
+      <NumberDrag
+        v-model="interestReceiving"
+        :label="`Receiving, ${kink.label}`"
+        :steps="parameters.scales.interest"
+        allow-na
+      />
+    </span>
+    <span class="cell">
+      <small aria-hidden="true">Willing</small>
       <NumberDrag
         :model-value="willingness"
         :label="`Willingness, ${kink.label}`"
@@ -56,6 +90,7 @@ const { answered, hasNotes, interest, willingness, experience, limit, position, 
       </option>
     </select>
     <select
+      v-if="kink.hasPosition"
       v-model="position"
       class="pick"
       :class="{ set: position }"
@@ -66,6 +101,7 @@ const { answered, hasNotes, interest, willingness, experience, limit, position, 
         {{ option.label }}
       </option>
     </select>
+    <span v-else class="gap" aria-hidden="true" />
     <DropdownChoices
       v-model="presentations"
       :label="`Partners, ${kink.label}`"

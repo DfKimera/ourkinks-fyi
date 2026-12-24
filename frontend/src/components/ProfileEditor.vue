@@ -14,6 +14,7 @@ import GenitalsInput from './GenitalsInput.vue'
 import KinksInput from './KinksInput.vue'
 import LinksPanel from './LinksPanel.vue'
 import PointsInput from './PointsInput.vue'
+import ProfileAvatar from './ProfileAvatar.vue'
 import RangesInput from './RangesInput.vue'
 import RoleInput from './RoleInput.vue'
 import SocialsInput from './SocialsInput.vue'
@@ -225,6 +226,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
     </div>
 
     <div class="save-bar">
+      <ProfileAvatar v-if="editor.link" :id="editor.link.profileId" />
       <p role="status">
         {{
           message ||
