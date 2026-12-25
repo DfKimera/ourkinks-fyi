@@ -1,13 +1,25 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { enter, expect, makeShare, rate, saveNew, step, test } from './helpers'
+import {
+  enter,
+  expect,
+  goToCategory,
+  makeShare,
+  rate,
+  saveNew,
+  setList,
+  step,
+  test,
+} from './helpers'
 
 test('makes, shares, compares and revokes', async ({ page, context }) => {
   await enter(page, '/new')
   await page.getByLabel('Alias').fill('Fox')
   await rate(page, 'Blindfolds', 5)
-  await rate(page, 'Tickling', 1, async (card) => card.getByLabel('Hard limit').check())
+  await rate(page, 'Tickling', 1, async (row) => {
+    await row.getByLabel(/^Limit/).selectOption('Hard limit')
+  })
   await step(page, 'Medical')
   await page.getByRole('textbox', { name: 'Other details' }).fill('Allergic to latex')
   const manage = await saveNew(page)
@@ -273,27 +285,82 @@ test('answers kinks in the full list', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Notes' }).fill('Silk only')
   await page.keyboard.press('Escape')
   await expect(row).toHaveClass(/noted/)
-  await page
-    .locator('.full-filters')
-    .getByRole('combobox', { name: /^Show/ })
-    .selectOption('With notes')
+  await page.getByLabel('Show', { exact: true }).selectOption('With notes')
   await expect(page.locator('.full-row')).toHaveCount(1)
 
   const manage = await saveNew(page)
   await page.goto('/about')
   await page.goto(manage)
   await step(page, 'Kinks')
-  await page.getByText(/^My answers/).click()
-  await page.getByRole('button', { name: /^Blindfolds/ }).click()
-  const card = page.getByRole('article', { name: 'Blindfolds' })
-  await expect(card.getByLabel('Notes')).toHaveValue('Silk only')
-  for (const label of ['Soft limit', 'Top', 'Feminine', 'Masculine'])
-    await expect(card.getByLabel(label, { exact: true })).toBeChecked()
-  // One answer is possible for a limit, and more than one for partners.
-  await expect(card.getByRole('radio', { name: 'Soft limit' })).toBeChecked()
-  await expect(card.getByRole('checkbox', { name: 'Masculine' })).toBeChecked()
-  await card.getByRole('group', { name: /limit/ }).getByLabel('No answer').check()
-  await expect(card.getByLabel('Soft limit')).not.toBeChecked()
+  await page.getByLabel('Show', { exact: true }).selectOption('My answers')
+  await expect(page.locator('.full-row')).toHaveCount(1)
+  await expect(row.getByLabel(/^Limit/)).toHaveValue('soft')
+  await expect(row.getByLabel(/^Position/)).toHaveValue('top')
+  await expect(row.getByRole('button', { name: /^Partners/ })).toHaveText('Feminine, Masculine')
+  await row.getByRole('button', { name: /notes/ }).click()
+  await expect(page.getByRole('textbox', { name: 'Notes' })).toHaveValue('Silk only')
+})
+
+test('moves between the categories, and shows a short list', async ({ page }) => {
+  await enter(page, '/new')
+  await step(page, 'Kinks')
+  const nav = page.getByRole('navigation', { name: 'Categories' })
+  const here = nav.locator('.here')
+  const summary = (id: string) => page.locator(`[data-category=${id}] > summary`)
+  await expect(here).toContainText('Intimacy and touch')
+  await nav.getByRole('button', { name: 'Next: Sex' }).click()
+  await expect(summary('sex')).toBeInViewport()
+  await expect(here).toContainText('Sex')
+  await goToCategory(page, 'Fetish')
+  await expect(summary('fetish')).toBeInViewport()
+  await expect(here).toContainText('Fetish')
+  await expect(nav.getByRole('button', { name: /^Next/ })).toHaveCount(0)
+  // The bar also follows the scroll of the page, and shows the progress.
+  const row = (name: string) => page.getByRole('listitem', { name, exact: true })
+  await row('Rituals').evaluate((item) => item.scrollIntoView({ block: 'center' }))
+  await expect(here).toContainText('Power play')
+  await expect(here).toContainText('0 of 52')
+  await row('Rituals')
+    .getByRole('slider', { name: /^Giving/ })
+    .press('3')
+  await expect(here).toContainText('1 of 52')
+
+  // On a small screen, only the line with the categories stays, and nothing is too wide.
+  await page.setViewportSize({ width: 360, height: 740 })
+  await goToCategory(page, 'Role play')
+  await expect(nav).toBeInViewport({ ratio: 0.99 })
+  await expect(page.getByRole('searchbox')).not.toBeInViewport()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await page.setViewportSize({ width: 1280, height: 720 })
+
+  // The short list keeps the answers of the user.
+  await page.getByText('Short list', { exact: true }).click()
+  await expect(page.locator('.full-row')).toHaveCount(46)
+  await expect(page.locator('[data-category=medical-play]')).toHaveCount(0)
+  await row('Rituals')
+    .getByRole('slider', { name: /^Giving/ })
+    .press('Delete')
+  await expect(row('Rituals')).toBeVisible()
+  await expect(row('Caning')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Show 42 more in S&M' }).click()
+  await expect(row('Caning')).toBeVisible()
+  // The search looks in all kinks.
+  const search = page.getByRole('searchbox', { name: 'Search all kinks' })
+  await search.fill('catheter')
+  await expect(page.locator('.full-row')).toHaveCount(1)
+  await search.fill('')
+
+  // The browser remembers the settings of the list.
+  await setList(page, 'Show only the current category')
+  await expect(page.locator('.full-group')).toHaveCount(1)
+  await goToCategory(page, 'Bondage')
+  await expect(row('Gags')).toBeVisible()
+  await expect(page.locator('.full-group')).toHaveCount(1)
+  await page.locator('.full-foot').getByRole('button', { name: 'Next: S&M' }).click()
+  await expect(row('Spanking')).toBeVisible()
+  await expect(row('Gags')).toHaveCount(0)
+  await search.fill('gag')
+  await expect(row('Gags')).toBeVisible()
 })
 
 test('finds kinks in the list, explains them and filters a shared profile', async ({
@@ -303,7 +370,7 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   await enter(page, '/new')
   await step(page, 'Kinks')
   const row = (name: string) => page.getByRole('listitem', { name, exact: true })
-  const search = page.getByRole('searchbox', { name: 'Search' })
+  const search = page.getByRole('searchbox', { name: 'Search all kinks' })
   const set = async (name: string, values: Record<string, string>) => {
     for (const [column, value] of Object.entries(values))
       await row(name)
@@ -311,20 +378,13 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
         .press(value)
   }
 
-  // The category menu has groups, and the search also knows types and other names.
-  await page.getByLabel('Category').selectOption('bondage/Restraints and gear')
-  await expect(row('Restraints')).toBeVisible()
-  await expect(row('Blindfolds')).toHaveCount(0)
-  await page.getByLabel('Category').selectOption('bondage')
-  // Each group has its own column names.
-  await expect(page.locator('.full-head')).toHaveCount(await page.locator('.full-sub').count())
+  // The search also knows types and other names.
   await row('Restraints')
     .getByRole('button', { name: /^Types/ })
     .click()
   await row('Restraints').getByLabel('Thumb cuffs').check()
   await row('Restraints').getByLabel('Rope', { exact: true }).check()
   await set('Restraints', { Giving: '0', Receiving: '5' })
-  await page.getByLabel('Category').selectOption('')
   await search.fill('shibari')
   await expect(page.locator('.full-row')).toHaveCount(1)
   await set('Bondage - Rope', { Willingness: '4', Experience: '0' })
@@ -344,12 +404,6 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
   await info.getByRole('button', { name: 'Close' }).click()
   await expect(info).toHaveCount(0)
 
-  await page
-    .getByRole('navigation', { name: 'Jump to' })
-    .getByRole('button', { name: 'Fetish' })
-    .click()
-  await expect(page.locator('[data-category=fetish] summary')).toBeInViewport()
-
   await saveNew(page)
   const other = await context.newPage()
   await other.goto(await makeShare(page, 'Sam'))
@@ -361,11 +415,11 @@ test('finds kinks in the list, explains them and filters a shared profile', asyn
     ['Wants to try (1)', 'Bondage - Rope'],
     ['Dislikes and limits (1)', 'Tickling'],
   ] as const) {
-    await list.getByText(filter, { exact: true }).click()
+    await list.getByLabel('Show', { exact: true }).selectOption(filter)
     await expect(list.locator('.full-row')).toHaveCount(1)
     await expect(list.getByRole('listitem', { name, exact: true })).toBeVisible()
   }
-  await list.getByRole('searchbox', { name: 'Search' }).fill('gag')
+  await list.getByRole('searchbox', { name: 'Search kinks' }).fill('gag')
   await list.getByRole('button', { name: 'Show all' }).click()
   await expect(list.locator('.full-row')).toHaveCount(3)
 
@@ -401,7 +455,7 @@ test('uses the correct numbers for each kink, and shows details', async ({ page,
 
   // “Interest” is above its two columns, and stays there when the page scrolls.
   await expect(row('Kissing').getByText('Interest', { exact: true })).toBeHidden()
-  const group = page.locator('[data-category=power-play] > div').first()
+  const group = page.locator('[data-category=power-play] > .full-part').first()
   const [names, last] = [group.locator('.full-head'), group.locator('.full-row').last()]
   await last.evaluate((item) => item.scrollIntoView({ block: 'center' }))
   await expect(names.getByText('Interest')).toBeInViewport()
@@ -411,23 +465,18 @@ test('uses the correct numbers for each kink, and shows details', async ({ page,
     .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)))
   expect(new Set(tops).size).toBe(1)
 
-  // The detailed list has the explanation and a photo. The browser remembers the choice.
+  // The list can show the explanation and a photo. The browser remembers the choice.
   const photo = row('Latex').getByRole('img')
   await expect(photo).toHaveCount(0)
-  await page.getByText('Detailed', { exact: true }).click()
+  await setList(page, 'Show kink descriptions and photos')
   await expect(row('Kissing')).toContainText('Kissing on the mouth or body.')
   await photo.scrollIntoViewIfNeeded()
   await expect
     .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0)
-  await page.getByLabel('Category').selectOption('fetish/Clothing and materials')
-  await check(page, 'detailed list')
-  await page.getByText('One by one', { exact: true }).click()
-  await expect(
-    page
-      .getByRole('article', { name: 'Kissing' })
-      .getByRole('group', { name: 'Interest', exact: true }),
-  ).toBeVisible()
+  await setList(page, 'Show only the current category')
+  await check(page, 'list with details')
+  await setList(page, 'Show all categories')
 
   await saveNew(page)
   const other = await context.newPage()
@@ -437,7 +486,7 @@ test('uses the correct numbers for each kink, and shows details', async ({ page,
   await expect(read('Kissing').locator('.cell')).toHaveCount(3)
   await expect(read('Latex').locator('.cell').nth(0)).toContainText('Partner')
   await expect(read('Latex').locator('.cell').nth(1)).toContainText('On them')
-  await other.getByText('Compact', { exact: true }).click()
+  await setList(other, 'Show kink descriptions and photos', false)
   await expect(read('Kissing')).not.toContainText('Kissing on the mouth or body.')
 })
 
@@ -620,11 +669,15 @@ for (const scheme of ['light', 'dark'] as const) {
       await check(page, name)
     }
     await step(page, 'Kinks')
-    await page.getByText('One by one', { exact: true }).click()
-    await check(page, 'Kinks, one by one')
-    await page.getByText('Full list', { exact: true }).click()
+    await page.getByText('What do the numbers mean?').click()
     // All rows are the same, and a check of the full list is slow.
-    await page.getByLabel('Category').selectOption('role-play')
+    await page.getByRole('button', { name: 'List settings' }).click()
+    await check(page, 'list settings')
+    await page.getByRole('button', { name: 'Done' }).click()
+    await setList(page, 'Show only the current category')
+    await goToCategory(page, 'Role play')
+    await page.getByRole('button', { name: 'All categories' }).click()
+    await check(page, 'category menu')
     await page
       .getByRole('slider', { name: /^Giving/ })
       .first()

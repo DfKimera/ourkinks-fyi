@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { zoneNames } from '@/domain/body'
 import { avatarOf, defaultPicture, describeAvatar, isPicture, newPicture } from '@/domain/avatar'
-import { catalogueSchema, findKink, searchKinks } from '@/domain/catalogue'
+import { catalogueSchema, findKink, groupKinks, matchesSearch } from '@/domain/catalogue'
 import snapshot from '@/domain/catalogue.snapshot.json'
 import { fromStoredSections, toStoredSections } from '@/domain/convert'
 import { JOINED_KINKS, JOINED_LABELS } from '@/domain/joinedKinks'
@@ -316,12 +316,20 @@ describe('catalogue', () => {
   })
 
   it('finds kinks by label and alias', () => {
-    const find = (q: string) => searchKinks(catalogue, q).map((r) => r.kink.id)
+    const find = (q: string) =>
+      groupKinks(catalogue, (kink, category) => !kink.archived && matchesSearch(kink, category, q))
+        .flatMap((section) => section.groups.flatMap((group) => group.kinks))
+        .map((kink) => kink.id)
     expect(find('spanking soft')).toEqual(['spanking'])
     expect(find('shibari')).toEqual(['rope-bondage'])
     // Archived kinks are not in the results.
     expect(find('padlocks')).toEqual([])
     expect(find('CBT')).toEqual(['cock-and-ball-torture'])
-    expect(find('  ')).toEqual([])
+  })
+
+  it('has a short list', () => {
+    const kinks = catalogue.categories.flatMap((c) => c.kinks.filter((kink) => kink.common))
+    expect(kinks).toHaveLength(45)
+    expect(kinks.filter((kink) => kink.archived)).toEqual([])
   })
 })

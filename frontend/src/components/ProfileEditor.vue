@@ -12,7 +12,7 @@ import ChoiceInput from './ChoiceInput.vue'
 import CustomChoice from './CustomChoice.vue'
 import NotesInput from './NotesInput.vue'
 import GenitalsInput from './GenitalsInput.vue'
-import KinksInput from './KinksInput.vue'
+import KinkTable from './KinkTable.vue'
 import LinksPanel from './LinksPanel.vue'
 import PointsInput from './PointsInput.vue'
 import PictureInput from './PictureInput.vue'
@@ -186,7 +186,7 @@ const TEXT_STEPS: Step[] = ['aftercare', 'triggers']
         :roles="parameters.positionRoles"
         :presentations="parameters.presentations"
       />
-      <KinksInput v-else-if="step === 'kinks'" />
+      <KinkTable v-else-if="step === 'kinks'" />
       <BodyMapInput
         v-else-if="step === 'touchMap'"
         key="touch"

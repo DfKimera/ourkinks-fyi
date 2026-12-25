@@ -37,6 +37,8 @@ export const catalogueSchema = z.looseObject({
           hasPosition: z.boolean().default(true),
           /** `one`: no sides. `worn`: on the user or on a partner. A later value is `both`. */
           sides: z.enum(KINK_SIDES).catch('both'),
+          /** The kink is in the short list. */
+          common: z.boolean().default(false),
           variants: z.array(option).default([]),
           image: image.nullable().default(null),
         }),
@@ -92,22 +94,6 @@ export function matchesSearch(kink: Kink, category: Category, query: string): bo
   return words.every((word) => haystack.includes(word))
 }
 
-export function searchKinks(
-  catalogue: Catalogue,
-  query: string,
-): { kink: Kink; category: Category }[] {
-  if (!simplify(query)) return []
-  return catalogue.categories.flatMap((category) =>
-    category.kinks
-      .filter((kink) => !kink.archived && matchesSearch(kink, category, query))
-      .map((kink) => ({ kink, category })),
-  )
-}
-
-/** A place is a category ID, or a category ID and a group: `id/group`. Blank is all. */
-export const isInSection = (kink: Kink, category: Category, place: string) =>
-  !place || place === category.id || place === `${category.id}/${kink.group ?? ''}`
-
 /** A kink that is in a profile but not in the catalogue, because the catalogue is older. */
 export const unknownKink = (id: string, label: string): Kink => ({
   id,
@@ -119,6 +105,7 @@ export const unknownKink = (id: string, label: string): Kink => ({
   explanation: null,
   hasPosition: true,
   sides: 'both',
+  common: false,
   variants: [],
   image: null,
 })
@@ -128,6 +115,20 @@ export interface KinkSection {
   label: string
   groups: { label: string | null; kinks: Kink[] }[]
   count: number
+}
+
+/** The catalogue, and a category for the answered kinks that it does not know. */
+export function withUnknownKinks(
+  catalogue: Catalogue,
+  answers: Record<string, { label: string }>,
+): Catalogue {
+  const known = new Set(catalogue.categories.flatMap((c) => c.kinks.map((kink) => kink.id)))
+  const kinks = Object.entries(answers)
+    .filter(([id]) => !known.has(id))
+    .map(([id, answer]) => unknownKink(id, answer.label))
+  if (!kinks.length) return catalogue
+  const other = { id: 'other', label: 'Other', description: null, kinks }
+  return { ...catalogue, categories: [...catalogue.categories, other] }
 }
 
 /** Puts the kinks that pass the test in categories and groups. Blank ones are not in the result. */
@@ -148,10 +149,6 @@ export function groupKinks(
     return count ? [{ id: category.id, label: category.label, groups, count }] : []
   })
 }
-
-/** Categories that have kinks to answer. */
-export const activeCategories = (catalogue: Catalogue) =>
-  catalogue.categories.filter((category) => category.kinks.some((kink) => !kink.archived))
 
 export function findKink(catalogue: Catalogue, id: string) {
   for (const category of catalogue.categories) {

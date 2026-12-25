@@ -7,6 +7,8 @@
   --line: light-dark(#cfc3d9, #503c5e);
   --plum: light-dark(#6b2c91, #cf9bee);
   --teal: light-dark(#0b6e6a, #63cdc5);
+  --info: light-dark(#1b5a94, #8fc6f5);
+  --tint: color-mix(in srgb, var(--plum) 12%, var(--surface));
   --amber: light-dark(#a86400, #e9b44c);
   --rose: light-dark(#b3254f, #ff8fae);
   --on-plum: light-dark(#ffffff, #1d1026);
@@ -358,73 +360,6 @@ legend small {
   color: var(--on-plum);
 }
 
-/* The heat strip */
-.scale-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.5rem;
-}
-.strip {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  flex: 1;
-  max-width: 22rem;
-}
-.strip-step {
-  display: grid;
-  grid-template-rows: 3.5rem auto;
-  justify-items: center;
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--muted);
-}
-.bar {
-  align-self: end;
-  width: 100%;
-  height: var(--h);
-  background: color-mix(in srgb, var(--c) 22%, transparent);
-  border-bottom: 3px solid var(--c);
-}
-.strip-step:hover .bar {
-  background: color-mix(in srgb, var(--c) 50%, transparent);
-}
-.strip-step.on .bar {
-  background: var(--c);
-}
-.strip-step.picked {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.25em;
-}
-.strip-step:has(:focus-visible) {
-  outline: 3px solid var(--plum);
-  outline-offset: 2px;
-}
-.na {
-  padding: 0.3rem 0.6rem;
-  border: 1.5px solid var(--line);
-  border-radius: 0.35rem;
-  cursor: pointer;
-  font-weight: 600;
-}
-.na.picked {
-  background: var(--ink);
-  color: var(--base);
-}
-.na:has(:focus-visible) {
-  outline: 3px solid var(--plum);
-}
-.scale-label {
-  min-height: 3em;
-  margin-top: 0.4rem;
-  font-size: 0.95rem;
-}
-.scales {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem 2rem;
-}
 .scale-help {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
@@ -442,55 +377,8 @@ legend small {
 }
 
 /* Kinks */
-.kink-card {
-  display: grid;
-  gap: 1.5rem;
-  padding: clamp(1rem, 3vw, 1.75rem);
-  background: var(--surface);
-  border-radius: 0.75rem;
-}
-.kink-card header {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 1rem;
-}
 .scale-help h2 {
   font-size: 1.15rem;
-}
-.kink-card h2 {
-  font-size: 1.6rem;
-}
-.browse-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-.kink-list {
-  list-style: none;
-  display: grid;
-  gap: 0.5rem;
-}
-.kink-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.6rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  color: var(--ink);
-  font: 600 1.05rem var(--text);
-  text-align: left;
-  cursor: pointer;
-}
-.full-filters {
-  justify-content: start;
-  flex-wrap: wrap;
 }
 .full-legend {
   display: flex;
@@ -514,39 +402,253 @@ legend small {
   background: var(--plum);
   border-color: var(--plum);
 }
-.full-group {
-  display: grid;
-  gap: 0.5rem;
-  scroll-margin-top: 0.5rem;
+.explain {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--info);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--info) 10%, var(--surface));
 }
-.full-group > summary {
-  padding: 0.5rem 0;
+.explain > :not(summary) {
+  margin-top: 1rem;
 }
-.full-group > summary h2,
-.full-group > summary small {
-  display: inline;
-  margin-right: 0.6rem;
-}
-.full-sub {
-  margin: 0.9rem 0 0.4rem;
-}
-.jump {
+.explain summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--info);
 }
-.jump button {
-  min-height: 2.25rem;
-  padding: 0.25rem 0.75rem;
+.explain summary::after {
+  content: 'Show';
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.explain[open] summary::after {
+  content: 'Hide';
+}
+.explain summary i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--info);
+  color: var(--on-plum);
+  font: 700 1rem/1 var(--display);
+}
+
+/* The bar of a kink list. `--bar` and `--filters` are measured heights. */
+.kink-sections {
+  --stick: calc(var(--under, 0px) + var(--bar));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.kink-bar {
+  position: sticky;
+  top: var(--under, 0px);
+  z-index: 2;
+  padding: 0 0.75rem;
+  background: var(--surface);
   border: 1.5px solid var(--line);
-  border-radius: 2rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+  box-shadow: 0 6px 14px -8px rgb(20 8 28 / 0.4);
+}
+.kink-filters,
+.kink-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.kink-filters {
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+}
+.kink-nav {
+  position: relative;
+  padding: 0.6rem 0;
+}
+.kink-filters input {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.kink-filters input,
+.kink-filters select {
+  width: auto;
+  min-height: 2.75rem;
+}
+.kink-filters .segmented {
+  flex-wrap: nowrap;
+  gap: 0;
+  border: 1.5px solid var(--plum);
+  border-radius: 0.5rem;
+}
+.kink-filters .segmented label {
+  padding: 0.45rem 0.8rem;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--plum);
+  border-radius: 0.5rem;
   background: var(--surface);
   color: var(--plum);
-  font: 600 0.9rem var(--text);
   cursor: pointer;
 }
-.jump button:hover {
-  border-color: var(--plum);
+.icon-button:hover,
+.icon-button[aria-expanded='true'] {
+  background: var(--plum);
+  color: var(--on-plum);
+}
+.icon-button .menu-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+/* The color fills the button to the part that has answers. */
+.kink-nav .here {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--plum);
+  border-radius: 0.5rem;
+  background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--plum) 28%, var(--surface)) var(--done),
+      transparent var(--done)
+    )
+    var(--surface);
+  color: var(--ink);
+  font: 700 1rem/1.2 var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.kink-nav .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kink-nav .here small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.next {
+  gap: 0.4rem;
+  min-width: 0;
+  line-height: 1.2;
+}
+.kink-menu {
+  position: absolute;
+  top: calc(100% - 0.3rem);
+  left: 0;
+  width: min(22rem, 100%);
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: 0.4rem;
+  list-style: none;
+  background: var(--surface);
+  border: 2px solid var(--plum);
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 24px -8px rgb(20 8 28 / 0.5);
+}
+.kink-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kink-menu button:hover {
+  background: var(--tint);
+}
+.kink-menu [aria-current] {
+  background: var(--tint);
+  font-weight: 700;
+}
+.kink-menu small {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* A category has a frame, a dark top and a foot, so that its start and its end are clear. */
+.kink-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+.full-group {
+  border: 2px solid var(--plum);
+  border-radius: 0.9rem;
+  background: var(--tint);
+  scroll-margin-top: calc(var(--stick) + 0.75rem);
+}
+.full-group > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6rem 0.75rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: var(--plum);
+  color: var(--on-plum);
+}
+.full-group[open] > summary,
+.explain[open] > summary {
+  margin: 0;
+}
+.full-group:not([open]) > summary {
+  border-radius: 0.7rem;
+}
+.full-group > summary:focus-visible {
+  outline-color: var(--on-plum);
+  outline-offset: -5px;
+}
+.full-group > summary .menu-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.meter {
+  grid-column: 1 / -1;
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: linear-gradient(to right, var(--on-plum) var(--done), transparent var(--done))
+    color-mix(in srgb, var(--on-plum) 28%, transparent);
+}
+.full-part + .full-part {
+  border-top: 0.9rem solid var(--base);
+}
+.full-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-top: 2px solid var(--plum);
+}
+.full-foot .button {
+  background: var(--surface);
+}
+.full-foot .next {
+  margin-left: auto;
 }
 .full-head,
 .full-row {
@@ -559,34 +661,45 @@ legend small {
 }
 .full-head {
   position: sticky;
-  top: 0;
+  top: calc(var(--stick) - 1px);
   z-index: 1;
-  background: var(--base);
+  background: var(--tint);
+  border-bottom: 2px solid var(--plum);
   font-size: 0.72rem;
   font-weight: 650;
+  row-gap: 0.15rem;
+  border-left: 0;
+  padding-left: calc(0.6rem + 5px);
 }
 .full-head span {
   grid-row: 2;
+}
+/* The name of the group is always on the screen. */
+.full-head .where {
+  grid-area: 1 / 1 / span 2 / auto;
+  font: 650 1.05rem/1.15 var(--display);
+}
+.full-head .where small {
+  display: block;
+  font: 600 0.8rem var(--text);
+  color: var(--muted);
 }
 /* This name is for the two columns below it. */
 .full-head .over {
   grid-area: 1 / 2 / auto / span 2;
   border-bottom: 1.5px solid var(--line);
 }
-.full-head {
-  row-gap: 0.15rem;
+.full-head .giving {
+  grid-column: 2;
 }
 .full-head .over,
-.full-head span:nth-child(n + 3):nth-child(-n + 6) {
+.full-head .center {
   text-align: center;
 }
 /* Other people read this list. The notes have their own line. */
 .kink-answers .full-head,
 .full-row.read {
   grid-template-columns: minmax(10rem, 1fr) repeat(4, 3.8rem) 6.6rem 5.6rem 7rem 2.8rem;
-}
-.kink-answers .full-head span:last-child {
-  text-align: center;
 }
 .full-row.read.favorite {
   border-left-color: var(--plum);
@@ -679,7 +792,8 @@ legend small {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 3px;
+  gap: 1px;
+  background: var(--line);
 }
 .full-row {
   background: var(--surface);
@@ -1817,10 +1931,28 @@ main > .locked {
   .cards > section {
     scroll-margin-top: 5rem;
   }
+  /* The kink bar is below the menu of the profile. */
+  .reader {
+    --under: 4rem;
+  }
+  .reader .section-nav {
+    height: 4rem;
+  }
 }
 @media (max-width: 70rem) {
-  .full-head {
+  .full-head,
+  .kink-answers .full-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .full-head span {
     display: none;
+  }
+  .full-head .where {
+    grid-area: auto;
+  }
+  .full-head .where small {
+    display: inline;
+    margin-right: 0.3rem;
   }
   .full-row,
   .full-row.read,
@@ -1882,6 +2014,34 @@ main > .locked {
   }
 }
 @media (max-width: 40rem) {
+  /* The screen is small, so only the line with the categories stays. */
+  .kink-sections {
+    --stick: calc(var(--under, 0px) + var(--bar) - var(--filters));
+  }
+  .kink-bar {
+    top: calc(var(--under, 0px) - var(--filters));
+  }
+  .kink-filters input {
+    order: 1;
+    flex-basis: calc(100% - 3.5rem);
+  }
+  .kink-filters .icon-button {
+    order: 2;
+  }
+  .kink-filters select {
+    flex: 1 1 7rem;
+    min-width: 0;
+  }
+  .kink-nav .next {
+    max-width: 38%;
+    padding-inline: 0.6rem;
+  }
+  .kink-nav .here {
+    padding-inline: 0.6rem;
+  }
+  .kink-nav .next .prefix {
+    display: none;
+  }
   /* The bar has space for the animal only. */
   .save-bar .who {
     display: none;
@@ -1921,4 +2081,18 @@ main > .locked {
       background: color-mix(in srgb, var(--side) 14%, transparent);
     }
   }
+}
+.setting {
+  display: grid;
+  gap: 0.6rem;
+}
+.setting label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.setting input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--plum);
 }

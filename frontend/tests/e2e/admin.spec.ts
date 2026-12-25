@@ -23,9 +23,8 @@ test('shows a published catalogue change in the editor', async ({ page }) => {
   const search = async () => {
     await enter(page, '/new')
     await step(page, 'Kinks')
-    await page.locator('.segmented').getByText('Search', { exact: true }).click()
-    await page.getByLabel('Search kinks').fill('wrestling')
-    return page.getByRole('button', { name: /restling/ })
+    await page.getByRole('searchbox', { name: 'Search all kinks' }).fill('wrestling')
+    return page.locator('.full-row .full-name')
   }
   await expect(await search()).toHaveText(/^Wrestling/)
 

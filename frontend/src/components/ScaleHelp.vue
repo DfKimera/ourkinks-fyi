@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useCatalogue } from '@/stores/catalogue'
 
+/** `editing`: also explains how to change the list. */
+defineProps<{ editing?: boolean }>()
 const store = useCatalogue()
 </script>
 
 <template>
-  <details class="panel">
-    <summary>What do the numbers mean?</summary>
+  <details class="explain">
+    <summary><i aria-hidden="true">i</i>What do the numbers mean?</summary>
     <p>
       <strong>Giving</strong> means that you do it to or for another person.
       <strong>Receiving</strong> means that another person does it to you. A kink without sides has
@@ -28,5 +30,17 @@ const store = useCatalogue()
         </p>
       </div>
     </div>
+    <template v-if="editing">
+      <p>
+        Drag a number up or down to change it, or click it to add one. On a touch screen, drag
+        sideways. Drag below 0 to remove the answer. Drag more for “N/A”, if the kink does not apply
+        to you.
+      </p>
+      <p class="full-legend">
+        <span><i />Not answered</span>
+        <span><i class="answered" />Answered</span>
+        <span><i class="noted" />Has notes</span>
+      </p>
+    </template>
   </details>
 </template>

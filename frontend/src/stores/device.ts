@@ -10,10 +10,18 @@ const read = <T>(key: string, fallback: T): T => {
 }
 
 export const useDevice = defineStore('device', () => {
-  const adult = ref(read('okf:adult', false))
-  watch(adult, (value) => localStorage.setItem('okf:adult', JSON.stringify(value)))
-  /** The kink lists show a photo and an explanation in each row. */
-  const detailed = ref(read('okf:detailed', false))
-  watch(detailed, (value) => localStorage.setItem('okf:detailed', JSON.stringify(value)))
-  return { adult, detailed }
+  const remembered = (name: string) => {
+    const value = ref(read(`okf:${name}`, false))
+    watch(value, (next) => localStorage.setItem(`okf:${name}`, JSON.stringify(next)))
+    return value
+  }
+  return {
+    adult: remembered('adult'),
+    /** The kink lists show a photo and an explanation in each row. */
+    detailed: remembered('detailed'),
+    /** The kink lists show one category at a time. */
+    oneCategory: remembered('one-category'),
+    /** The kink list of the editor has only the common kinks. */
+    shortList: remembered('short-list'),
+  }
 })

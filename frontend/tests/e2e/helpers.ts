@@ -60,19 +60,33 @@ export async function rate(
   page: Page,
   kink: string,
   interest: number,
-  extra?: (card: ReturnType<Page['getByRole']>) => Promise<void>,
+  extra?: (row: ReturnType<Page['getByRole']>) => Promise<void>,
 ) {
   await step(page, 'Kinks')
-  await page.locator('.segmented').getByText('Search', { exact: true }).click()
-  await page.getByLabel('Search kinks').fill(kink)
-  await page.getByRole('button', { name: new RegExp(`^${kink}`) }).click()
-  const card = page.getByRole('article', { name: kink })
-  for (const side of ['Interest in giving', 'Interest in receiving'])
-    await card
-      .getByRole('group', { name: side })
-      .getByText(String(interest), { exact: true })
-      .click()
-  await extra?.(card)
+  const search = page.getByRole('searchbox', { name: 'Search all kinks' })
+  await search.fill(kink)
+  const row = page.getByRole('listitem', { name: kink, exact: true })
+  for (const side of [/^Giving/, /^Receiving/])
+    await row.getByRole('slider', { name: side }).press(String(interest))
+  await extra?.(row)
+  await search.fill('')
+}
+
+/** Goes to a category with the menu of the kink list. */
+export async function goToCategory(page: Page, name: string) {
+  await page.getByRole('button', { name: 'All categories' }).click()
+  await page
+    .locator('.kink-menu')
+    .getByRole('button', { name: new RegExp(`^${name}`) })
+    .click()
+}
+
+/** Changes the settings of the kink list. */
+export async function setList(page: Page, label: string, on = true) {
+  await page.getByRole('button', { name: 'List settings' }).click()
+  await page.getByRole('dialog').getByLabel(label).setChecked(on)
+  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 }
 
 export async function saveNew(page: Page) {
