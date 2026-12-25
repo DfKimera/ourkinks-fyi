@@ -41,7 +41,7 @@ Returns the published catalogue. It supports `ETag` and `If-None-Match`.
       "kinks": [{
         "id": "gags", "label": "Gags", "description": null, "aliases": ["Ball gag"], "archived": false,
         "group": "Head, mouth and senses", "explanation": "Something in or over the mouth...",
-        "hasPosition": true, "sides": "both", "variants": [{ "id": "ball", "label": "Ball" }],
+        "hasPosition": true, "sides": "both", "common": true, "variants": [{ "id": "ball", "label": "Ball" }],
         "image": { "src": "/kinks/gags.webp", "alt": "...", "credit": "...", "license": "CC BY-SA 4.0", "source": "https://..." }
       }] }
   ],
@@ -50,6 +50,7 @@ Returns the published catalogue. It supports `ETag` and `If-None-Match`.
 ```
 
 - `sides` tells which numbers the interest has: `both` (giving and receiving), `worn` (on the user and on a partner) or `one` (no sides).
+- `common` tells that the kink is in the short list.
 - `description` is a short text below the name. `explanation` is the text of the information button. It tells what the kink is. It does not judge the risk or give safety advice. The exceptions are the kinks in “Breath play”, which say that they can be fatal.
 - `group` puts kinks together in a category. `variants` are the types that the user can select.
 - `image` can be `null`. The file is in `frontend/public/kinks/`. The application does not load images from other sites. Always show the credit and the license.

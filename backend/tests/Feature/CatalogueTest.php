@@ -163,6 +163,8 @@ it('revises an existing catalogue and keeps the changes of an administrator', fu
     $roles->update(['value' => array_map(fn (array $role): array => $role['id'] === 'switch' ? [...$role, 'label' => 'Switch'] : $role, $roles->value)]);
 
     $migration->up();
+    // A later migration puts the new kink in the short list.
+    (require database_path('migrations/2026_12_25_000004_set_short_list.php'))->up();
     $expected = snapshot();
     foreach ($expected['categories'] as &$category) {
         foreach ($category['kinks'] as &$kink) {
@@ -173,5 +175,5 @@ it('revises an existing catalogue and keeps the changes of an administrator', fu
     $payload = CatalogueVersion::latestPublished()->payload;
     expect($payload['categories'])->toBe($expected['categories'])
         ->and($payload['parameters']['positionRoles'])->toBe($expected['parameters']['positionRoles'])
-        ->and(CatalogueVersion::count())->toBe($versions + 1);
+        ->and(CatalogueVersion::count())->toBe($versions + 2);
 });

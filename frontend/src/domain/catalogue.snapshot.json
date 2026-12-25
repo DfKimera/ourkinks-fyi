@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "publishedAt": "2026-12-25T11:00:00Z",
+  "version": 8,
+  "publishedAt": "2026-12-25T12:00:00Z",
   "categories": [
     {
       "id": "intimacy",
@@ -17,6 +17,7 @@
           "explanation": "Kissing on the mouth or body. Some people keep it for certain partners, so it is good to ask.",
           "hasPosition": false,
           "sides": "one",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -30,6 +31,7 @@
           "explanation": "Slow, gentle touch with the hands or fingertips. It can be sexual or only comforting.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -43,6 +45,7 @@
           "explanation": "Firm or gentle work on the muscles, to relax or to lead into something more.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -56,6 +59,7 @@
           "explanation": "Light touch that causes laughter or squirming. It can be playful or, with bondage, very intense.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -69,6 +73,7 @@
           "explanation": "Touch, licking or gentle pinching of the nipples for pleasure. For pain, see “Nipple Torture”.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -82,6 +87,7 @@
           "explanation": "Sexual words before or during play: descriptions, orders, praise or insults. Agree on words that are not welcome.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -95,6 +101,7 @@
           "explanation": "Building arousal slowly and holding back on purpose, with touch, words or clothing.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -118,6 +125,7 @@
           "explanation": "Oral sex on a penis.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -133,6 +141,7 @@
           "explanation": "Oral sex on a vulva.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -149,6 +158,7 @@
           "explanation": "Oral sex on the anus.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -162,6 +172,7 @@
           "explanation": "Taking a penis or toy deep into the throat.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -175,6 +186,7 @@
           "explanation": "One person moves their genitals against the face of the other person, who usually lies down.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -190,6 +202,7 @@
           "explanation": "One person sits on the face of the other, often for oral sex. Agree on a tap signal, because the person below cannot speak.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -203,6 +216,7 @@
           "explanation": "Stimulating a penis with the hand.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -216,6 +230,7 @@
           "explanation": "Stimulating or penetrating a vagina or anus with the fingers.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -229,6 +244,7 @@
           "explanation": "Rubbing a penis or toy between the breasts.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -242,6 +258,7 @@
           "explanation": "Giving a penis or strap-on slow, devoted attention with the mouth, hands or words. It often has a power element.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -255,6 +272,7 @@
           "explanation": "Giving a vulva slow, devoted attention with the mouth, hands or words. It often has a power element.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -268,6 +286,7 @@
           "explanation": "Penetration of the anus with a penis or toy.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -281,6 +300,7 @@
           "explanation": "Anal penetration with a strap-on, usually by a woman with a man.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -294,6 +314,7 @@
           "explanation": "A dildo that is held in a harness, so that a person of any gender can penetrate a partner.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/strap-ons.webp",
@@ -313,6 +334,7 @@
           "explanation": "Slowly putting a full hand into the anus, with a lot of lubricant.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -326,6 +348,7 @@
           "explanation": "Slowly putting a full hand into the vagina, with a lot of lubricant.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -339,6 +362,7 @@
           "explanation": "Two penetrations at the same time, where at least one is a toy.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -352,6 +376,7 @@
           "explanation": "Three penetrations at the same time, where at least one is a toy.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -365,6 +390,7 @@
           "explanation": "Any toys used for sex. The items below are for specific types.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -378,6 +404,7 @@
           "explanation": "Toys that vibrate, for use on the outside or inside of the body.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/vibrators.webp",
@@ -397,6 +424,7 @@
           "explanation": "Toys for penetration that do not vibrate.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [
             {
               "id": "anal",
@@ -429,6 +457,7 @@
           "explanation": "Toys with a wide base that stay in the anus.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/butt-plugs.webp",
@@ -448,6 +477,7 @@
           "explanation": "A string or rod of beads that goes into the anus and is pulled out slowly.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/anal-beads.webp",
@@ -467,6 +497,7 @@
           "explanation": "Rings around the base of the penis, sometimes with the testicles, for a longer or firmer erection.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/cock-rings.webp",
@@ -486,6 +517,7 @@
           "explanation": "Sex in the open air, for example in nature or a garden.",
           "hasPosition": true,
           "sides": "one",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -499,6 +531,7 @@
           "explanation": "Sexual acts in a public place in a way that other people do not notice. Other people did not consent to see it, and it can be illegal.",
           "hasPosition": true,
           "sides": "one",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -512,6 +545,7 @@
           "explanation": "Sexual acts where other people can see them. Keep it to places where everyone agreed, such as a club.",
           "hasPosition": true,
           "sides": "one",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -525,6 +559,7 @@
           "explanation": "Sex through a hole in a wall or screen, where the partners do not see each other.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -538,6 +573,7 @@
           "explanation": "Food on or in the body during sex.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -551,6 +587,7 @@
           "explanation": "Messy sex, for example without washing first or with a lot of sweat and fluids.",
           "hasPosition": false,
           "sides": "one",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -564,6 +601,7 @@
           "explanation": "A consensual scene where one person is “made” to do sexual acts with a gender that they do not usually choose.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -577,6 +615,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -590,6 +629,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -603,6 +643,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -616,6 +657,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -629,6 +671,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -642,6 +685,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -655,6 +699,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -668,6 +713,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -688,6 +734,7 @@
           "explanation": "Sex between three people.",
           "hasPosition": true,
           "sides": "one",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -701,6 +748,7 @@
           "explanation": "Sex between many people in the same space, with changing partners.",
           "hasPosition": true,
           "sides": "one",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -714,6 +762,7 @@
           "explanation": "One person has sex with several people, one after the other or at the same time.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -727,6 +776,7 @@
           "explanation": "Two partners penetrate one person at the same time.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -740,6 +790,7 @@
           "explanation": "Three partners penetrate one person at the same time.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -753,6 +804,7 @@
           "explanation": "A consensual scene where one person must watch others and cannot join.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -773,6 +825,7 @@
           "explanation": "Ejaculation inside the vagina or anus without a condom.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -789,6 +842,7 @@
           "explanation": "Swallowing semen after oral sex, or drinking it, for example from a glass, a condom or the body.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -802,6 +856,7 @@
           "explanation": "Drinking semen that was collected, for example from a glass, a condom or the body.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -815,6 +870,7 @@
           "explanation": "The release of fluid from the vulva during arousal or orgasm. Not everyone can do this.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -830,6 +886,7 @@
           "explanation": "Spitting on a partner or into their mouth, or play with saliva.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -843,6 +900,7 @@
           "explanation": "Sex while a partner has their period.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -859,6 +917,7 @@
           "explanation": "Peeing on a partner’s body.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -875,6 +934,7 @@
           "explanation": "Drinking urine.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -890,6 +950,7 @@
           "explanation": "Play with feces, also called scat.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -903,6 +964,7 @@
           "explanation": "Using a pot in place of a toilet, usually in front of a dominant partner or with their help.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -925,6 +987,7 @@
           "explanation": "Arousal from the natural smell of a person.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -938,6 +1001,7 @@
           "explanation": "Arousal from fresh sweat or the smell of an unwashed body, such as the armpits or chest.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -953,6 +1017,7 @@
           "explanation": "Arousal from the smell of feet.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -966,6 +1031,7 @@
           "explanation": "Arousal from the smell between the buttocks.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -979,6 +1045,7 @@
           "explanation": "Smelling or wearing the worn socks of another person.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -992,6 +1059,7 @@
           "explanation": "Smelling or wearing the worn underwear of another person.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1005,6 +1073,7 @@
           "explanation": "Smelling or wearing other worn clothes, such as shirts or sports clothes.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -1028,6 +1097,7 @@
           "explanation": "Tying a person with rope, for restraint, for feeling or for beauty.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [
             {
               "id": "basic",
@@ -1056,6 +1126,7 @@
           "explanation": "Bondage that limits the movement of the entire body.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1069,6 +1140,7 @@
           "explanation": "Rope or straps around the breasts or chest.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1082,6 +1154,7 @@
           "explanation": "Rope, straps or rings around the genitals.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1095,6 +1168,7 @@
           "explanation": "Wrapping the entire body so that the person cannot move.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1110,6 +1184,7 @@
           "explanation": "Wrapping a person in cling film.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1123,6 +1198,7 @@
           "explanation": "Bondage with tape, on the skin or over clothes or cling film.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1138,6 +1214,7 @@
           "explanation": "A person lies between two latex sheets and the air is pumped out.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/vacu-seal.webp",
@@ -1157,6 +1234,7 @@
           "explanation": "A full-body bag that closes around a person and holds them still.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/body-bags.webp",
@@ -1176,6 +1254,7 @@
           "explanation": "Bondage at home or in another private place.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1189,6 +1268,7 @@
           "explanation": "Bondage in the open air.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1202,6 +1282,7 @@
           "explanation": "Bondage where other people can see it. Keep it to events where everyone agreed.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1215,6 +1296,7 @@
           "explanation": "Rope or a harness that you wear below your clothes, so that nobody else notices.",
           "hasPosition": true,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1230,6 +1312,7 @@
           "explanation": "Gear that holds the body or a part of it in place. Select the types that you like.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [
             {
               "id": "wrist",
@@ -1280,6 +1363,7 @@
           "explanation": "Bands around the wrists or ankles that can be connected, from soft leather to metal.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/cuffs.webp",
@@ -1299,6 +1383,7 @@
           "explanation": "Heavy metal cuffs, often connected with a chain.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/manacles.webp",
@@ -1318,6 +1403,7 @@
           "explanation": "Metal bands for the ankles or wrists, often fixed to a wall or a weight.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/shackles.webp",
@@ -1337,6 +1423,7 @@
           "explanation": "Metal chains used to connect, hold or decorate a person.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/chains.webp",
@@ -1356,6 +1443,7 @@
           "explanation": "A bar with cuffs at the ends that keeps the legs or arms apart.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1371,6 +1459,7 @@
           "explanation": "A jacket with long sleeves that hold the arms around the body.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/strait-jacket.webp",
@@ -1390,6 +1479,7 @@
           "explanation": "Straps or rope around the body, to wear, to hold on to or to fix other gear to.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [
             {
               "id": "leather",
@@ -1412,6 +1502,7 @@
           "explanation": "A hanging seat that holds a person during sex or play.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/slings-swings.webp",
@@ -1431,6 +1522,7 @@
           "explanation": "Closing a person in a small space, such as a box or closet.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1444,6 +1536,7 @@
           "explanation": "Locking a person in a cage for play.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1459,6 +1552,7 @@
           "explanation": "Fixing a standing person to a cross with the arms and legs apart.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/crucifixion.webp",
@@ -1478,6 +1572,7 @@
           "explanation": "A wooden or metal frame that holds the neck, wrists or ankles.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/stocks.webp",
@@ -1497,6 +1592,7 @@
           "explanation": "A post that a person is tied to, usually for impact play.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/whipping-post.webp",
@@ -1516,6 +1612,7 @@
           "explanation": "Hanging a person fully or partly from ropes or cuffs.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1529,6 +1626,7 @@
           "explanation": "Suspension with the body parallel to the floor.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1542,6 +1640,7 @@
           "explanation": "Suspension with the head down.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1555,6 +1654,7 @@
           "explanation": "Covering the eyes, so that the other senses become stronger.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": {
             "src": "/kinks/blindfolds.webp",
@@ -1576,6 +1676,7 @@
           "explanation": "Something in or over the mouth that limits speech. Agree on a signal in place of a safeword.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [
             {
               "id": "ball",
@@ -1620,6 +1721,7 @@
           "explanation": "A cover over the mouth and jaw, often used in pet play.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1633,6 +1735,7 @@
           "explanation": "A hood that covers the full head.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/full-head-hoods.webp",
@@ -1652,6 +1755,7 @@
           "explanation": "Wearing a gas mask for the look, the smell or the feeling of control.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1665,6 +1769,7 @@
           "explanation": "Masks that hide the face, so that the person becomes an anonymous “drone”.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1678,6 +1783,7 @@
           "explanation": "Taking away sight, sound or touch for some time. It can feel calm or very intense.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1691,6 +1797,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1704,6 +1811,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1717,6 +1825,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1730,6 +1839,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1743,6 +1853,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1756,6 +1867,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1769,6 +1881,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1782,6 +1895,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -1802,6 +1916,7 @@
           "explanation": "Hitting the buttocks with an open hand.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [
             {
               "id": "soft",
@@ -1838,6 +1953,7 @@
           "explanation": "Light blows on fleshy parts of the body, with the hands or a toy.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1851,6 +1967,7 @@
           "explanation": "Heavy blows on fleshy parts of the body.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1864,6 +1981,7 @@
           "explanation": "A light slap on the cheek with the fingers.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1877,6 +1995,7 @@
           "explanation": "A strong slap on the cheek.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1890,6 +2009,7 @@
           "explanation": "Light punches on muscles, such as the chest, thighs or buttocks.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1903,6 +2023,7 @@
           "explanation": "Strong punches on large muscles.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1916,6 +2037,7 @@
           "explanation": "Kicks to fleshy parts of the body, such as the buttocks or thighs.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1929,6 +2051,7 @@
           "explanation": "Standing or walking on a person who lies down.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1942,6 +2065,7 @@
           "explanation": "Hitting with a belt or leather strap.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/belt-strap.webp",
@@ -1961,6 +2085,7 @@
           "explanation": "Hitting with a thin, flexible cane. The pain is sharp, and it leaves marks easily.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -1974,6 +2099,7 @@
           "explanation": "Hitting with a flogger, a handle with many soft or heavy tails.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": {
             "src": "/kinks/flogging.webp",
@@ -1993,6 +2119,7 @@
           "explanation": "Hitting with a flat paddle of wood, leather or plastic.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/paddling.webp",
@@ -2012,6 +2139,7 @@
           "explanation": "Spanking with the flat back of a hairbrush.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2025,6 +2153,7 @@
           "explanation": "Hitting with a short, flexible stick with a small leather tip.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/riding-crops.webp",
@@ -2047,6 +2176,7 @@
           "explanation": "Hitting with a whip.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [
             {
               "id": "cat",
@@ -2095,6 +2225,7 @@
           "explanation": "Hitting the soles of the feet with a cane or strap.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2108,6 +2239,7 @@
           "explanation": "Biting that ranges from playful to painful. It can leave marks or break the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2121,6 +2253,7 @@
           "explanation": "Scratching the skin with the nails.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2134,6 +2267,7 @@
           "explanation": "Pinching the skin with the fingers.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2147,6 +2281,7 @@
           "explanation": "Rubbing the skin with something rough, such as sandpaper or a brush.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2160,6 +2295,7 @@
           "explanation": "Pulling the hair close to the roots, for control or feeling.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -2173,6 +2309,7 @@
           "explanation": "Guiding a person by holding their hair.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2186,6 +2323,7 @@
           "explanation": "Clothespins on the skin. The pain is strongest when they come off.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2199,6 +2337,7 @@
           "explanation": "Clamps that pinch the nipples.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/nipple-clamps.webp",
@@ -2218,6 +2357,7 @@
           "explanation": "Weights that hang from clamps or piercings on the nipples.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2231,6 +2371,7 @@
           "explanation": "Strong pain on the nipples, by hand or with toys.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2244,6 +2385,7 @@
           "explanation": "Pain play on the breasts or chest, by hand or with toys.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2257,6 +2399,7 @@
           "explanation": "Cups that pull the skin up with a vacuum. They leave round marks for days.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/cupping-suction.webp",
@@ -2278,6 +2421,7 @@
           "explanation": "Pain play on the penis and testicles.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2291,6 +2435,7 @@
           "explanation": "Pulling the testicles away from the body with a ring, weight or the hand.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2304,6 +2449,7 @@
           "explanation": "Pain play on the vulva, by hand or with toys.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2317,6 +2463,7 @@
           "explanation": "Clips or clamps on the labia.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2330,6 +2477,7 @@
           "explanation": "Sitting on a narrow beam, so that the body weight presses on the crotch.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2343,6 +2491,7 @@
           "explanation": "Dripping warm wax on the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -2356,6 +2505,7 @@
           "explanation": "Warm oil on the skin.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2369,6 +2519,7 @@
           "explanation": "Moving ice over the skin.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2382,6 +2533,7 @@
           "explanation": "Putting ice into the vagina or anus.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2395,6 +2547,7 @@
           "explanation": "Short flames on or near the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2412,6 +2565,7 @@
           "explanation": "Mild electric pulses on the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [
             {
               "id": "tens",
@@ -2440,6 +2594,7 @@
           "explanation": "Sterile needles that go through the top of the skin for a short time.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/needles.webp",
@@ -2459,6 +2614,7 @@
           "explanation": "Injecting sterile fluid, usually saline.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2472,6 +2628,7 @@
           "explanation": "A knife on the skin for fear or feeling, usually without cutting.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2485,6 +2642,7 @@
           "explanation": "Making shallow cuts in the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2498,6 +2656,7 @@
           "explanation": "Making a permanent scar as a design on the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2511,6 +2670,7 @@
           "explanation": "Burning a permanent mark into the skin.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2524,6 +2684,7 @@
           "explanation": "How you feel about light pain in general.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -2537,6 +2698,7 @@
           "explanation": "How you feel about strong pain in general.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -2550,6 +2712,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2563,6 +2726,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2576,6 +2740,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2589,6 +2754,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -2611,6 +2777,7 @@
           "explanation": "One person decides when the other can breathe, for example with a hand over the mouth. This can be fatal.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2624,6 +2791,7 @@
           "explanation": "Pressure on the neck. This can be fatal, also some time after the scene.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -2639,6 +2807,7 @@
           "explanation": "Taking away air until a person is dizzy or faints. This can be fatal.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -2659,6 +2828,7 @@
           "explanation": "Role play with a doctor, nurse and patient, often with real or toy instruments.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2672,6 +2842,7 @@
           "explanation": "A pretend examination of the body, from gentle to humiliating.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2685,6 +2856,7 @@
           "explanation": "An instrument that holds the anus open.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2698,6 +2870,7 @@
           "explanation": "An instrument that holds the vagina open.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2711,6 +2884,7 @@
           "explanation": "Slowly stretching the anus with larger and larger toys.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2724,6 +2898,7 @@
           "explanation": "Slowly stretching the vagina with larger and larger toys.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2737,6 +2912,7 @@
           "explanation": "Stretching or filling the scrotum.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2750,6 +2926,7 @@
           "explanation": "Smooth metal or silicone rods that go into the urethra.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/urethral-sounds.webp",
@@ -2769,6 +2946,7 @@
           "explanation": "A tube that goes through the urethra into the bladder.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/catheterization.webp",
@@ -2788,6 +2966,7 @@
           "explanation": "Putting liquid into the rectum and letting it out again.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [
             {
               "id": "cleansing",
@@ -2810,6 +2989,7 @@
           "explanation": "Rinsing the anus or vagina, often before sex.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -2833,6 +3013,7 @@
           "explanation": "A relationship where one person has authority all the time, not only in scenes. It needs regular talks and a way out.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2846,6 +3027,7 @@
           "explanation": "One person gives orders and the other follows them.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -2859,6 +3041,7 @@
           "explanation": "Fixed rules about what a person can and cannot do.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2872,6 +3055,7 @@
           "explanation": "Using rewards and punishments to change habits that both people agreed on.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2885,6 +3069,7 @@
           "explanation": "Fixed forms of behavior, such as how to greet, speak or stand.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2898,6 +3083,7 @@
           "explanation": "Repeated acts with a meaning for the relationship, for example a ceremony each morning.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2911,6 +3097,7 @@
           "explanation": "Asking for something in a submissive way.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2924,6 +3111,7 @@
           "explanation": "Kneeling to show respect or submission.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2937,6 +3125,7 @@
           "explanation": "Moving on hands and knees as a sign of submission.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2950,6 +3139,7 @@
           "explanation": "Rules about when a person can look at the dominant partner.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2963,6 +3153,7 @@
           "explanation": "A quiet punishment where a person stands facing a corner.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2976,6 +3167,7 @@
           "explanation": "Fighting back in play, with the wish to be overpowered. Agree on a safeword, because “no” can be part of the scene.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -2989,6 +3181,7 @@
           "explanation": "Taking a new name that a dominant partner chose. A legal change is hard to undo.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3004,6 +3197,7 @@
           "explanation": "One person decides if and when the other can have an orgasm.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [
             {
               "id": "control",
@@ -3028,6 +3222,7 @@
           "explanation": "A device that locks the genitals, so that a partner controls sex and masturbation.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/chastity-belts.webp",
@@ -3047,6 +3242,7 @@
           "explanation": "No sex or masturbation for hours or days.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3060,6 +3256,7 @@
           "explanation": "No sex or masturbation for weeks or longer.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3073,6 +3270,7 @@
           "explanation": "A consensual scene where one person must masturbate on command.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3086,6 +3284,7 @@
           "explanation": "One person decides when the other can use the toilet.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3099,6 +3298,7 @@
           "explanation": "One person chooses the clothes of the other.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3112,6 +3312,7 @@
           "explanation": "A consensual scene where one person must wear certain clothes.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3125,6 +3326,7 @@
           "explanation": "One person decides what or when the other eats.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3138,6 +3340,7 @@
           "explanation": "Exercise as an order or punishment.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3151,6 +3354,7 @@
           "explanation": "One person decides how the other looks, such as hair, nails or beard.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3164,6 +3368,7 @@
           "explanation": "Wearing a butt plug below the clothes outside, usually on the order of a partner.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3177,6 +3382,7 @@
           "explanation": "Wearing a collar at home or in scenes. For some people, it is a sign of commitment.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": {
             "src": "/kinks/collars-private.webp",
@@ -3196,6 +3402,7 @@
           "explanation": "Wearing a collar outside. It can be a discreet necklace or an obvious collar.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/collars-public.webp",
@@ -3215,6 +3422,7 @@
           "explanation": "Being led on a leash at home or in scenes.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3228,6 +3436,7 @@
           "explanation": "Being led on a leash where other people can see it. Keep it to events where everyone agreed.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3241,6 +3450,7 @@
           "explanation": "A scene or relationship where one person must serve the other.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3254,6 +3464,7 @@
           "explanation": "Cleaning, cooking or other work as an act of service.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3267,6 +3478,7 @@
           "explanation": "Caring for a partner’s hands or feet as an act of service.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3280,6 +3492,7 @@
           "explanation": "Giving oral sex as an act of service, when the other person asks.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3296,6 +3509,7 @@
           "explanation": "Showing devotion to all of a person, for example with words, touch, gifts or acts of service.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -3309,6 +3523,7 @@
           "explanation": "Service in the role of a butler.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3322,6 +3537,7 @@
           "explanation": "Service in the role of a valet, who helps with clothes and personal care.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3335,6 +3551,7 @@
           "explanation": "Service as a driver.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3348,6 +3565,7 @@
           "explanation": "A household where several people serve one or more dominants.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3361,6 +3579,7 @@
           "explanation": "Serving another dominant person with the agreement of your own.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [
             {
               "id": "temporary",
@@ -3386,6 +3605,7 @@
           "explanation": "Agreeing that a partner has sex or plays with other people.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3399,6 +3619,7 @@
           "explanation": "Arousal because your partner has sex with another person, often with some humiliation.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3412,6 +3633,7 @@
           "explanation": "An agreement that a partner can start sex at any time without asking first. The agreement needs clear limits, and it can stop at any time.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -3425,6 +3647,7 @@
           "explanation": "A dominant partner lends you to a person that you know. You agree on the limits before.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3438,6 +3661,7 @@
           "explanation": "A dominant partner lends you to a person that you do not know. You agree on the limits before.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3451,6 +3675,7 @@
           "explanation": "Being embarrassed on purpose, with only the partner present.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3464,6 +3689,7 @@
           "explanation": "Being embarrassed on purpose where other people can see it. Keep it to places where everyone agreed.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3477,6 +3703,7 @@
           "explanation": "Insults or embarrassing words. Agree on topics that are not welcome.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -3490,6 +3717,7 @@
           "explanation": "Role play where one person teases, mocks or pushes the other around. Agree on limits and on aftercare.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3505,6 +3733,7 @@
           "explanation": "Being used as an object and not as a person, for a limited time.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [
             {
               "id": "furniture",
@@ -3535,6 +3764,7 @@
           "explanation": "Being told to be naked with only the partner present.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3548,6 +3778,7 @@
           "explanation": "Being told to be naked near people who agreed to this.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3561,6 +3792,7 @@
           "explanation": "Being told to be naked in a public place. Other people did not consent to see it, and it can be illegal.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3574,6 +3806,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3587,6 +3820,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3600,6 +3834,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3613,6 +3848,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3626,6 +3862,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3639,6 +3876,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3652,6 +3890,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3665,6 +3904,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3678,6 +3918,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3691,6 +3932,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3704,6 +3946,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -3724,6 +3967,7 @@
           "explanation": "A scene where one person questions the other, who tries not to give in.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3737,6 +3981,7 @@
           "explanation": "A planned scene that pretends to be an abduction. Agree on all details, and make sure that no bystander calls the police.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3750,6 +3995,7 @@
           "explanation": "A scene with a guard and a prisoner.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3763,6 +4009,7 @@
           "explanation": "A scene where one person is punished for a real or invented mistake.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3776,6 +4023,7 @@
           "explanation": "A scene with tests or a ceremony, to join a group or relationship.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3789,6 +4037,7 @@
           "explanation": "A scene with religious roles, clothes or symbols, such as a nun or priest.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3802,6 +4051,7 @@
           "explanation": "A scene where one person pretends to pay the other for sex.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3815,6 +4065,7 @@
           "explanation": "Adults who take on the mindset of a younger age, to relax or to be cared for. Everyone who takes part is an adult.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3828,6 +4079,7 @@
           "explanation": "Adults who take the role of a baby, for comfort or care. Everyone who takes part is an adult.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3841,6 +4093,7 @@
           "explanation": "Adults who wear diapers for comfort, humiliation or as a fetish.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3857,6 +4110,7 @@
           "explanation": "A planned scene that pretends to be forced sex. It needs a long talk before, a safeword, and care after.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -3870,6 +4124,7 @@
           "explanation": "Play with real fear, for example threats, darkness or surprises.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3883,6 +4138,7 @@
           "explanation": "A scene with a fake gun as a threat.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3896,6 +4152,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3909,6 +4166,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3922,6 +4180,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3935,6 +4194,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3948,6 +4208,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -3971,6 +4232,7 @@
           "explanation": "Taking the role of a puppy or kitten, often with a handler. It can be playful, submissive or not sexual at all.",
           "hasPosition": true,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -3984,6 +4246,7 @@
           "explanation": "Taking the role of a horse, with gear such as a bridle, or as the rider or trainer.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -3999,6 +4262,7 @@
           "explanation": "Taking the role of a different animal.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4012,6 +4276,7 @@
           "explanation": "Following your instincts, with growling, wrestling, biting and chasing, and with few words.",
           "hasPosition": true,
           "sides": "one",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -4028,6 +4293,7 @@
           "explanation": "One person hunts and the other runs or hides. Agree on what happens after the catch.",
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4041,6 +4307,7 @@
           "explanation": "Fighting for control with the body, as a game or as a start to sex.",
           "hasPosition": true,
           "sides": "one",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4054,6 +4321,7 @@
           "explanation": "A hood in the shape of a dog’s head, often of neoprene or leather.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/pup-hood.webp",
@@ -4075,6 +4343,7 @@
           "explanation": "Wearing the head of an animal costume, or playing with someone who does.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/fursuit-heads.webp",
@@ -4096,6 +4365,7 @@
           "explanation": "Wearing a full or partial animal costume, or playing with someone who does.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/fursuit-body.webp",
@@ -4115,6 +4385,7 @@
           "explanation": "Gloves or mitts in the shape of paws. Some of them also stop the use of the fingers.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4128,6 +4399,7 @@
           "explanation": "A butt plug with a tail.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/tail-plugs.webp",
@@ -4154,6 +4426,7 @@
           "explanation": "Touching, kissing or massaging feet, or sex with the feet.",
           "hasPosition": false,
           "sides": "both",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -4167,6 +4440,7 @@
           "explanation": "Kissing, licking or admiring boots.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/boot-worship-boot-blacking.webp",
@@ -4186,6 +4460,7 @@
           "explanation": "Kissing, licking or admiring high heels.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/high-heel-worship.webp",
@@ -4205,6 +4480,7 @@
           "explanation": "Tight clothes of latex rubber.",
           "hasPosition": false,
           "sides": "worn",
+          "common": true,
           "variants": [],
           "image": {
             "src": "/kinks/latex.webp",
@@ -4224,6 +4500,7 @@
           "explanation": "Clothes or gear of leather, for the look, smell or feeling.",
           "hasPosition": false,
           "sides": "worn",
+          "common": true,
           "variants": [],
           "image": {
             "src": "/kinks/leather.webp",
@@ -4243,6 +4520,7 @@
           "explanation": "Shiny plastic clothes that look like patent leather.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4256,6 +4534,7 @@
           "explanation": "Tight, stretchy clothes, such as sportswear or full bodysuits.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/spandex.webp",
@@ -4275,6 +4554,7 @@
           "explanation": "A stiff garment that makes the waist narrow.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/corsets.webp",
@@ -4294,6 +4574,7 @@
           "explanation": "Decorative underwear, for yourself or on a partner.",
           "hasPosition": false,
           "sides": "worn",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -4307,6 +4588,7 @@
           "explanation": "Wearing feathers or fur, for the look or the feeling.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": {
             "src": "/kinks/feathers-fur-wearing.webp",
@@ -4326,6 +4608,7 @@
           "explanation": "Uniforms such as military, police, school staff or sports clothes.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4339,6 +4622,7 @@
           "explanation": "Wearing clothes that people connect with a different gender. It says nothing about a person’s gender.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4352,6 +4636,7 @@
           "explanation": "Arousal from being seen naked or during sex by people who agreed to watch.",
           "hasPosition": false,
           "sides": "one",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -4365,6 +4650,7 @@
           "explanation": "Arousal from watching other people who agreed to be watched.",
           "hasPosition": false,
           "sides": "one",
+          "common": true,
           "variants": [],
           "image": null
         },
@@ -4378,6 +4664,7 @@
           "explanation": "A sensual dance or strip for a partner.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4391,6 +4678,7 @@
           "explanation": "A sensual dance or strip for a group.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4404,6 +4692,7 @@
           "explanation": "Being photographed in an erotic way. Agree on who keeps the photos and who can see them.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4417,6 +4706,7 @@
           "explanation": "Being filmed during sex or play. Agree on who keeps the video and who can see it.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4430,6 +4720,7 @@
           "explanation": "Watching porn or other erotic videos, alone or together.",
           "hasPosition": false,
           "sides": "one",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4443,6 +4734,7 @@
           "explanation": "Real sex for payment. The law is different in each country.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4456,6 +4748,7 @@
           "explanation": "Shaving a partner’s body hair, or being shaved.",
           "hasPosition": false,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4469,6 +4762,7 @@
           "explanation": "Arousal from tattoos, or getting one as part of a relationship.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4482,6 +4776,7 @@
           "explanation": "Arousal from piercings, or getting one as part of a relationship.",
           "hasPosition": false,
           "sides": "worn",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4495,6 +4790,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4508,6 +4804,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -4528,6 +4825,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4541,6 +4839,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4554,6 +4853,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4567,6 +4867,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4580,6 +4881,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4593,6 +4895,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4606,6 +4909,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4619,6 +4923,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4632,6 +4937,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4645,6 +4951,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4658,6 +4965,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4671,6 +4979,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4684,6 +4993,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4697,6 +5007,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4710,6 +5021,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4723,6 +5035,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4736,6 +5049,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4749,6 +5063,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4762,6 +5077,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4775,6 +5091,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4788,6 +5105,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }
@@ -4808,6 +5126,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4821,6 +5140,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4834,6 +5154,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4847,6 +5168,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4862,6 +5184,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4875,6 +5198,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4888,6 +5212,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4901,6 +5226,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4914,6 +5240,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4927,6 +5254,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4940,6 +5268,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         },
@@ -4953,6 +5282,7 @@
           "explanation": null,
           "hasPosition": true,
           "sides": "both",
+          "common": false,
           "variants": [],
           "image": null
         }

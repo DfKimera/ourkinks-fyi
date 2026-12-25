@@ -58,6 +58,7 @@ class PublishCatalogue
                     'explanation' => $kink->explanation,
                     'hasPosition' => $kink->has_position,
                     'sides' => $kink->sides,
+                    'common' => (bool) $kink->common,
                     'variants' => array_map(fn (array $variant): array => ['id' => $variant['id'], 'label' => $variant['label']], array_values($kink->variants)),
                     'image' => $kink->image,
                 ])->all(),

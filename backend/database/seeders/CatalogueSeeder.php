@@ -94,6 +94,7 @@ class CatalogueSeeder extends Seeder
             'explanation' => $kink['explanation'],
             'has_position' => $kink['hasPosition'],
             'sides' => $kink['sides'],
+            'common' => $kink['common'],
             'variants' => $kink['variants'],
             'image' => $kink['image'],
         ];

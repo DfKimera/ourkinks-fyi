@@ -51,6 +51,8 @@ class KinkResource extends Resource
             Toggle::make('has_position')
                 ->label('Ask for a position')
                 ->default(true),
+            Toggle::make('common')
+                ->label('Show in the short list'),
             Select::make('sides')
                 ->label('Interest')
                 ->options([
